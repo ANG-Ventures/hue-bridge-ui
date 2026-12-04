@@ -1,0 +1,46 @@
+{#- The plan preview ("Flow"): exactly what an install would write, or the refusal in plain words.
+    Used by the device programmer's /plan page and the generic source editor. -#}
+{%- macro plan_block(plan, b, ro, gated, back_href) -%}
+{%- if plan is none %}
+<div class="planbox bad" role="alert"><span class="caps">Nothing to preview</span><p>The program is incomplete; fix the points below on the programmer.</p></div>
+{%- elif not plan.ok %}
+<div class="planbox bad" role="alert"><span class="caps">Refused · {{ plan.code }}</span>
+  <p class="big">Not installable: {{ plan.words }}.</p>
+  {%- if plan.detail %}<p class="hint">Compiler detail: <code>{{ plan.detail }}</code></p>{% endif %}
+  <p class="hint">Nothing was written. <a href="{{ back_href }}">Back to the program</a> to change it.</p></div>
+{%- else %}
+<div class="planbox">
+  <span class="caps">Plan · {{ b.name }}</span>
+  <div class="plannums">
+    <div><div class="v num">{{ plan.rules|length }}</div><div class="k">rule{{ "" if plan.rules|length == 1 else "s" }} to create</div></div>
+    <div><div class="v num">{{ plan.sensors|length }}</div><div class="k">memory sensor{{ "" if plan.sensors|length == 1 else "s" }}</div></div>
+    {%- for fr in plan.free %}
+    <div><div class="v num">{% if fr.after is not none %}{{ fr.after }}{% else %}—{% endif %}</div><div class="k">{{ fr.cls }} free after{% if fr.now is not none %} (now {{ fr.now }}){% else %} · not read{% endif %}</div></div>
+    {%- endfor %}
+  </div>
+  {%- if plan.free|selectattr("now", "none")|list %}<p class="hint">Free counts come from the bridge's live <code>/capabilities</code>; this view has none (offline or read-only bridge), so the reserve check runs again at install.</p>{% endif %}
+  <h3>Rules</h3>
+  <div class="rlist">{% for r in plan.rules %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI · new</span><span class="nm">{{ r.name }} <small class="sym">{{ r.sym }}</small></span><span class="pr">{{ r.words }}</span></div>{% endfor %}</div>
+  {%- if plan.sensors %}<h3>Memory sensors</h3>
+  <div class="rlist">{% for s in plan.sensors %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI · new</span><span class="nm">{{ s.name }} <small class="sym">{{ s.sym }}</small></span><span class="pr">{{ s.type }} · {{ s.role }}</span></div>{% endfor %}</div>{% endif %}
+  <p class="hint">Everything added is marked as Hue Bridge UI's and recorded. Uninstall removes exactly these, and Undo puts the bridge back as it was, the same as for a scene change.</p>
+  {%- if plan.conflicts %}
+  <div class="conflicts" role="alert"><span class="caps">conflict: {{ plan.conflicts|length }} enabled rule{{ "" if plan.conflicts|length == 1 else "s" }} also run</span>
+    <p>Another app already reacts to {{ "this input" if plan.conflicts|length == 1 else "these inputs" }}. After installing, a press runs both.</p>
+    <div class="rlist">{% for c in plan.conflicts %}<div class="ritem" data-conflict="{{ c.id }}"><span class="badge own-foreign">{{ c.who }}</span><span class="nm">{{ c.name }} <small class="sym">rule {{ c.id }}</small></span><span class="pr">{{ c.words }}</span></div>{% endfor %}</div>
+  </div>
+  {%- endif %}
+  <form class="installform" id="installform" data-b="{{ b.id }}" data-slug="{{ b.slug }}" data-digest="{{ plan.digest }}"{% if ro %} data-ro="1"{% endif %}{% if gated %} data-gated="1"{% endif %}>
+    <input type="hidden" name="source" value="{{ plan.source_json }}">
+    {%- if plan.conflicts %}
+    <label class="check"><input type="checkbox" name="ack" value="{{ plan.conflict_ids }}"><span>Both will run. I'll remove the old one in iConnectHue or later in Hue Bridge UI.</span></label>
+    {%- endif %}
+    <div class="sheetbtns">
+      <button type="submit" class="pbtn pri"{{ ' disabled' if ro or gated }}>Install {{ plan.ops }} resources</button>
+      <a class="pbtn" href="{{ back_href }}">Back</a>
+    </div>
+    <p class="wnote{{ ' ro' if ro or gated }}" role="status" aria-live="polite"{% if not (ro or gated) %} hidden{% endif %}>{% if ro %}{{ RO_TEXT }}{% elif gated %}Installing is switched off for now. Nothing was sent.{% endif %}</p>
+  </form>
+</div>
+{%- endif %}
+{%- endmacro %}

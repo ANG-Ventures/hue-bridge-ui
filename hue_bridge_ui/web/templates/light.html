@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ lt.name }} · {% endblock %}
+{% block body %}
+{#- Page contract: back, hero + live controls, rooms + scenes, settings card, device panel last;
+    at >= 900 the right column holds rooms onwards. -#}
+{%- set gc = {"rgb": lt.rgb, "on": lt.on} -%}
+<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<div class="roomgrid">
+  <div>
+    {%- set t = ui.tgt(wr, "light", lt.bid, lt.id, lt.key in fx_live) %}
+    <div class="hero" data-ls="{{ lt.ls_token }}"><div class="glow {{ paint.glow(ambient[0]) if ambient else 'g-off' }}"></div><div class="veil"></div><div class="body">
+      <div class="caps">{{ b.name }} · {{ "plug" if lt.plug else "light" }} {{ lt.id }}{% if lt.body.get("config", {}).get("archetype") %} · {{ lt.body["config"]["archetype"] }}{% endif %}{% if lt.bid not in wr %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+      <h2>{{ lt.name }}</h2>
+      <div class="meta">{{ lt.product or lt.type }}{% if lt.rooms %} · <a href="{{ lt.rooms[0].href }}">{{ lt.rooms[0].name }}</a>{% endif %}</div>
+      <div class="meta"><span data-f="words">{% if lt.on %}On{% if not lt.plug %} · {{ lt.pct }}% · {{ lt.colour_words }}{% endif %}{% else %}Off{% endif %}</span> · {% if lt.reachable %}reachable{% else %}<span class="bad-t">unreachable</span>{% endif %}</div>
+      <div class="controls">
+        {{ ui.orb(paint, gc, "Toggle " ~ lt.name, "lg", t) }}
+        {%- if lt.plug %}<div class="hint">Smart plug: on / off only</div>
+        {%- else %}{{ ui.lum(paint, gc, lt.pct, "Brightness", lt.name, t) }}{% endif %}
+      </div>
+      {%- if lt.has_ct %}{{ ui.ctbar(paint, lt, t) }}{% endif %}
+      {%- if lt.has_colour %}{{ ui.huebar(paint, lt, t) }}{% endif %}
+      <div class="sheetbtns idrow"><button type="button" class="pbtn" data-act="identify"{{ t }} data-name="{{ lt.name }}" aria-label="Blink {{ lt.name }} once">Blink once</button></div>
+      {% if lt.key in fx_live %}{{ ui.in_effect() }}{% endif %}
+      {{ ui.note() }}
+    </div></div>
+  </div>
+  <div>
+    <div class="section first"><h3>Rooms <small>{{ lt.rooms|length }}</small></h3>
+      <div class="refs">{% for g in lt.rooms %}{% set rc = g.colour %}<a class="chip {{ paint.c(rc.rgb) }}" href="{{ g.href }}"><span class="dot"></span>{{ g.name }}</a>{% else %}<span class="hint">Not assigned to a room on its bridge</span>{% endfor %}</div></div>
+    <div class="section"><h3>In scenes <small>{{ in_scenes|length }}</small></h3>
+      {%- set cards = scene_cards(in_scenes) %}
+      <div class="scenegrid">{% for cd in cards[:6] %}{{ ui.scard(paint, cd, wr, cue=True) }}{% else %}<div class="hint">No scene includes this {{ "plug" if lt.plug else "light" }}.</div>{% endfor %}</div>
+      {%- if cards|length > 6 %}<p class="hint">+{{ cards|length - 6 }} more in the <a href="/scenes?q={{ lt.name|urlencode }}">Scenes index</a></p>{% endif %}</div>
+    {%- if not lt.plug %}
+    <div class="section"><h3>Effects</h3>{% if lt.streamable %}<a class="cta" href="/effects?tab=run&amp;light={{ b.slug }}/{{ lt.id }}"><div><b>Run an effect</b><span>candle or palette cycle, run by Hue Bridge UI; your light is put back when it stops</span></div>{{ ui.icon("chev") }}</a>{% else %}<p class="hint">{{ "An on/off plug" if lt.plug else "This light" }} cannot stream, so it cannot run a Hue Bridge UI effect.</p>{% endif %}</div>
+    {%- endif %}
+    {%- set ro = lt.bid not in wr %}
+    {#- a read-only bridge gets no form at all, only the disabled controls and the reason -#}
+    {%- set cfgtag = "div" if ro else "form" %}
+    <div class="panel settings" data-settings="light"><h3>Settings</h3>
+      <dl class="kv"><dt>Name</dt><dd data-f="name">{{ lt.name }}</dd><dt>Power-on</dt><dd data-f="startup">{{ lt.power_on }}</dd></dl>
+      {%- if ro %}<p class="hint" data-ro-reason>{{ RO_SETTINGS }}</p>{% endif %}
+      <{{ cfgtag }} class="cfgform" data-cfg="name"{{ ui.tgt(wr, "light", lt.bid, lt.id) }}>
+        <label class="field"><span class="lab">New name</span><input type="text" name="name" maxlength="32" required value="{{ lt.name }}" aria-label="New name for {{ lt.name }}"{{ " disabled" if ro }}></label>
+        <button type="submit" class="pbtn"{{ " disabled" if ro }}>Rename {{ "plug" if lt.plug else "light" }}</button>
+      </{{ cfgtag }}>
+      {%- if lt.power_on_modes %}
+      <{{ cfgtag }} class="cfgform" data-cfg="startup"{{ ui.tgt(wr, "light", lt.bid, lt.id) }}>
+        <label class="field"><span class="lab">When the power comes back</span><select name="mode" required aria-label="Power-on behaviour of {{ lt.name }}"{{ " disabled" if ro }}>{% if lt.startup_mode not in lt.power_on_modes | map("first") %}<option value="" disabled selected>Choose what happens</option>{% endif %}{% for m, words in lt.power_on_modes %}<option value="{{ m }}"{{ " selected" if m == lt.startup_mode }}>{{ words }}</option>{% endfor %}</select></label>
+        <button type="submit" class="pbtn"{{ " disabled" if ro }}>Set power-on behaviour</button>
+      </{{ cfgtag }}>
+      {%- else %}<p class="hint">This {{ "plug" if lt.plug else "light" }} reports no power-on setting, so there is nothing to change.</p>{% endif %}
+      {{ ui.note() }}
+    </div>
+    <div class="panel"><h3>Device <small class="hint">as read when the page loaded</small></h3>
+      <dl class="kv">
+        <dt>Product</dt><dd>{{ lt.product or "—" }}</dd>
+        <dt>Model</dt><dd>{{ lt.body.get("modelid") or "—" }}</dd>
+        <dt>Type</dt><dd>{{ lt.type }}</dd>
+        <dt>Bridge</dt><dd>{{ b.name }}{% if b.ip %} · {{ b.ip }}{% endif %} · API {{ b.apiversion or "?" }}</dd>
+        <dt>Reachable</dt><dd>{% if lt.reachable %}yes{% else %}<span class="bad-t">no</span>{% endif %}</dd>
+        <dt>Colour mode</dt><dd>{{ lt.colormode or "—" }}{% if lt.state.get("xy") %} · xy {{ lt.state["xy"][0] }}, {{ lt.state["xy"][1] }}{% endif %}{% if lt.ct %} · {{ lt.ct }} mired{% endif %}{% if lt.has_ct %} · white {{ lt.ct_min }}–{{ lt.ct_max }}{% endif %}</dd>
+        <dt>Effect</dt><dd>{{ lt.state.get("effect") or "none" }}</dd>
+        <dt>Firmware</dt><dd>{{ lt.body.get("swversion") or "—" }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

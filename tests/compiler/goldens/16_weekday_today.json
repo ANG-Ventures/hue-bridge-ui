@@ -1,0 +1,99 @@
+{
+ "name": "weekday_today",
+ "shape": "weekday mask including today: action runs",
+ "mirrors": "all4hue: interval restricted to weekdays",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g16",
+  "name": "G16 days",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 133
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "time_window",
+      "start": "$T(-600)",
+      "end": "$T(+600)",
+      "weekdays": [
+       "$DAY(+0)",
+       "$DAY(+2)"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 133
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "W066/T11:50:00/T12:10:00"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 133,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,129 @@
+{
+  "theme": {
+    "extend": {
+      "colors": {
+        "primary": "#ffb46a",
+        "night": "#07080c",
+        "night-2": "#0d0f15",
+        "slate": "#151822",
+        "slate-2": "#1c2030",
+        "nav": "#0a0b10",
+        "matte": "#2a2c33",
+        "ink": "#f3efe6",
+        "ink-2": "#b9b4a8",
+        "ink-3": "#7c7870",
+        "warm": "#ffb46a",
+        "ok": "#8fe3a0",
+        "warn": "#ffcf5e",
+        "bad": "#ff7a6a",
+        "on-warm": "#07080c"
+      },
+      "fontFamily": {
+        "display-xl": [
+          "Outfit"
+        ],
+        "display-lg": [
+          "Outfit"
+        ],
+        "display-md": [
+          "Outfit"
+        ],
+        "display-sm": [
+          "Outfit"
+        ],
+        "numeral": [
+          "Outfit"
+        ],
+        "body": [
+          "Nunito Sans"
+        ],
+        "body-sm": [
+          "Nunito Sans"
+        ],
+        "meta": [
+          "Nunito Sans"
+        ],
+        "kicker": [
+          "Outfit"
+        ]
+      },
+      "fontSize": {
+        "display-xl": [
+          "36px",
+          {
+            "letterSpacing": "-0.02em",
+            "fontWeight": "600"
+          }
+        ],
+        "display-lg": [
+          "28px",
+          {
+            "letterSpacing": "-0.015em",
+            "fontWeight": "600"
+          }
+        ],
+        "display-md": [
+          "20px",
+          {
+            "fontWeight": "600"
+          }
+        ],
+        "display-sm": [
+          "16px",
+          {
+            "fontWeight": "600"
+          }
+        ],
+        "numeral": [
+          "22px",
+          {
+            "fontWeight": "500"
+          }
+        ],
+        "body": [
+          "14px",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "body-sm": [
+          "13px",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "meta": [
+          "12px",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "kicker": [
+          "11px",
+          {
+            "letterSpacing": "0.14em",
+            "fontWeight": "600"
+          }
+        ]
+      },
+      "borderRadius": {
+        "pill": "999px",
+        "tile": "22px",
+        "card": "14px",
+        "chip": "10px",
+        "control": "8px",
+        "orb": "9999px"
+      },
+      "spacing": {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "12px",
+        "lg": "16px",
+        "xl": "24px",
+        "xxl": "36px",
+        "nav": "68px",
+        "touch": "44px"
+      }
+    }
+  }
+}

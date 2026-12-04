@@ -1,0 +1,95 @@
+{
+ "name": "window_wraps_midnight",
+ "shape": "a window that wraps midnight still contains now",
+ "mirrors": "hueDynamic: final period across midnight",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g15",
+  "name": "G15 wrap",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 122
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "time_window",
+      "start": "$T(+3600)",
+      "end": "$T(+1800)"
+     }
+    ]
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 122
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T13:00:00/T12:30:00"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 122,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

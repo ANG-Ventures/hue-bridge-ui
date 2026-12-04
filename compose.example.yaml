@@ -1,0 +1,44 @@
+# Hue Bridge UI for your house: the app plus a Caddy front door with a password.
+# No host paths: keys, the shared secret, the front-door password and hue_bridge_ui.env live in the `hue-bridge-ui-data`
+# volume, written by `setup`. Run from a checkout of this repository:
+#
+#   docker compose -f compose.example.yaml build
+#   docker compose -f compose.example.yaml run --rm hue-bridge-ui setup 192.168.0.50   # your bridge's IP; press its button
+#   HUE_BRIDGE_UI_HOST=192.168.0.20 docker compose -f compose.example.yaml up -d      # THIS machine's LAN IP or name
+#
+# Then open https://192.168.0.20 (HUE_BRIDGE_UI_HOST) and sign in as `owner` with the password setup printed.
+# Only Caddy publishes a port, on the LAN; Hue Bridge UI publishes none (tests/web/test_deploy.py checks both).
+name: hue-bridge-ui
+services:
+  hue-bridge-ui:
+    build: .
+    image: hue-bridge-ui:local
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    # reads what `setup` wrote (bridges, key files, secret file), then runs the subcommand (serve by default)
+    entrypoint: ["sh", "-c", 'if [ -f /data/hue_bridge_ui.env ]; then set -a; . /data/hue_bridge_ui.env; set +a; fi; exec python -m hue_bridge_ui "$$@"', "hue-bridge-ui"]
+    command: ["serve"]
+    environment:
+      HUE_BRIDGE_UI_ALLOWED_HOSTS: "localhost"   # Caddy forwards every request with Host: localhost
+    volumes:
+      - hue-bridge-ui-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [hue-bridge-ui]
+    ports:
+      - "${HUE_BRIDGE_UI_PORT:-443}:443"
+    environment:
+      HUE_BRIDGE_UI_HOST: "${HUE_BRIDGE_UI_HOST:-localhost}"
+    # basic_auth wants a bcrypt hash: make it from the password setup wrote, at every start
+    entrypoint: ["sh", "-c", 'HUE_BRIDGE_UI_PASSWORD_HASH="$$(caddy hash-password --plaintext "$$(cat /hue-bridge-ui/frontdoor.password)")" && export HUE_BRIDGE_UI_PASSWORD_HASH && exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile']
+    volumes:
+      - ./deploy/public/Caddyfile:/etc/caddy/Caddyfile:ro
+      - hue-bridge-ui-data:/hue-bridge-ui:ro
+      - caddy_data:/data
+volumes:
+  hue-bridge-ui-data: {}
+  caddy_data: {}

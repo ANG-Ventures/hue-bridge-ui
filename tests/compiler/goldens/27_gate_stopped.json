@@ -1,0 +1,158 @@
+{
+ "name": "gate_stopped",
+ "shape": "a stopped (gated) automation ignores its button",
+ "mirrors": "Hue Essentials: start or stop another automation",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g27",
+  "name": "G27 gate",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 2,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "run_automation",
+      "gate_sensor": "@gate",
+      "run": false
+     }
+    ],
+    "restrictions": []
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 211
+     }
+    ],
+    "restrictions": []
+   }
+  ],
+  "gated": true
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 2002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": false,
+   "bri": 100
+  },
+  "virtual": {
+   "gate": false
+  },
+  "unchanged": true
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "gate",
+    "name": "G27 gate gate",
+    "type": "CLIPGenericFlag",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "flag": true
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "2002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:gate/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:gate/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:gate/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 211,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

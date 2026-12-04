@@ -1,0 +1,104 @@
+{
+ "name": "motion_off_cancelled",
+ "shape": "fresh presence before the countdown matures keeps the room on",
+ "mirrors": "all4hue: fresh motion updates prevent the delayed condition from maturing",
+ "standins": {
+  "pir": "CLIPPresence",
+  "lux": "CLIPLightLevel"
+ },
+ "scenes": {},
+ "light": {
+  "on": true,
+  "bri": 100,
+  "ct": 366,
+  "transitiontime": 0
+ },
+ "source": {
+  "version": 1,
+  "id": "g21",
+  "name": "G21 vacancy",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "presence",
+     "sensor": "$pir",
+     "present": false,
+     "after_s": 4
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": false
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "pir",
+   "state": {
+    "presence": true
+   }
+  },
+  {
+   "set": "pir",
+   "state": {
+    "presence": false
+   }
+  },
+  {
+   "wait": 1
+  },
+  {
+   "set": "pir",
+   "state": {
+    "presence": true
+   }
+  },
+  {
+   "wait": 6
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 100
+  },
+  "unchanged": true
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "ddx",
+      "value": "PT00:00:04"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

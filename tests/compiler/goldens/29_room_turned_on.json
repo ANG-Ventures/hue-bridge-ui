@@ -1,0 +1,83 @@
+{
+ "name": "room_turned_on",
+ "shape": "when the room turns on (any_on change) set a colour temperature",
+ "mirrors": "all4hue: group lights-on condition as an event",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g29",
+  "name": "G29 room",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "group_power",
+     "group": "82",
+     "on": true
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "ct": 165
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "light": {
+    "on": true,
+    "bri": 100,
+    "ct": 366,
+    "transitiontime": 0
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "ct": 165
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/groups/82/state/any_on",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/groups/82/state/any_on",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "ct": 165,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

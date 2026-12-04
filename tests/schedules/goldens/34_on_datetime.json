@@ -1,0 +1,103 @@
+{
+ "name": "on_datetime",
+ "shape": "F2 absolute one-shot: fires once, then disabled",
+ "mirrors": "Hue app: timer at a date",
+ "standins": {},
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g34",
+  "name": "G34 clock",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "on",
+     "datetime": "$DATE(+120)"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 143
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "wait": 125
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 143
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "k0",
+    "name": "G34 clock k0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:k0/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 143,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ],
+  "schedules": [
+   {
+    "sym": "t0",
+    "name": "G34 clock t0",
+    "description": "Hue Bridge UI automation g34",
+    "command": {
+     "address": "/api/key:sched@<gen>/sensors/$ref:k0/state",
+     "method": "PUT",
+     "body": {
+      "status": 1
+     }
+    },
+    "localtime": "2026-10-31T12:02:00",
+    "status": "enabled",
+    "recycle": false,
+    "autodelete": false
+   }
+  ]
+ }
+}

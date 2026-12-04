@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{%- import "_plan.html" as pl -%}
+{% block title %}Plan · {{ d.name }} · {% endblock %}
+{% block body %}
+{%- set back = "/program/" ~ b.slug ~ "/" ~ d.id ~ ("?" ~ qs if qs else "") -%}
+<a class="back" href="{{ back }}">{{ ui.icon("back") }}{{ d.name }}</a>
+<div class="hgroup"><div><div class="caps">Preview · {{ KINDS[d.kind] }}{% if ro_bridge %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+  <h2>What will be written</h2><div class="sub">{{ d.name }} → {{ target.name if target else "no room picked" }} · {{ b.name }}</div></div></div>
+<div class="summary"><span class="caps">In plain words</span>{{ summary }}</div>
+{%- if f.errors %}<ul class="errs section" role="alert">{% for e in f.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+<div class="section">{{ pl.plan_block(plan, b, ro_bridge, gated, back) }}</div>
+{%- if src_json %}<details class="section more"><summary>The source, as the generic editor sees it</summary><pre class="src">{{ src_json }}</pre>
+  <form class="hint" method="post" action="/automations/{{ b.slug }}/source"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="src" value="{{ src_json }}"><button type="submit" class="linkbtn">Open it in the generic editor</button></form></details>{% endif %}
+{% endblock %}

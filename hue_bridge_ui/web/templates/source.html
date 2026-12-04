@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{%- import "_plan.html" as pl -%}
+{% block title %}Generic editor · {% endblock %}
+{% block body %}
+{%- set ro = b.id not in wr -%}
+<a class="back" href="/automations?bridge={{ b.slug }}">{{ ui.icon("back") }}Programs</a>
+<div class="hgroup"><div><div class="caps">Generic editor · {{ b.name }}{% if ro %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+  <h2>Automation source</h2><div class="sub">Anything the automation model can express: triggers, restrictions, actions, cycles, waits, virtual memory. The compiler checks it like any programmer's output.</div></div></div>
+<nav class="seg" aria-label="Bridge">{% for x in house.bridges %}<a href="/automations/{{ x.slug }}/source" class="{{ 'on' if x.id == b.id }}">{{ x.cue }}</a>{% endfor %}</nav>
+<form class="srcform section" method="post" action="/automations/{{ b.slug }}/source">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label class="field"><span class="caps">Source (JSON, schema version 1)</span>
+    <textarea id="src" name="src" rows="18" spellcheck="false" aria-label="Automation source JSON">{{ text }}</textarea></label>
+  <div class="sheetbtns"><button type="submit" class="pbtn pri">Compile and preview</button></div>
+</form>
+{%- if error %}<div class="planbox bad section" role="alert"><span class="caps">Not a valid automation</span><p>{{ error }}</p></div>{% endif %}
+{%- if plan is not none %}<div class="section">{{ pl.plan_block(plan, b, ro, programs_gated, "#src") }}</div>{% endif %}
+<details class="section more"><summary>What the model accepts</summary>
+  <p class="hint">Programs: <code>behavior</code> (trigger → actions) and <code>cycle</code> (trigger → steps, 2 to 10). Triggers: button, rotary, presence, dark, daylight, group_power, virtual_value, virtual_flag (sensor triggers take <code>after_s</code>). Restrictions: time_window, group_is, presence_is, dark_is, daylight_is, virtual_is, flag_is. Actions: recall_scene, set_group, set_light, step_group, toggle, fade_off, alert, enable_sensor, set_virtual, set_flag, run_automation, wait, raw. No schedules or resourcelinks are ever authored.</p></details>
+{% endblock %}

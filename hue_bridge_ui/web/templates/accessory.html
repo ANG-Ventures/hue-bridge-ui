@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ d.name }} · {% endblock %}
+{% block body %}
+<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<div class="stage">
+  <div class="hw">{{ hardware(d, d.program_href) }}</div>
+  <div>
+    <div class="hgroup"><div><h2>{{ d.name }}</h2><div class="sub">{{ d.product }} · {{ b.name }}{% if d.kind == "motion" %} · {{ "outdoor" if d.outdoor else "indoor" }}{% endif %}</div></div></div>
+    {%- if d.kind == "motion" %}
+    <div class="live3">
+      <div><div class="v">{% if d.presence %}<span class="warm-t">Yes</span>{% elif d.presence is none %}—{% else %}No{% endif %}</div><div class="k">motion now</div></div>
+      <div><div class="v">{{ d.lux if d.lux is not none else "—" }} <small>lux</small></div><div class="k">light level</div></div>
+      <div><div class="v">{{ d.temp_c if d.temp_c is not none else "—" }} <small>°C</small></div><div class="k">temperature</div></div>
+    </div>
+    {%- if d.lux is none or d.temp_c is none %}<p class="hint">Readings marked — are not in the bridge's current snapshot.</p>{% endif %}
+    {%- endif %}
+    {#- the page's action comes before the long "what it does now" list -#}
+    <div class="section"><a class="cta" href="{{ d.program_href }}"><div><b>Program this {{ KINDS[d.kind]|replace("Hue ", "") }}</b><span>{{ "What motion turns on, when, and what happens after, drawn as the sensor" if d.kind == "motion" else "What each button or input does, drawn as the hardware" }}</span></div>{{ ui.icon("chev") }}</a></div>
+    {%- if grid %}{{ does_now(grid, b) }}{% endif %}
+    {%- if motion %}{{ motion_now(motion, b) }}{% endif %}
+    {%- if motion %}{{ motion_settings(motion, d, b, wr) }}{% endif %}
+    <p class="headroom section" data-headroom="{{ headroom if headroom is not none else '' }}">{% if headroom is none %}{{ b.name }}: rules Hue Bridge UI may use <span class="badge warn">not in this snapshot</span>{% else %}{{ b.name }}: <span class="badge {{ 'bad' if headroom == 0 else 'warn' if headroom <= 8 else 'ok' }}">{{ headroom }}</span> rule{{ "" if headroom == 1 else "s" }} Hue Bridge UI may use{% endif %}</p>
+    <div class="panel section"><h3>Device</h3>
+      <dl class="kv">
+        <dt>Kind</dt><dd>{{ KINDS[d.kind] }}</dd>
+        <dt>Model</dt><dd>{{ d.model or "—" }}</dd>
+        <dt>Bridge</dt><dd>{{ b.name }}{% if b.ip %} · {{ b.ip }}{% endif %}</dd>
+        <dt>Battery</dt><dd>{{ ui.battery(paint, d) }}</dd>
+        <dt>Reachable</dt><dd>{% if d.reachable %}yes{% else %}<span class="bad-t">no</span>{% endif %}</dd>
+        <dt>Last event</dt><dd>{{ ago(d.lastupdated) }}</dd>
+        {%- if d.kind == "wall" %}<dt>Inputs</dt><dd>{{ d.inputs }} · mode {{ d.devicemode or "—" }}</dd>{% endif %}
+        <dt>Bridge entries</dt><dd>{% for sid, e in d.entries %}{{ e.get("type") }} {{ sid }}{{ ", " if not loop.last }}{% endfor %}</dd>
+        {%- if d.room %}<dt>Room{% if d.room_by_name %} (by name){% endif %}</dt><dd><a href="{{ d.room.href }}">{{ d.room.name }}</a></dd>{% endif %}
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{#- "what it does now", one row per physical input, one cell per gesture the hardware reports. Every rule
+    on that buttonevent is listed with its owner; disabled / resourcedeleted rules are dimmed and say so.
+    a rule leads with what it does in words; its raw bridge name follows, small.
+    only the gestures with a rule are listed; the rest are counted on one line. -#}
+{%- macro rule_line(r) -%}
+<div class="nrule{{ ' off' if r.status != 'enabled' }}" data-rule="{{ r.id }}"><span class="badge {{ r.cls }}">{{ r.who }}</span><span class="nm">{{ r.words or r.name }}</span><span class="pr">{{ r.name }}{% if r.status != "enabled" %} · {{ r.status or "no status" }}{% endif %}</span></div>
+{%- endmacro %}
+
+{%- macro does_now(grid, b) -%}
+<section class="section">
+  <div class="hgroup"><div><h3>What it does now</h3><div class="sub">Every rule on {{ b.name }} that reacts to each input. Rules another app made are shown, never edited.</div></div></div>
+  {%- set idle = grid.rows|map(attribute="cells")|map("reject")|map("list")|map("length")|sum %}
+  <div class="ngrid">
+  {%- for row in grid.rows %}{% if row.cells|select|list %}
+    <div class="nrow" data-row="{{ loop.index }}"><div class="nlab"><b>{{ row.label }}</b>{% if row.both_run %} <span class="badge warn">both run</span>{% endif %}</div>
+      <div class="ncells">
+      {%- set rl = loop.index %}
+      {%- for cell in row.cells %}{% if cell %}
+        {%- set col = grid.cols[loop.index0] if row.label != "Ring" else "turn" %}
+        <div class="ncell" data-cell="{{ rl }}-{{ col }}"><span class="caps">{{ col }}</span>{% for r in cell %}{{ rule_line(r) }}{% endfor %}</div>
+      {%- endif %}{% endfor %}
+      </div></div>
+  {%- endif %}{% endfor %}
+  </div>
+  {%- if idle %}<p class="hint nidle" data-idle="{{ idle }}">{{ idle }} gesture{{ " does" if idle == 1 else "s do" }} nothing.</p>{% endif %}
+  {%- if grid.other %}<h3 class="section">Other events</h3><p class="hint">Rules on this switch's button events that the grid has no cell for.</p><div class="rlist">{% for r in grid.other %}{{ rule_line(r) }}{% endfor %}</div>{% endif %}
+  {%- if grid.helpers %}<h3 class="section">Helpers</h3><p class="hint">Rules that watch this device without reading a button (timers, memory).</p><div class="rlist">{% for r in grid.helpers %}{{ rule_line(r) }}{% endfor %}</div>{% endif %}
+</section>
+{%- endmacro %}
+
+{#- "what it does now" per period (time window in words), every enabled rule on the sensor's entries. -#}
+{%- macro motion_now(mo, b) -%}
+<section class="section">
+  <div class="hgroup"><div><h3>What it does now</h3><div class="sub">Every enabled rule on {{ b.name }} that reacts to this sensor, by time of day. Rules another app made are shown, never edited.</div></div></div>
+  {%- if mo.both %}<p><span class="badge warn">both run</span> Hue Bridge UI and another app both react to motion here.</p>{% endif %}
+  {%- for w, rs in mo.periods %}
+  <div class="nrow mperiod" data-period="{{ w }}"><div class="nlab"><b>{{ w|capitalize }}</b></div>
+    <div class="rlist">{% for r in rs %}{{ rule_line(r) }}{% endfor %}</div></div>
+  {%- else %}<p class="hint">No enabled rule on {{ b.name }} reacts to this sensor.</p>{% endfor %}
+  {%- if mo.disabled %}<p class="hint">{{ mo.disabled }} disabled rule{{ "" if mo.disabled == 1 else "s" }} on this sensor not shown.</p>{% endif %}
+</section>
+{%- endmacro %}
+
+{#- sensitivity is written through WriteKind.device_config (DirectControl.set_motion_config); the rest is shown as read. -#}
+{%- macro motion_settings(mo, d, b, wr) -%}
+{%- set ro = b.id not in wr %}
+{#- a read-only bridge gets no form at all, only the disabled controls and the reason -#}
+{%- set cfgtag = "div" if ro else "form" %}
+<div class="panel section" data-settings="motion"><h3>Sensor settings</h3>
+  <dl class="kv">
+    <dt>Sensitivity</dt><dd data-f="sensitivity">{% if mo.sensitivity is not none %}{{ mo.sensitivity }}{% if mo.sensitivitymax is not none %} of {{ mo.sensitivitymax }}{% endif %}{% else %}—{% endif %}</dd>
+    <dt>Dark below</dt><dd>{% if mo.lux is not none %}about {{ mo.lux }} lux{% else %}—{% endif %}</dd>
+    <dt>LED on motion</dt><dd>{% if mo.led is none %}—{% elif mo.led %}on{% else %}off{% endif %}</dd>
+    <dt>Enabled</dt><dd>{% if mo.on is none %}—{% elif mo.on %}yes{% else %}<span class="bad-t">no</span>{% endif %}</dd>
+    <dt>Daylight</dt><dd>{% if mo.daylight %}the bridge's sunrise / sunset (sensor {{ mo.daylight.id }}{% if mo.daylight.sunrise is not none and mo.daylight.sunset is not none %}, sunrise {{ "%+d"|format(mo.daylight.sunrise) }} min, sunset {{ "%+d"|format(mo.daylight.sunset) }} min{% endif %}){% else %}this bridge has no daylight sensor{% endif %}</dd>
+  </dl>
+  <p class="hint">Change the LED and Enabled settings in the Hue app.</p>
+  {%- if ro %}<p class="hint" data-ro-reason>{{ RO_SETTINGS }}</p>{% endif %}
+  {%- if mo.sensitivitymax is integer and mo.sensitivitymax > 0 %}
+  <{{ cfgtag }} class="cfgform" data-cfg="sensitivity" data-max="{{ mo.sensitivitymax }}" data-k="motion" data-b="{{ d.bid }}" data-id="{{ d.id }}"{% if ro %} data-ro="1"{% endif %}>
+    <label class="field"><span class="lab">Sensitivity, 0 (least) to {{ mo.sensitivitymax }} (most)</span><select name="sensitivity" aria-label="Sensitivity of {{ d.name }}"{{ " disabled" if ro }}>{% for v in range(mo.sensitivitymax + 1) %}<option value="{{ v }}"{{ " selected" if v == mo.sensitivity }}>{{ v }}</option>{% endfor %}</select></label>
+    <button type="submit" class="pbtn"{{ " disabled" if ro }}>Set sensitivity</button>
+  </{{ cfgtag }}>
+  {%- else %}<p class="hint">This sensor reports no sensitivity range, so Hue Bridge UI does not change it.</p>{% endif %}
+  {{ ui.note() }}
+</div>
+{%- endmacro %}
+
+{#- each drawn button opens the programmer at its binding (program.html `hw_links`) -#}
+{%- macro hardware(d, base) -%}
+{%- if d.kind == "dimmer" %}<div class="remote" role="group" aria-label="Hue dimmer switch">{% for sym, nm in (("I", "On"), ("▲", "Brighter"), ("▼", "Dimmer"), ("O", "Off")) %}<a href="{{ base }}#bind-b{{ loop.index }}" aria-label="Program the {{ nm }} button">{{ sym }}</a>{% endfor %}</div>
+{%- elif d.kind == "wall" %}<div class="plate" role="group" aria-label="Wall switch plate, {{ d.inputs }} input{{ 's' if d.inputs > 1 }}">{% for i in range(d.inputs) %}<a href="{{ base }}#bind-b{{ i + 1 }}" aria-label="Program {{ 'input ' ~ (i + 1) if d.inputs > 1 else 'the switch' }}">▲<br>▼</a>{% endfor %}</div>
+{%- elif d.kind == "dial" %}<div class="tapdial" role="group" aria-label="Hue tap dial">{% for i in range(1, 5) %}<a href="{{ base }}#bind-b{{ i }}" aria-label="Program button {{ i }}">{{ i }}</a>{% endfor %}</div>
+{%- else %}<div class="puck" role="group" aria-label="Hue motion sensor"><a href="{{ base }}#bind-p1" aria-label="Program what motion does"><i></i></a></div>{% endif -%}
+{%- endmacro %}

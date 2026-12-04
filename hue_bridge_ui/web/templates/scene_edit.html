@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ sc.name if sc else "New scene" }} · {% endblock %}
+{% block body %}
+{%- set bid = sc.bid if sc else (g.bid if g else "") -%}
+{%- set ro = bid not in wr -%}
+{%- set editable = (not sc) or ours -%}
+{#- a NEW scene needs a usable slot on its bridge (`/capacity` "usable by Hue Bridge UI"); unread = not guarded here, the writer still checks -#}
+{%- set full = (not sc) and g and g.bridge.scene_slots == 0 -%}
+<a class="back" href="{{ g.href if g else '/scenes' }}">{{ ui.icon("back") }}{{ g.name if g else "Scenes" }}</a>
+<div class="hgroup"><div><div class="caps">{{ "Scene" if sc else "New scene" }}{% if g %} · {{ g.name }} · {{ g.bridge.name }}{% endif %}{% if sc and ours %} · made here{% elif sc %} · another app's{% endif %}{% if bid and ro %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+  <h2>{{ sc.name if sc else "New scene" }}</h2>
+  <div class="sub">{% if g or sc %}{{ lights|length }} lights{% else %}Pick a room to start from{% endif %}{% if sc and sc.locked %} · locked (used by a rule){% endif %}</div></div></div>
+{%- if not sc %}
+<nav class="srcseg" aria-label="Start from">
+  <a href="/scenes/new?room={{ room_q }}&amp;mode=current" class="{{ 'on' if mode == 'current' }}">Current state</a>
+  <a href="/scenes/new?room={{ room_q }}&amp;mode=palette" class="{{ 'on' if mode == 'palette' }}">Palette</a>
+  <a href="/scenes/new?room={{ room_q }}&amp;mode=gradient" class="{{ 'on' if mode == 'gradient' }}">Gradient</a>
+</nav>
+{%- endif %}
+{%- if lights %}
+<div class="editgrid">
+ <div>
+  <form class="sceneform" id="sceneform" data-mode="{{ mode }}" data-b="{{ bid }}" data-slug="{{ sc.slug if sc else g.bridge.slug }}"{% if ro %} data-ro="1"{% endif %}{% if sc %} data-sid="{{ sc.id }}"{% endif %}{% if not editable %} data-locked="1"{% endif %}{% if full %} data-full="1"{% endif %}>
+   {%- if editable and mode == "palette" %}
+   <div class="section first"><h3>Palette <small>tap up to 5 colours; they are dealt across the lights in order</small></h3>
+     <div class="palette" data-role="pick">{% for p in palette %}<button type="button" class="pal {{ paint.c(p[3]) }}{{ ' on' if p[0] in picked }}" data-n="{{ p[0] }}"{% if p[1] %} data-ct="{{ p[1] }}"{% else %} data-x="{{ p[2][0] }}" data-y="{{ p[2][1] }}"{% endif %} data-rgb="{{ '%02x%02x%02x'|format(*p[3]) }}" aria-pressed="{{ 'true' if p[0] in picked else 'false' }}" aria-label="{{ p[0] }}"></button>{% endfor %}</div></div>
+   {%- elif editable and mode == "gradient" %}
+   <div class="section first"><h3>Gradient <small>a strip of colour stops; light n of N samples it at n/(N−1)</small></h3>
+     <div class="stops" data-role="stops">{% for p in picked %}<span class="chip">{{ p }}</span>{% endfor %}</div>
+     <div class="palette" data-role="stopcol">{% for p in palette %}<button type="button" class="pal {{ paint.c(p[3]) }}{{ ' on' if p[0] in picked }}" data-n="{{ p[0] }}"{% if p[1] %} data-ct="{{ p[1] }}"{% else %} data-x="{{ p[2][0] }}" data-y="{{ p[2][1] }}"{% endif %} data-rgb="{{ '%02x%02x%02x'|format(*p[3]) }}" aria-pressed="{{ 'true' if p[0] in picked else 'false' }}" aria-label="{{ p[0] }}"></button>{% endfor %}</div>
+     <p class="hint">Tap colours in order to set the stops (2 to 5); tap a lit one again to drop it.</p></div>
+   {%- endif %}
+   <div class="section{{ ' first' if mode == 'current' or not editable }}"><h3>Lights <small>{% if sc and stored_ls is not none %}as the scene stores them{% elif sc %}light-states not read: shown as the lights are now{% else %}as the new scene would store them{% endif %}</small></h3>
+   {%- if editable %}
+   <div class="setall" data-role="setall"><span class="caps">Set all</span>
+     <div class="vlum"><input type="range" min="1" max="254" value="200" data-a="bri" aria-label="Brightness, all lights"></div>
+     <div class="ctbar sm"><input type="range" min="153" max="500" value="283" data-a="ct" aria-label="White, all lights"></div>
+     <div class="ctbar hue sm"><input type="range" min="0" max="359" value="30" data-a="hue" aria-label="Colour, all lights"></div>
+     <button type="button" class="pbtn" data-role="applyall">Apply to all lights</button>
+   </div>
+   {%- endif %}
+   <div class="swatches">
+   {%- for d in drafts %}
+     <div class="swt" data-draft="{{ d|tojson|forceescape }}">
+       <span class="orb{% if d.on %} on {{ paint.c(d.rgb) }}{% endif %}">{{ ui.icon("power") }}</span><span class="nm">{{ d.name }}</span>
+       {%- if editable %}
+       <label class="mini"><input type="checkbox" data-e="on"{{ " checked" if d.on }}> on</label>
+       {%- if not d.plug %}
+       <div class="vlum"><input type="range" min="1" max="254" value="{{ d.bri }}" data-e="bri" aria-label="Brightness {{ d.name }}"></div>
+       {%- if d.ctc %}<div class="ctbar sm"><input type="range" min="{{ d.ctmin }}" max="{{ d.ctmax }}" value="{{ d.ctr }}" data-e="ct" aria-label="White {{ d.name }}"></div>{% endif %}
+       {%- if d.col %}<div class="ctbar hue sm"><input type="range" min="0" max="359" value="{{ d.hue }}" data-e="hue" aria-label="Colour {{ d.name }}"></div>{% endif %}
+       {%- endif %}
+       {%- endif %}
+       <span class="v num" data-f="desc">{{ d.desc }}</span>
+     </div>
+   {%- endfor %}
+   </div></div>
+   {%- if editable %}
+   <label class="field"><span class="caps">Transition</span><select name="tt" aria-label="Transition time"><option value="0">instant</option><option value="4" selected>0.4 s</option><option value="10">1 s</option><option value="20">2 s</option><option value="50">5 s</option></select></label>
+   {%- endif %}
+   {%- if editable %}
+   {#- the name and Save ride a sticky bar, the effects Run bar's pattern, so Save is in the window
+       at every size however many lights the room has; the result note sits in the bar beside it -#}
+   <div class="actbar scenebar" role="region" aria-label="Name and save the scene">
+     <div class="actbar-what"><label class="field"><span class="caps">Name</span><input type="text" name="name" maxlength="32" value="{{ sc.name if sc else default_name }}" required aria-label="Scene name"></label>{{ ui.note() }}</div>
+     <button type="submit" class="pbtn pri" data-act="save"{% if full %} disabled{% endif %}>{{ "Save scene" if sc else ("Save to " ~ g.name) }}</button>
+   </div>
+   {%- else %}
+   {{ ui.note() }}
+   {%- endif %}
+   <div class="sheetbtns">
+     {%- if editable %}<button type="button" class="pbtn" data-act="try"{% if ro %} data-ro="1"{% endif %}>Try it</button>
+     <button type="button" class="pbtn" data-act="discard" hidden>Discard</button>{% endif %}
+     {%- if sc and sc.home %}<button type="button" class="pbtn" data-act="recall"{{ ui.tgt(wr, "group", sc.bid, sc.home.id) }} data-s="{{ sc.id }}">Recall in {{ sc.home.name }}</button>{% endif %}
+     {%- if sc %}<button type="button" class="pbtn" data-act="dup" data-k="scene" data-b="{{ sc.bid }}" data-id="{{ sc.id }}"{% if ro %} data-ro="1"{% endif %}>{{ "Duplicate" if ours else "Duplicate as mine" }}</button>{% endif %}
+     {%- if sc and ours %}<button type="button" class="pbtn danger" data-act="delsheet"{% if ro %} data-ro="1"{% endif %}>Delete scene</button>{% endif %}
+   </div>
+   {%- if full %}<p class="hint">{{ g.bridge.cue|capitalize }} has no scene slots Hue Bridge UI may use. Free one on <a href="/capacity">capacity</a>.</p>{% endif %}
+  </form>
+ </div>
+ <div>
+  <div class="panel">
+   <h3>Used by <small>rules and timers on {{ g.bridge.name if g else "its bridge" }} that recall it</small></h3>
+   {%- if not sc %}<p class="hint">Nothing yet: a new scene is used by nothing until a switch or sensor is programmed with it.</p>
+   {%- elif used_by %}<div class="rlist">{% for u in used_by %}<div class="ritem"><span class="badge {{ 'own-ours' if u.who == 'Hue Bridge UI' else 'own-foreign' }}">{{ u.who }}</span><span class="nm">{{ u.name }}</span><span class="pr">{{ u.cls }} {{ u.id }}{% if u.status %} · {{ u.status }}{% endif %}</span></div>{% endfor %}</div>
+   {%- else %}<p class="hint">No rule or timer on this bridge recalls this scene.</p>{% endif %}
+   <p class="hint">{% if sc and not ours %}Made by another app: Hue Bridge UI recalls it but never edits it. Duplicate as mine makes a copy you can edit; this one stays as it is.{% elif sc %}Made here: edit, duplicate and undo go through Hue Bridge UI's receipts.{% else %}Saving writes a new scene to {{ g.name }} on {{ g.bridge.name }}, tagged as Hue Bridge UI's.{% endif %}</p>
+  </div>
+ </div>
+</div>
+{%- elif not g %}
+<div class="section first"><h3>Pick a room</h3><div class="refs">{% for gg in house.groups if gg.type == "Room" %}<a class="chip" href="/scenes/new?room={{ gg.bridge.slug }}/{{ gg.id }}&amp;mode={{ mode }}">{{ gg.name }}</a>{% endfor %}</div></div>
+{%- endif %}
+{%- if sc and ours %}
+<div class="sheet" id="delsheet" role="dialog" aria-modal="true" aria-labelledby="delsheet-t" hidden>
+  <form class="sheetcard" data-b="{{ sc.bid }}" data-sid="{{ sc.id }}" data-name="{{ sc.name }}" data-back="{{ g.href if g else '/scenes' }}">
+    <h3 id="delsheet-t">Delete {{ sc.name }}?</h3>
+    <p class="hint">Delete can't be undone. Type the scene's name to delete it.</p>
+    <label class="field"><span class="caps">Scene name</span><input type="text" name="confirm" autocomplete="off" aria-label="Type the scene name to confirm"></label>
+    {{ ui.note() }}
+    <div class="sheetbtns"><button type="submit" class="pbtn danger" disabled>Delete scene</button><button type="button" class="pbtn" data-role="cancel">Cancel</button></div>
+  </form>
+</div>
+{%- endif %}
+{% endblock %}

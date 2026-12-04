@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block body %}
+{%- set n_on = house.lights|selectattr("on")|list|length -%}
+<section>
+  <div class="hgroup"><div><h2>Home</h2><div class="sub num">{{ n_on }} of {{ house.lights|length }} lights on · {{ house.groups|selectattr("type", "equalto", "Room")|list|length }} rooms, {{ house.groups|selectattr("type", "equalto", "Zone")|list|length }} zones</div></div>
+    <nav class="seg" aria-label="Show"><a href="/?f=all" class="{{ 'on' if flt == 'all' }}">All</a><a href="/?f=room" class="{{ 'on' if flt == 'room' }}">Rooms</a><a href="/?f=zone" class="{{ 'on' if flt == 'zone' }}">Zones</a></nav></div>
+
+  <div class="favs">
+    <div class="favrow"><span class="caps">Pinned</span><div class="favstrip">
+      {%- for g in pinned %}{{ fav(g) }}{% else %}<span class="fav empty">Pin a room from its page and it lives here</span>{% endfor -%}
+    </div></div>
+  </div>
+
+  <form class="searchrow" method="get" id="tilesearch" role="search">{{ ui.icon("search") }}<input type="search" placeholder="Search rooms and zones" aria-label="Search rooms and zones" autocomplete="off"><button type="button" class="clr" aria-label="Clear search" hidden>×</button></form>
+  <p class="hint" id="tilenone" role="status" hidden>No room or zone matches.</p>
+  <div class="tiles">
+  {%- for g in groups %}{% set gc = g.colour %}
+    <article class="tile{{ '' if gc.on else ' dark' }}" data-name="{{ g.name }}" data-ls="{{ g.ls_attr }}">
+      <div class="glow {{ paint.glow(gc) }}"></div><div class="veil"></div>
+      <div class="body">
+        <a class="open" href="{{ g.href }}" aria-label="Open {{ g.name }}"></a>
+        <div class="head"><div class="name">{{ g.name }}</div>
+          <div class="meta"><span data-f="count"><b>{{ g.lit|length }}</b>/{{ g.lights|length }} on{% if gc.on %} · {{ g.pct }}%{% endif %}</span> <span class="br">· {% if g.type == "Zone" %}zone · {% endif %}{{ g.bridge.cue }}</span></div></div>
+        {%- set t = ui.tgt(wr, "group", g.bid, g.id) %}
+        <div class="controls">{{ ui.orb(paint, gc, "Toggle " ~ g.name, "", t) }}{{ ui.lum(paint, gc, g.pct, "Brightness", g.name, t) }}</div>
+        {{ ui.note() }}
+        <div class="chips">
+          {%- set cards = scene_cards(g.scenes, 6) %}
+          {%- for cd in cards[:6] %}{{ ui.scene_chip(paint, cd, wr) }}{% endfor -%}
+          {%- if cards|length > 6 %}<a class="chip" href="{{ g.href }}">+{{ cards|length - 6 }} more</a>{% endif -%}
+          {%- if not g.scenes %}<span class="hint">No scenes for this {{ g.type|lower }}</span>{% endif -%}
+        </div>
+      </div>
+    </article>
+  {%- endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{%- macro fav(g) -%}
+{%- set gc = g.colour -%}
+<div class="fav{% if gc.on %} {{ paint.c(gc.rgb) }}{% else %} dark{% endif %}" data-ls="{{ g.ls_attr }}">{{ ui.orb(paint, gc, "Toggle " ~ g.name, "", ui.tgt(wr, "group", g.bid, g.id)) }}<a href="{{ g.href }}"><span class="t">{{ g.name }}</span><span class="s">{% if gc.on %}{{ g.lit|length }}/{{ g.lights|length }} on · {{ g.pct }}%{% else %}off{% endif %}{% if g.type == "Zone" %} · zone{% endif %}</span></a></div>
+{%- endmacro %}

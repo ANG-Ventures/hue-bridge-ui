@@ -1,0 +1,221 @@
+{
+ "name": "layer_mode_switch",
+ "shape": "button 4 selects a layer; button 1 acts per layer (virtual integer)",
+ "mirrors": "all4hue: layered switch with an active-layer variable",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g25",
+  "name": "G25 layers",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 4,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_virtual",
+      "sensor": "@mode",
+      "value": 1
+     }
+    ],
+    "restrictions": []
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 50
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "virtual_is",
+      "sensor": "@mode",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 250
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "virtual_is",
+      "sensor": "@mode",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "virtuals": [
+   {
+    "name": "mode",
+    "flag": false,
+    "initial": 0
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 4002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 250
+  },
+  "virtual": {
+   "v_mode": 1
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "v_mode",
+    "name": "G25 layers v_mode",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "4002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:v_mode/state",
+      "method": "PUT",
+      "body": {
+       "status": 1
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:v_mode/state/status",
+      "operator": "eq",
+      "value": "0"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 50,
+       "transitiontime": 0
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r2",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:v_mode/state/status",
+      "operator": "eq",
+      "value": "1"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 250,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

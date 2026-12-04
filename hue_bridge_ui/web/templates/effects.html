@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Effects · {% endblock %}
+{#- Three tabs: Run (host-streamed: candle, palette cycle) · Bridge-stored (sequences) · Running.
+    Every op carries its residency badge; a preempted row offers Dismiss only (no override). -#}
+{%- macro badge(res) -%}{%- set bd = fx_badge[res] if res in fx_badge else fx_badge["host"] -%}
+<span class="fxbadge fx-{{ res }}" title="{{ bd[1] }}">{{ bd[0] }}</span>
+{%- endmacro %}
+{%- macro fxrow(r) -%}
+      <div class="ritem fxrow" data-op="{{ r.op_id }}" data-b="{{ r.bridge_id }}" data-lights="{{ r.lights|join(',') }}" data-spec='{{ r.spec|tojson }}'{% if r.bridge_id not in fx_wr %} data-ro="1"{% endif %}>
+        <div><span class="nm">{{ r.effect }}</span> {{ badge(r.residency) }}
+          <span class="pr">{% for lid in r.lights %}{% set nm = names.get(r.bridge_id ~ '/' ~ lid) %}<span class="lorb">{{ nm or ('light ' ~ lid) }}</span>{% endfor %}{% if r.started_at %} · started {{ since(r.started_at) }}{% endif %}</span>
+          <span class="fxstate tone-{{ r.tone }}" data-f="state">{{ r.state }}</span></div>
+        <div class="fxacts">
+          {%- for a in r.actions %}
+          {%- if a == "stop" %}<button type="button" class="pbtn pri" data-fx="stop">Stop &amp; restore</button>
+          {%- elif a == "restore" %}<button type="button" class="pbtn" data-fx="restore">Restore again</button>
+          {%- elif a == "run_again" and r.residency == "host" %}<button type="button" class="pbtn" data-fx="again">Run again</button>
+          {%- elif a == "dismiss" %}<button type="button" class="pbtn" data-fx="dismiss">Dismiss</button>{% endif %}
+          {%- endfor %}</div>
+        {{ ui.note() }}
+      </div>
+{%- endmacro %}
+{%- macro fxoff_line() -%}
+<p class="hint fxoff" role="note">{% if fx_off %}Effects are switched on for {{ fx_off|join(", ") }} only.{% else %}Effects are not switched on for any bridge.{% endif %}</p>
+{%- endmacro %}
+{% block body %}
+{%- set qs = ("&" ~ q) if q else "" -%}
+<section class="fxpage">
+  <div class="hgroup"><div><h2>Effects</h2><div class="sub">Candle and palette cycle run on Hue Bridge UI · sequences are stored on the bridge</div></div>
+    <nav class="seg" aria-label="Tab"><a href="/effects?tab=run{{ qs }}" class="{{ 'on' if tab == 'run' }}">Run</a><a href="/effects?tab=bridge{{ qs }}" class="{{ 'on' if tab == 'bridge' }}">Bridge-stored</a><a href="/effects?tab=running{{ qs }}" class="{{ 'on' if tab == 'running' }}">Running&nbsp;<b class="num" data-f="fxtab"{% if not fx_n %} hidden{% endif %}>{{ fx_n }}</b></a></nav></div>
+  {%- if not fx_on %}
+  <div class="soon" role="note"><i></i><div><b>Effects are read-only here</b><span>This server has no effects engine or no writable bridge, so nothing can start. The pickers show what would run.</span></div></div>
+  {%- endif %}
+
+  {%- if tab != "running" %}
+  {%- set chips %}<div class="refs fxrooms">{% for gg in house.groups if gg.type == "Room" and (tab == "bridge" or gg.lights|selectattr("streamable")|list) %}<a class="chip{{ ' chip-selected' if g and gg.key == g.key }}" href="/effects?tab={{ tab }}&room={{ gg.bridge.slug }}/{{ gg.id }}"{% if g and gg.key == g.key %} aria-current="true"{% endif %}>{{ gg.name }}<small>&nbsp;· {{ gg.bridge.cue }}</small></a>{% endfor %}</div>{% endset %}
+  {%- if g %}
+  <details class="section first fxroompick"><summary><h3>Room <small>{{ g.name }} · {{ g.bridge.cue }}</small></h3><span class="pbtn">Change room</span></summary>
+    {{ chips }}</details>
+  {%- else %}
+  <div class="section first"><h3>Room <small>{{ lt.name if lt else "pick one" }}</small></h3>
+    {{ chips }}</div>
+  {%- endif %}
+  {%- endif %}
+
+  {%- if tab == "run" %}
+  {%- if (g or lt) and fx_off is not none %}
+  {{ fxoff_line() }}
+  {%- elif g or lt %}
+  {%- set ro = not b or b.id not in fx_wr %}
+  <form class="fxform" id="fxrun" data-b="{{ b.id }}"{% if ro %} data-ro="1"{% endif %}>
+    <div class="section"><h3>Lights <small>{{ picked|length }} can stream · at most 10</small></h3>
+      <div class="lightpick">{% for x in (g.lights if g else [lt]) %}{% set drv = (x.bid ~ '/' ~ x.id) in fx_live %}
+        <label class="chip lchip{{ ' sel' if x.streamable and not drv }}"><input type="checkbox" name="light" value="{{ x.id }}"{% if x.streamable and not drv %} checked{% elif not x.streamable %} disabled{% endif %}><span class="orb xs{% if x.on %} on {{ paint.c(x.rgb) }}{% endif %}"></span>{{ x.name }}{% if not x.streamable %}<small>&nbsp;· {{ "on/off plug, can't stream" if x.plug else "can't stream" }}</small>{% elif drv %}<small data-f="drv">&nbsp;· in effect</small>{% endif %}</label>
+      {%- endfor %}</div></div>
+    <div class="section"><h3>Effect</h3>
+      <div class="fxcards" role="radiogroup" aria-label="Effect">
+        <label class="fxcard sel"><input type="radio" name="kind" value="candle" checked><span class="t">Candle</span><span class="d">Each light flickers on its own inside the band, in one warm colour.</span>{{ badge("host") }}</label>
+        <label class="fxcard"><input type="radio" name="kind" value="palette_cycle"><span class="t">Palette cycle</span><span class="d">The lights walk through your colours, together or offset.</span>{{ badge("host") }}</label>
+      </div></div>
+    <div class="section fxparams">
+      <div class="field"><span class="lab">Brightness band</span>
+        <div class="band"><label><span class="hint">low</span><input type="range" name="bri_lo" min="1" max="254" value="60" aria-label="Lowest brightness"></label><label><span class="hint">high</span><input type="range" name="bri_hi" min="1" max="254" value="200" aria-label="Highest brightness"></label></div>
+        <div class="hint num" data-f="band">24% to 79%</div></div>
+      <div class="field"><span class="lab">Speed</span>
+        <div class="optchips" role="radiogroup" aria-label="Speed">{% for name, v in (("Slow", 20), ("Medium", 50), ("Fast", 80)) %}<label class="chip{{ ' sel' if v == 50 }}"><input type="radio" name="preset" value="{{ v }}"{% if v == 50 %} checked{% endif %}>{{ name }}</label>{% endfor %}</div>
+        <input type="range" name="speed" min="0" max="100" value="50" aria-label="Speed, slow to fast"><div class="hint num" data-f="speed"></div></div>
+      <div class="field" data-for="candle"><span class="lab">Colour</span>
+        <div class="palette fxpal" data-pick="one">{% for s in swatches %}<button type="button" class="pal {{ paint.c(s.rgb) }}{{ ' on' if s.name == 'Candle' }}" data-x="{{ s.x }}" data-y="{{ s.y }}" aria-pressed="{{ 'true' if s.name == 'Candle' else 'false' }}" aria-label="{{ s.name }}" title="{{ s.name }}"></button>{% endfor %}</div></div>
+      <div class="field" data-for="palette_cycle" hidden><span class="lab">Palette <small>2 to 8</small></span>
+        <div class="palette fxpal" data-pick="many">{% for s in swatches %}<button type="button" class="pal {{ paint.c(s.rgb) }}{{ ' on' if s.name in ('Ember', 'Gold', 'Rose') }}" data-x="{{ s.x }}" data-y="{{ s.y }}" aria-pressed="{{ 'true' if s.name in ('Ember', 'Gold', 'Rose') else 'false' }}" aria-label="{{ s.name }}" title="{{ s.name }}"></button>{% endfor %}</div></div>
+      <div class="field" data-for="palette_cycle" hidden><span class="lab">Order</span>
+        <div class="optchips">{% for v, name in (("sequence", "In order"), ("random", "Random")) %}<label class="chip{{ ' sel' if loop.first }}"><input type="radio" name="order" value="{{ v }}"{% if loop.first %} checked{% endif %}>{{ name }}</label>{% endfor %}</div></div>
+      <div class="field" data-for="palette_cycle" hidden><span class="lab">Spread</span>
+        <div class="optchips">{% for v, name in (("together", "Together"), ("offset", "Offset")) %}<label class="chip{{ ' sel' if loop.first }}"><input type="radio" name="spread" value="{{ v }}"{% if loop.first %} checked{% endif %}>{{ name }}</label>{% endfor %}</div></div>
+    </div>
+    <p class="hint fxres">{{ badge("host") }} stops if Hue Bridge UI stops; your lights are put back.</p>
+  </form>
+  {#- The one action of the Run tab, sticky at the bottom of the page section so it is in the window at every size:
+      it names the picked effect and lights, and after Start it turns into the running state with
+      Stop & restore in place. Outside the form so its stickiness spans the whole section; `form=` submits #fxrun.
+      `bar`: the server's live host op on these lights, so a reload shows it running, not "Start". -#}
+  {%- set n = bar.lights|length if bar else picked|length %}
+  <div class="fxbar" id="fxbar" data-state="{{ 'running' if bar else 'idle' }}" data-room="{{ g.name if g else lt.name }}"{% if bar %} data-op="{{ bar.op_id }}" data-lights="{{ bar.lights|join(',') }}" data-spec='{{ bar.spec|tojson }}' data-row="{{ bar.state }}"{% if bar_who %} data-who="{{ bar_who }}" data-stop="{{ bar_stop }}"{% endif %}{% endif %} role="region" aria-label="Start the effect">
+    <div class="fxbar-what"><span class="t" data-f="what">{{ bar.effect ~ " · " ~ bar.state if bar else "Candle" }}</span><span class="hint num" data-f="who">{{ bar_who or ((g.name if g else lt.name) ~ " · " ~ n ~ " light" ~ ("" if n == 1 else "s")) }}</span>{{ ui.note() }}</div>
+    <div class="fxacts"><button type="submit" form="fxrun" class="pbtn pri" data-f="go"{% if bar %} hidden{% endif %}>Start Candle</button><button type="button" class="pbtn pri" data-f="stop"{% if not bar %} hidden{% endif %}>{{ bar_stop or "Stop & restore" }}</button></div>
+  </div>
+  {%- else %}
+  <p class="hint">Pick a room above. Only rooms with a light that can stream are listed.</p>
+  {%- endif %}
+
+  {%- elif tab == "bridge" %}
+  {%- if b and fx_off is not none %}
+  {{ fxoff_line() }}
+  {%- elif b %}
+  {%- set ro = b.id not in fx_wr %}
+  <div class="section"><h3>Installed sequences <small>{{ b.name }} · {{ rules_free if rules_free is not none else "?" }} rules free</small></h3>
+    <div class="rlist mine fxseqs">{% for sq in seqs %}
+      <div class="ritem fxrow" data-rid="{{ sq.receipt_id }}" data-b="{{ b.id }}"{% if sq.op_id %} data-op="{{ sq.op_id }}"{% endif %}{% if not sq.loop %} data-once="{{ sq.steps * sq.dwell_s }}"{% endif %}{% if ro %} data-ro="1"{% endif %}>
+        <div><span class="nm">{{ sq.name }}</span> {{ badge("bridge") }}
+          <span class="pr">{{ sq.steps }} steps · {{ sq.dwell_s|round(1) }} s each · uses {{ sq.rules }} rules · <a href="/automations/{{ b.slug }}/receipt/{{ sq.receipt_id }}">receipt</a></span>
+          {% if sq.running %}<span class="fxstate tone-ok">running</span>{% endif %}</div>
+        <div class="fxacts">{% if sq.running %}{% if sq.op_id %}<button type="button" class="pbtn pri" data-fx="stop">Stop &amp; restore</button>{% endif %}{% else %}<button type="button" class="pbtn pri" data-fx="seqstart">Start</button>{% endif %}<button type="button" class="pbtn danger" data-fx="uninstall">Uninstall</button></div>
+        {{ ui.note() }}
+      </div>{% endfor %}</div>
+    <p class="hint" data-f="noseq"{% if seqs %} hidden{% endif %}>No sequence stored on {{ b.name }} yet.</p>
+  </div>
+  {%- if g %}
+  <form class="fxform" id="fxseq" data-b="{{ b.id }}" data-group="{{ g.id }}" data-lights="{{ g.lights|map(attribute='id')|join(',') }}" data-free="{{ rules_free if rules_free is not none else '' }}"{% if ro %} data-ro="1"{% endif %}>
+    <div class="section"><h3>New sequence <small>on {{ g.name }}</small></h3>
+      <div class="field"><span class="lab">Name</span><input type="text" name="name" maxlength="{{ seq_name_max }}" value="{{ (g.name ~ ' cycle') if (g.name ~ ' cycle')|length <= seq_name_max else g.name[:seq_name_max]|trim }}" aria-label="Sequence name"></div>
+      <div class="field"><span class="lab">Steps <small>2 to 16 · tap to add · tap a step to remove it</small></span>
+        <div class="palette fxpal" data-pick="steps">{% for s in swatches %}<button type="button" class="pal {{ paint.c(s.rgb) }}" data-x="{{ s.x }}" data-y="{{ s.y }}" data-c="{{ paint.c(s.rgb) }}" data-n="{{ s.name }}" aria-label="Add {{ s.name }}" title="{{ s.name }}"></button>{% endfor %}</div>
+        <ol class="fxsteps chips" aria-label="Steps"></ol></div>
+      <div class="field inline"><span class="lab">Each step</span><input type="number" name="dwell" min="2" max="3600" step="1" value="5" aria-label="Seconds per step"><span class="unit">s</span>
+        <span class="lab">Fade</span><input type="number" name="fade" min="0" max="3600" step="0.5" value="1" aria-label="Fade seconds"><span class="unit">s</span></div>
+      <div class="field"><span class="lab">Order</span><div class="optchips">{% for v, name in (("sequence", "In order"), ("shuffled", "Shuffled once")) %}<label class="chip{{ ' sel' if loop.first }}"><input type="radio" name="order" value="{{ v }}"{% if loop.first %} checked{% endif %}>{{ name }}</label>{% endfor %}</div></div>
+      <label class="check"><input type="checkbox" name="loop" checked><span>Loop until stopped</span></label>
+      <p class="hint">At most {{ budget }} group commands a second across running sequences. {{ badge("bridge") }} keeps running without Hue Bridge UI.</p>
+    </div>
+  </form>
+  {#- Install, sticky at the bottom of the section like the Run tab's bar: in the window at every size. -#}
+  <div class="fxbar" id="fxseqbar" role="region" aria-label="Install the sequence">
+    <div class="fxbar-what"><span class="t">New sequence on {{ g.name }}</span><span class="hint num" data-f="cost">0 steps · uses 1 sensor and steps + 1 rules of {{ rules_free if rules_free is not none else "?" }} free</span>{{ ui.note() }}</div>
+    <div class="fxacts"><button type="submit" form="fxseq" class="pbtn pri">Install</button></div>
+  </div>
+  {%- endif %}
+  {%- else %}
+  <p class="hint">Pick a room above to see and store sequences on its bridge. A sequence steps the room's lights through colours on the bridge itself, so any room can hold one.</p>
+  {%- endif %}
+
+  {%- else %}
+  <div class="section first"><h3>Running <small data-f="fxrun">{{ fx_n }} driving lights now</small></h3>
+    <div class="rlist fxrunning" data-list="main">{% for r in live_rows %}
+      {{ fxrow(r) }}{% endfor %}</div>
+    <p class="hint" data-f="none"{% if live_rows %} hidden{% endif %}>Nothing running. Start one from Run or Bridge-stored.</p>
+  </div>
+  {#- clean stops ("stopped, lights restored") for a day; Clear all forgets them (Hue Bridge UI's record only, no bridge) -#}
+  <details class="section fxrecent"{% if not recent_rows %} hidden{% endif %}>
+    <summary><h3>Recent <small data-f="nrecent">{{ recent_rows|length }} stopped, lights restored</small></h3></summary>
+    <div class="rlist" data-list="recent">{% for r in recent_rows %}
+      {{ fxrow(r) }}{% endfor %}</div>
+    <div class="sheetbtns"><button type="button" class="pbtn" data-fx-clear>Clear all</button></div>
+    {{ ui.note() }}
+  </details>
+  {%- endif %}
+</section>
+{% endblock %}

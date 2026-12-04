@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ b.name }} · {% endblock %}
+{% block body %}
+<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<section>
+  <div class="hgroup"><div><h2>{{ b.name }}</h2><div class="sub num">{% if b.ip %}<b>{{ b.ip }}</b> · {% endif %}API {{ b.apiversion or "?" }} · {{ b.cue }}{% if not b.reachable %} · <span class="bad-t">unreachable</span>{% endif %}</div></div></div>
+  <div class="bpage">
+    <div class="panel"><h3>Capacity</h3>
+      {%- if not live %}<p class="hint"><span class="badge warn">not read</span> /capabilities was not read (offline or bridge unreachable); no numbers are invented.</p>{% endif %}
+      {{ ui.meters(paint, rows) }}
+    </div>
+    <div>
+      <div class="panel"><h3>On this bridge</h3>
+        <dl class="kv num">
+          <dt>Lights</dt><dd>{{ counts.lights }}</dd>
+          <dt>Plugs</dt><dd>{{ counts.plugs }}</dd>
+          <dt>Dimmers</dt><dd>{{ counts.dimmer }}</dd>
+          <dt>Wall modules</dt><dd>{{ counts.wall }}</dd>
+          <dt>Tap dials</dt><dd>{{ counts.dial }}</dd>
+          <dt>Motion sensors</dt><dd>{{ counts.motion }} ({{ counts.motion_indoor }} indoor, {{ counts.motion_outdoor }} outdoor)</dd>
+          <dt>Rooms &amp; zones</dt><dd>{{ b.groups|selectattr("type", "eq", "Room")|list|length }} rooms · {{ b.groups|selectattr("type", "eq", "Zone")|list|length }} zones</dd>
+          <dt>Scenes</dt><dd>{{ b.scenes|length }}</dd>
+        </dl>
+      </div>
+      <div class="panel"><h3>Rules by owner <small class="hint">{{ b.n_rules }} on the bridge</small></h3>
+        <dl class="kv num">
+          <dt>iConnectHue</dt><dd>{{ b.rule_owners["iConnectHue"] }}</dd>
+          <dt>Other app</dt><dd>{{ b.rule_owners["other app"] }}</dd>
+          <dt>Hue Bridge UI</dt><dd>{{ b.rule_owners["Hue Bridge UI"] }}</dd>
+        </dl>
+      </div>
+      <div class="section links">
+        <a class="cta" href="/devices?bridge={{ b.slug }}"><div><b>Devices</b><span>Lights, switches, sensors and plugs on {{ b.name }}</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="/switches?bridge={{ b.slug }}"><div><b>Switches &amp; sensors</b><span>Open one to see its programmer</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="/scenes"><div><b>Scenes</b><span>Every scene, grouped by room</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="/bridge/{{ b.slug }}/advanced"><div><b>Advanced</b><span>Rules, sensors, schedules and resource links with ownership</span></div>{{ ui.icon("chev") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

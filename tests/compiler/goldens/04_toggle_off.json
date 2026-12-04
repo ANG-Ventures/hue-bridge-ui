@@ -1,0 +1,112 @@
+{
+ "name": "toggle_off",
+ "shape": "true-state toggle turns an on room off",
+ "mirrors": "all4hue/hueDynamic: toggle as two any_on rules",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": true,
+  "bri": 100,
+  "ct": 366,
+  "transitiontime": 0
+ },
+ "source": {
+  "version": 1,
+  "id": "g04",
+  "name": "G04 toggle",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "toggle",
+      "group": "82"
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": false
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/groups/82/state/any_on",
+      "operator": "eq",
+      "value": "false"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/groups/82/state/any_on",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

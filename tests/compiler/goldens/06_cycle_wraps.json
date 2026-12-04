@@ -1,0 +1,229 @@
+{
+ "name": "cycle_wraps",
+ "shape": "4 presses on a 3-step cycle wrap to step 0",
+ "mirrors": "all4hue: final position wraps to the beginning",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  },
+  "b": {
+   "on": true,
+   "bri": 60,
+   "ct": 454
+  },
+  "c": {
+   "on": true,
+   "bri": 140,
+   "ct": 153
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g06",
+  "name": "G06 wrap",
+  "programs": [
+   {
+    "kind": "cycle",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "steps": [
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:a"
+      }
+     ],
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:b"
+      }
+     ],
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:c"
+      }
+     ]
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  },
+  "virtual": {
+   "c0": 1
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "c0",
+    "name": "G06 wrap c0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "0"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 1
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "1"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:b"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 2
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r2",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "2"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:c"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

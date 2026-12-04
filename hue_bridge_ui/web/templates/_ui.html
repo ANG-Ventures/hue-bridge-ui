@@ -1,0 +1,114 @@
+{#- Shared components (DESIGN.md "Components"). Every colour goes through `paint` (class names). -#}
+{%- macro icon(name) -%}
+{%- if name == "power" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+{%- elif name == "light" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5z"/></svg>
+{%- elif name == "plug" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9.5 9v3M14.5 9v3M9.5 16h5"/></svg>
+{%- elif name == "dimmer" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M12 6.5v2M10 11.5h4M10 15.5h4"/></svg>
+{%- elif name == "wall" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="7" width="6" height="10" rx="1"/><path d="M9 12h6"/></svg>
+{%- elif name == "dial" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
+{%- elif name == "motion" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M8 12a4 4 0 0 1 4-4"/></svg>
+{%- elif name == "back" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+{%- elif name == "chev" -%}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+{%- elif name == "down" -%}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+{%- elif name == "pin" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.4l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg>
+{%- elif name == "plus" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+{%- elif name == "edit" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/></svg>
+{%- elif name == "fx" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.5"/></svg>
+{%- elif name == "search" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+{%- elif name == "bridge" -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Write targets. `tgt(wr, kind, bid, id)` = the data attributes app.js posts from; a bridge
+    outside `writable_bridges` (wr) gets data-ro: the control renders, and a tap shows the inline
+    refusal instead of a write. -#}
+{%- macro tgt(wr, kind, bid, id, lock=False) %} data-k="{{ kind }}" data-b="{{ bid }}" data-id="{{ id }}"{% if bid not in wr %} data-ro="1"{% endif %}{% if lock %} data-lock="1"{% endif %}{%- endmacro %}
+
+{#- a light an effect is driving says so, and its direct controls answer "stop the effect first" -#}
+{%- macro in_effect() -%}<a class="fxribbon" href="/effects?tab=running">In effect · stop the effect first</a>{%- endmacro %}
+
+{%- macro orb(paint, gc, label, size="", t="") -%}
+<button type="button" class="orb {{ size }}{% if gc.on %} on {{ paint.c(gc.rgb) }}{% endif %}" data-act="toggle"{{ t }} aria-pressed="{{ 'true' if gc.on else 'false' }}" aria-label="{{ label }}">{{ icon("power") }}</button>
+{%- endmacro %}
+
+{#- `aria` replaces the input's name (default "<label> <name>"); `warn` is a word set before the number -#}
+{%- macro lum(paint, gc, bri_pct, label, name, t="", aria="", warn="") -%}
+<div class="lum{% if not gc.on %} off{% else %} {{ paint.c(gc.rgb) }}{% endif %}"><div class="trk"><div class="fill {{ paint.w(bri_pct if gc.on else 0) }}"><i></i><i></i></div></div><div class="lbl"><span>{{ label }}</span>{% if warn %}<span class="lw">{{ warn }}</span>{% endif %}<span class="num" data-f="pct">{{ (bri_pct ~ "%") if gc.on else "off" }}</span></div><input type="range" min="1" max="100" value="{{ bri_pct }}" data-act="bri"{{ t }} aria-label="{{ aria or (label ~ ' ' ~ name) }}"></div>
+{%- endmacro %}
+
+{#- `cd` is a `SceneCard` (`hue_bridge_ui.web.model.scene_cards`): the scene, how many identical same-name copies it
+    stands for, and the cue that tells it from same-name scenes that differ. Colours are the ones the scene STORES. -#}
+{%- macro scene_chip(paint, cd, wr) -%}
+{%- set sc = cd.sc -%}
+{%- if sc.home -%}
+<button type="button" class="chip{{ ' now' if sc.now }}" data-act="recall"{{ tgt(wr, "group", sc.bid, sc.home.id) }} data-s="{{ sc.id }}" data-sk="{{ sc.keys }}" aria-label="Recall {{ sc.name }}{% if cd.chip_cue %}, {{ cd.chip_cue }}{% endif %}"><span class="sdot {{ paint.bands(cd.chip_bands) }}"></span>{{ sc.name }}{% if cd.chip_cue %}<small> · {{ cd.chip_cue }}</small>{% endif %}</button>
+{%- else -%}<a class="chip" href="{{ sc.edit_href }}"><span class="sdot {{ paint.bands(cd.chip_bands) }}"></span>{{ sc.name }}{% if cd.chip_cue %}<small> · {{ cd.chip_cue }}</small>{% endif %}</a>{%- endif -%}
+{%- endmacro %}
+
+{#- One scene card (DESIGN.md "Scene card"): the stored colours as bands on top, the name and one meta line on
+    the opaque card below, the whole card is the recall target and Edit is its own 44 px column at the right.
+    `cue`: always say who made it (made here / another app's). `now`: the lights show this scene right now. -#}
+{%- macro scard(paint, cd, wr, cue=False) -%}
+{%- set sc = cd.sc -%}{%- set n = sc.lights|length -%}
+<div class="scard{{ ' now' if sc.now }}"><div class="sw {{ paint.bands(cd.bands) }}">{% if cd.own %}<i class="own {{ paint.bands(cd.own) }}" title="this room's {{ n }} light{{ '' if n == 1 else 's' }}: {{ cd.own|length }} of the scene's {{ cd.bands|length }} colours"></i>{% endif %}</div>
+  {%- if sc.home %}<button type="button" class="recall" data-act="recall"{{ tgt(wr, "group", sc.bid, sc.home.id) }} data-s="{{ sc.id }}" data-sk="{{ sc.keys }}" aria-label="Recall {{ sc.name }}{% if cd.chip_cue %}, {{ cd.chip_cue }}{% endif %} in {{ sc.home.name }}"{% if sc.now %} aria-current="true"{% endif %}></button>{% endif %}
+  <div class="body"><div class="t">{{ cd.title }}</div>
+  {%- if cd.cue %}<div class="cue">{{ cd.cue_line }}</div>{% endif %}
+  <div class="n">{{ n }} light{{ "" if n == 1 else "s" }}{% if cd.bands is none %} · colours not read yet{% elif cd.more %} · +{{ cd.more }} colours{% endif %}{% if cd.steps %} · animation · tap shows {{ cd.first_step }}{% if sc.chain %} · its player is on the bridge{% endif %}{% endif %}{% if cd.copies > 1 %} · {{ cd.copies }} identical copies{% endif %}{% if sc.type == "LightScene" %} · light scene{% endif %}{% if sc.tagged %} · made here{% elif cue %} · another app's{% endif %}</div></div>
+  {%- if cd.steps %}<details class="steps"><summary>{{ cd.steps|length }} steps</summary><div class="chips">{% for st in cd.step_cards %}{% if st.sc.home %}<button type="button" class="chip" data-act="recall"{{ tgt(wr, "group", st.sc.bid, st.sc.home.id) }} data-s="{{ st.sc.id }}" data-sk="{{ st.sc.keys }}" aria-label="Recall {{ st.sc.name }}, {{ st.chip_cue }}"><span class="sdot {{ paint.bands(st.sc.bands) }}"></span>{{ st.chip_cue }}</button>{% else %}<a class="chip" href="{{ st.sc.edit_href }}" aria-label="Edit {{ st.sc.name }}, {{ st.chip_cue }}"><span class="sdot {{ paint.bands(st.sc.bands) }}"></span>{{ st.chip_cue }}</a>{% endif %}{% endfor %}</div></details>{% endif %}
+  <a class="edit" href="{{ sc.edit_href }}" aria-label="Edit {{ sc.name }}{% if cd.chip_cue %}, {{ cd.chip_cue }}{% endif %}">{{ icon("edit") }}</a></div>
+{%- endmacro %}
+
+{#- colour / white bars for one light: a real range input over the drawn bar. White: warm left,
+    cool right; the range value is mirrored (`ct_min + ct_max - ct`) so its thumb is the knob -#}
+{%- macro ctbar(paint, lt, t) -%}
+<div class="ct"><div class="ctbar" data-ctmin="{{ lt.ct_min }}" data-ctmax="{{ lt.ct_max }}"><div class="k {{ paint.l(lt.ct_pos) }}"></div><input type="range" min="{{ lt.ct_min }}" max="{{ lt.ct_max }}" value="{{ lt.ct_slider }}" data-act="ct"{{ t }} aria-label="Colour temperature {{ lt.name }}"></div><div class="ctv num" data-f="ctv">{{ (lt.kelvin ~ " K") if lt.kelvin else "—" }}</div></div>
+{%- endmacro %}
+{#- `dot`: a swatch of the light's colour in place of the colour words (the room page's drawer) -#}
+{%- macro huebar(paint, lt, t, dot=False) -%}
+<div class="ct"><div class="ctbar hue"><div class="k {{ paint.l(lt.hue_pos) }}"></div><input type="range" min="0" max="359" value="{{ (lt.hue_pos * 3.6)|round|int }}" data-act="hue"{{ t }} aria-label="Colour {{ lt.name }}"></div>{% if dot %}<div class="ctv"><span class="cdot"></span></div>{% else %}<div class="ctv" data-f="huev">{{ lt.colour_words if lt.hue_mode else "colour" }}</div>{% endif %}</div>
+{%- endmacro %}
+
+{#- the inline answer a control gets: refusal text, a failure, or "waiting for the bridge" -#}
+{%- macro note() -%}<p class="wnote" role="status" aria-live="polite" hidden></p>{%- endmacro %}
+
+{%- macro dev_state(d) -%}
+{%- if d.kind == "motion" -%}{% if d.presence %}<span class="warm-t">motion now</span>{% else %}no motion{% endif %}<br>{% if d.battery is not none %}{{ d.battery }}% · {% endif %}{{ ago(d.lastupdated) }}
+{%- else -%}{% if d.battery is none %}mains{% else %}{{ d.battery }}% battery{% endif %}{% if d.battery is not none and d.battery < 20 %} <span class="bad-t">low</span>{% endif %}<br>last press {{ ago(d.last_press) }}
+{%- endif -%}
+{%- endmacro %}
+
+{%- macro device_row(d) -%}
+<a class="drow dark" href="{{ d.href }}"><span class="dev">{{ icon(d.kind) }}</span><span><span class="nm">{{ d.name }}</span><span class="pr">{% if d.room %}<em>{{ d.room.name }}</em> · {% endif %}{{ d.product }}{% if d.kind == "motion" %} · {{ "outdoor" if d.outdoor else "indoor" }}{% endif %}</span></span><span class="st">{{ dev_state(d) }}</span>{{ icon("chev") }}</a>
+{%- endmacro %}
+
+{%- macro lamp_row(paint, b, lt) -%}
+<a data-ls="{{ lt.ls_token }}" class="drow{% if lt.on and lt.reachable %} {{ paint.c(lt.rgb) }}{% else %} dark{% endif %}" href="/devices/{{ b.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}">
+  {%- if lt.plug %}<span class="dev">{{ icon("plug") }}</span>{% else %}<span class="orb sm{% if lt.on %} on {{ paint.c(lt.rgb) }}{% endif %}">{{ icon("power") }}</span>{% endif -%}
+  <span><span class="nm">{{ lt.name }}</span><span class="pr">{% if lt.rooms %}<em>{{ lt.rooms|map(attribute="name")|join(", ") }}</em>{% else %}in no room{% endif %} · {{ lt.product }}</span></span>
+  <span class="st">{% if not lt.reachable %}<span class="bad-t">unreachable</span>{% elif not lt.on %}Off{% elif lt.plug %}<b>On</b>{% else %}<b>On</b> · {{ lt.pct }}%<br>{{ lt.colour_words }}{% endif %}</span>{{ icon("chev") }}</a>
+{%- endmacro %}
+
+{#- one tap switches the open bridge (`?bridge=<slug>`); the selected chip is warm (DESIGN.md chip-selected) -#}
+{%- macro bridge_chips(house, path, selected, extra="") -%}
+<nav class="bchips" aria-label="Bridge">{% for b in house.bridges %}<a class="chip{{ ' chip-selected' if b.slug == selected }}" href="{{ path }}?bridge={{ b.slug }}{{ extra }}"{% if b.slug == selected %} aria-current="true"{% endif %}>{{ b.cue }}</a>{% endfor %}</nav>
+{%- endmacro %}
+
+{#- per-class capacity rows (`hue_bridge_ui.capacity.capacity_rows`): used / total, reserve floor, usable by Hue Bridge UI -#}
+{%- macro meters(paint, rows) -%}
+<div class="meters">
+{%- for r in rows %}
+  <div class="meter{{ ' under' if r.under_reserve }}">
+    <div class="top"><b>{{ r.cls }}</b><span>{% if r.total is not none and r.available is not none %}{{ r.total - r.available }} / {{ r.total }}{% else %}? / ?{% endif %}</span></div>
+    {%- if r.used_pct is not none %}
+    <div class="track"><i class="{{ paint.w(r.used_pct) }} {{ 'bad' if r.under_reserve or r.used_pct > 94 else 'warn' if r.used_pct > 80 else 'ok' }}"></i><b class="{{ paint.l(100 - (r.reserve * 100 / r.total)) }}" title="reserve floor"></b></div>
+    {%- endif %}
+    <div class="foot">available {{ r.available if r.available is not none else "?" }} · reserve {{ r.reserve }} · usable by Hue Bridge UI {{ r.usable if r.usable is not none else "?" }}{% if r.under_reserve %} · under the reserve floor{% endif %}</div>
+  </div>
+{%- endfor %}
+</div>
+{%- endmacro %}
+
+{%- macro battery(paint, d) -%}
+{%- if d.battery is none %}mains{% else %}<span class="bat{% if d.battery < 30 %} low{% endif %}"><i class="{{ paint.w(d.battery) }}"></i></span>{{ d.battery }}%{% endif -%}
+{%- endmacro %}

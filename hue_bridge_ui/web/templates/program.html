@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Program {{ d.name }} · {% endblock %}
+{% block body %}
+<a class="back" href="/switches?kind={{ d.kind }}">{{ ui.icon("back") }}Switches</a>
+<div class="hgroup"><div><div class="caps">Programmer · {{ KINDS[d.kind] }}{% if ro_bridge %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+  <h2>{{ d.name }}</h2><div class="sub">{{ d.product }} · {{ b.name }}{% if d.battery is not none %} · {{ d.battery }}% battery{% endif %} · last event {{ ago(d.lastupdated) }}</div></div></div>
+{{ prog_notes(ro_bridge, gated) }}
+<div class="stage">
+  <div class="hw">{{ hardware(d) }}</div>
+  <form class="progform" id="progform" method="get" action="/program/{{ b.slug }}/{{ d.id }}">
+    <div class="bind target"><div class="lab">Target<small>room or zone</small></div>
+      <label class="field"><span class="srm">Room or zone on {{ b.name }}</span>
+        <select name="g">{% if not target %}<option value="">Pick a room or zone</option>{% endif %}
+          {%- for grp in b.groups|sort(attribute="name") %}<option value="{{ grp.id }}"{{ ' selected' if f.g == grp.id }}>{{ grp.name }} · {{ grp.type|lower }}</option>{% endfor %}
+        </select></label>
+      <p class="hint">Only rooms and zones on {{ b.name }}: a rule cannot reach another bridge.</p></div>
+    {%- if d.kind == "motion" %}{{ motion_form(f, periods, max_periods, scenes, foreign_scenes, has_lux, lux, has_daylight, b, d) }}{% else %}{{ switch_form(slots, f, scenes, foreign_scenes, actions, has_ring) }}{% endif %}
+    {%- if d.kind == "motion" %}{{ days_form(f) }}{% else %}{{ window_form(f, false) }}{% endif %}
+    {%- if f.errors %}<ul class="errs section" role="alert">{% for e in f.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    {#- the summary and Preview ride a sticky bar, the effects Run bar's pattern, so the page's action
+        is in the window at every size; a change re-renders the summary (app.js submits the form) -#}
+    <div class="actbar progbar" role="region" aria-label="Preview this program">
+      <div class="actbar-what"><span class="caps">In plain words</span><span class="t" data-f="summary">{{ summary }}</span></div>
+      <button type="submit" class="pbtn pri" formaction="/program/{{ b.slug }}/{{ d.id }}/plan">Preview the install</button>
+    </div>
+    <p class="hint"><button type="submit" class="linkbtn">Update summary</button></p>
+  </form>
+</div>
+{{ device_rules(existing, mine, b) }}
+{% endblock %}
+
+{%- macro prog_notes(ro_bridge, gated) -%}
+{%- if ro_bridge %}<div class="soon" role="note"><i></i><div><b>Read-only</b><span>{{ RO_TEXT }} You can build and preview a program here.</span></div></div>
+{%- elif gated %}<div class="soon" role="note"><i></i><div><b>Installing is switched off for now</b><span>The preview checks the program against the bridge and shows exactly what it would add. The install button stays off until installing is switched back on.</span></div></div>{% endif %}
+{%- endmacro %}
+
+{%- macro scene_options(scenes, foreign_scenes, cur) -%}
+<option value="">Pick a scene</option>
+{%- if scenes %}<optgroup label="Made in Hue Bridge UI">{% for sc in scenes %}<option value="{{ sc.id }}"{{ ' selected' if cur == sc.id }}>{{ sc.name }}</option>{% endfor %}</optgroup>{% endif %}
+{%- if foreign_scenes %}<optgroup label="Another app's (Hue Bridge UI cannot recall these)">{% for sc in foreign_scenes %}<option value="{{ sc.id }}"{{ ' selected' if cur == sc.id }}>{{ sc.name }}</option>{% endfor %}</optgroup>{% endif %}
+{%- endmacro %}
+
+{%- macro slot_row(s, f, scenes, foreign_scenes, actions) -%}
+{%- set a = f.v(s.key) -%}
+<div class="ev{{ ' set' if a }}">
+  <div class="evl"><b>{{ s.event }}</b>{% if s.hint %}<small>{{ s.hint }}</small>{% endif %}</div>
+  <div class="evc">
+    <label class="field"><span class="srm">{{ s.label }}: {{ s.event }}</span><select name="{{ s.key }}">{% for k in s.actions %}<option value="{{ k }}"{{ ' selected' if a == k }}>{{ actions[k] }}</option>{% endfor %}</select></label>
+    {%- if a == "scene" %}<label class="field"><span class="srm">Scene</span><select name="{{ s.key }}_s">{{ scene_options(scenes, foreign_scenes, f.v(s.key ~ "_s")) }}</select></label>{% endif %}
+    {%- if a == "cycle" %}
+      {%- set cur = f.cyc.get(s.key, []) -%}
+      <ol class="cyc">{% for i in range([cur|length + 1, 2]|max if cur|length < 10 else cur|length) %}<li><label class="field"><span class="srm">Cycle step {{ i + 1 }}</span><select name="{{ s.key }}_c">{{ scene_options(scenes, foreign_scenes, cur[i] if i < cur|length else "") }}</select></label></li>{% endfor %}</ol>
+      <p class="hint">Each tap goes to the next scene and wraps. A new empty row appears as you fill the last one.</p>
+    {%- endif %}
+    {%- if a == "on" %}<label class="field inline"><span>at</span><input type="number" name="{{ s.key }}_p" min="1" max="100" value="{{ f.v(s.key ~ '_p', '100') }}" inputmode="numeric" aria-label="Brightness percent"><span class="unit">%</span></label>{% endif %}
+    {%- if a in ("up", "down") and s.gesture != "hold" %}<label class="field inline"><span>by</span><input type="number" name="{{ s.key }}_p" min="1" max="100" value="{{ f.v(s.key ~ '_p', '20') }}" inputmode="numeric" aria-label="Step percent"><span class="unit">%</span></label>{% endif %}
+    {%- if a in ("up", "down") and s.gesture == "hold" %}<p class="hint">Ramps while held. Letting go stops it.</p>{% endif %}
+    {%- if a in ("scene", "on") %}<label class="field inline"><span>then off after</span><input type="number" name="{{ s.key }}_t" min="0" max="1439" value="{{ f.v(s.key ~ '_t', '0') }}" inputmode="numeric" aria-label="Minutes until off, 0 stays on"><span class="unit">min</span></label>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{%- macro switch_form(slots, f, scenes, foreign_scenes, actions, has_ring) -%}
+{%- for grp in slots|groupby("button") %}
+{%- set first = grp.list[0] -%}
+<div class="bind" id="bind-b{{ first.button }}"><div class="lab">{{ first.label }}<small>{{ first.sub }}</small></div>
+  <div class="evs">{% for s in grp.list if s.primary %}{{ slot_row(s, f, scenes, foreign_scenes, actions) }}{% endfor %}</div>
+  {%- set more = grp.list|rejectattr("primary")|list -%}
+  {%- if more %}<details class="more"{% if more|selectattr("key", "in", f.vals)|list %} open{% endif %}><summary>More events <small>{{ more|map(attribute="event")|join(" · ") }}</small></summary>
+    <div class="evs">{% for s in more %}{{ slot_row(s, f, scenes, foreign_scenes, actions) }}{% endfor %}</div></details>{% endif %}
+</div>
+{%- endfor %}
+{%- if "cycle" in f.vals.values() %}
+<div class="bind"><div class="lab">Cycle restart<small>after idle</small></div>
+  <label class="field inline"><span>back to the first scene after</span><input type="number" name="cr" min="0" max="86399" value="{{ f.v('cr', '0') }}" inputmode="numeric" aria-label="Seconds idle, 0 never"><span class="unit">s idle</span></label></div>
+{%- endif %}
+{%- if has_ring %}
+<div class="bind"><div class="lab">Ring<small>rotate</small></div>
+  <div class="optchips" role="radiogroup" aria-label="Ring step">{% for st in ("0", "5", "10", "20", "25") %}<label class="chip{{ ' sel' if f.v('ring', '0') == st }}"><input type="radio" name="ring" value="{{ st }}"{{ ' checked' if f.v('ring', '0') == st }}>{{ "off" if st == "0" else st ~ "%" }}</label>{% endfor %}</div>
+  <p class="hint">Turning the ring steps the target's brightness by this much per detent.</p></div>
+{%- endif %}
+{%- endmacro %}
+
+{%- macro motion_form(f, periods, max_periods, scenes, foreign_scenes, has_lux, lux, has_daylight, b, d) -%}
+{#- 1..3 periods, fields p<k>_*. One period with no window = all day. -#}
+{%- for p in periods %}{%- set k = loop.index %}{%- set m = p.m or "scene" %}
+<div class="bind period" id="bind-p{{ k }}" data-period="{{ k }}"><div class="lab">{% if periods|length > 1 %}Period {{ k }}{% else %}On motion{% endif %}<small>{% if p.ws and p.we %}{{ p.ws }}–{{ p.we }}{% elif periods|length > 1 %}set a start and an end{% else %}all day, or set a window{% endif %}</small></div>
+  <div class="win">
+    <label class="field inline"><span>From</span><input type="time" name="p{{ k }}_ws" value="{{ p.ws }}"></label>
+    <label class="field inline"><span>To</span><input type="time" name="p{{ k }}_we" value="{{ p.we }}"></label>
+  </div>
+  <div class="evs"><div class="ev set"><div class="evl"><b>Motion</b><small>someone walks in</small></div><div class="evc">
+    <label class="field"><span class="srm">What motion does in period {{ k }}</span><select name="p{{ k }}_m">{% for kk, lab in (("scene", "Recall a scene"), ("on", "Turn on"), ("nothing", "Nothing")) %}<option value="{{ kk }}"{{ ' selected' if m == kk }}>{{ lab }}</option>{% endfor %}</select></label>
+    {%- if m == "scene" %}<label class="field"><span class="srm">Scene</span><select name="p{{ k }}_m_s">{{ scene_options(scenes, foreign_scenes, p.m_s) }}</select></label>{% endif %}
+    {%- if m == "on" %}<label class="field inline"><span>at</span><input type="number" name="p{{ k }}_m_p" min="1" max="100" value="{{ p.m_p or '100' }}" inputmode="numeric" aria-label="Brightness percent"><span class="unit">%</span></label>{% endif %}
+  </div></div></div>
+  <label class="field inline"><span>no motion for</span><input type="number" name="p{{ k }}_after" min="0" max="1439" value="{{ p.after or '0' }}" inputmode="numeric" aria-label="Minutes of no motion, 0 leaves it on"><span class="unit">min</span></label>
+  <div class="optchips" role="radiogroup" aria-label="Then">{% for kk, lab in (("off", "turn off"), ("dim", "dim, then off")) %}<label class="chip{{ ' sel' if (p.then or 'off') == kk }}"><input type="radio" name="p{{ k }}_then" value="{{ kk }}"{{ ' checked' if (p.then or 'off') == kk }}>{{ lab }}</label>{% endfor %}</div>
+  {%- if periods|length > 1 %}<button type="submit" class="pbtn" name="rm" value="{{ k }}">Remove period {{ k }}</button>{% endif %}
+</div>
+{%- endfor %}
+{%- if periods|length < max_periods %}<div class="sheetbtns"><button type="submit" class="pbtn" name="add" value="1">Add a period</button><span class="hint">Up to {{ max_periods }} periods a day, e.g. a bright scene by day and a dim one at night. Periods may cross midnight but not overlap. Each period's off follows the light it turned on, even after the period ends.</span></div>{% endif %}
+<div class="bind"><div class="lab">Only when<small>every period</small></div>
+  <label class="check"><input type="checkbox" name="dark" value="1"{{ ' checked' if f.v("dark") == "1" }}{{ ' disabled' if not has_lux }}><span>It is dark by this sensor's own light level{% if lux %} (below about {{ lux }} lux){% elif has_lux %} (threshold not in this snapshot){% else %} (no light-level entry){% endif %}</span></label>
+  <label class="check"><input type="checkbox" name="daylight" value="1"{{ ' checked' if f.v("daylight") == "1" }}{{ ' disabled' if not has_daylight }}><span>Only between sunset and sunrise (bridge daylight){% if not has_daylight %}: this bridge has no daylight sensor{% endif %}</span></label>
+  <label class="check"><input type="checkbox" name="only_off" value="1"{{ ' checked' if f.v("only_off") == "1" }}><span>The room is off (motion leaves a lit room alone; its off-after timer only follows light it turned on)</span></label></div>
+{%- endmacro %}
+
+{%- macro window_form(f, motion) -%}
+<details class="bind more"{% if f.v("ws") or f.v("we") %} open{% endif %}><summary class="lab">Time window <small>by the bridge clock</small></summary>
+  <div class="win">
+    <label class="field inline"><span>From</span><input type="time" name="ws" value="{{ f.v('ws') }}"></label>
+    <label class="field inline"><span>To</span><input type="time" name="we" value="{{ f.v('we') }}"></label>
+  </div>
+  <div class="optchips" aria-label="Weekdays">{% for dd in ("mon", "tue", "wed", "thu", "fri", "sat", "sun") %}<label class="chip{{ ' sel' if dd in f.days }}"><input type="checkbox" name="wd" value="{{ dd }}"{{ ' checked' if dd in f.days }}>{{ dd|capitalize }}</label>{% endfor %}</div>
+  <p class="hint">{{ "Motion only counts" if motion else "Buttons only act" }} inside this window (it may cross midnight). No weekday ticked means every day. A countdown of 0 min leaves the light on.</p>
+</details>
+{%- endmacro %}
+
+{%- macro days_form(f) -%}
+<details class="bind more"{% if f.days %} open{% endif %}><summary class="lab">Weekdays <small>every period</small></summary>
+  <div class="optchips" aria-label="Weekdays">{% for dd in ("mon", "tue", "wed", "thu", "fri", "sat", "sun") %}<label class="chip{{ ' sel' if dd in f.days }}"><input type="checkbox" name="wd" value="{{ dd }}"{{ ' checked' if dd in f.days }}>{{ dd|capitalize }}</label>{% endfor %}</div>
+  <p class="hint">Motion only counts on these days, by the bridge clock. None ticked means every day.</p>
+</details>
+{%- endmacro %}
+
+{%- macro device_rules(existing, mine, b) -%}
+<section class="section">
+  <div class="hgroup"><div><h3>What runs on this device today</h3><div class="sub">{{ existing|length }} rule{{ "" if existing|length == 1 else "s" }} on {{ b.name }} react to it. Rules another app made are shown, never edited.</div></div></div>
+  {%- if mine %}<div class="rlist mine">{% for r in mine %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }} · <a href="/automations/{{ b.slug }}/receipt/{{ r.id }}">receipt and uninstall</a></span></div>{% endfor %}</div>{% endif %}
+  {%- if existing %}<div class="rlist">{% for r in existing %}<div class="ritem{{ ' off' if r.status == 'disabled' }}"><span class="badge {{ r.cls }}">{{ r.who }}</span><span class="nm">{{ r.name }}{% if r.status == "disabled" %} · disabled{% endif %}{% if r.cls == "own-foreign" %} · read-only{% endif %}</span><span class="pr">{{ r.words }}</span></div>{% endfor %}</div>
+  {%- else %}<p class="hint">No rule on {{ b.name }} reacts to this device.</p>{% endif %}
+</section>
+{%- endmacro %}
+
+{#- each drawn button jumps to its binding in the form below -#}
+{%- macro hardware(d) -%}{{ hw_links(d, "") }}{%- endmacro %}
+{%- macro hw_links(d, base) -%}
+{%- if d.kind == "dimmer" %}<div class="remote" role="group" aria-label="Hue dimmer switch">{% for sym, nm in (("I", "On"), ("▲", "Brighter"), ("▼", "Dimmer"), ("O", "Off")) %}<a href="{{ base }}#bind-b{{ loop.index }}" aria-label="{{ nm }} button">{{ sym }}</a>{% endfor %}</div>
+{%- elif d.kind == "wall" %}<div class="plate" role="group" aria-label="Wall switch plate, {{ d.inputs }} input{{ 's' if d.inputs > 1 }}">{% for i in range(d.inputs) %}<a href="{{ base }}#bind-b{{ i + 1 }}" aria-label="{{ 'Input ' ~ (i + 1) if d.inputs > 1 else 'Switch' }}">▲<br>▼</a>{% endfor %}</div>
+{%- elif d.kind == "dial" %}<div class="tapdial" role="group" aria-label="Hue tap dial">{% for i in range(1, 5) %}<a href="{{ base }}#bind-b{{ i }}" aria-label="Button {{ i }}">{{ i }}</a>{% endfor %}</div>
+{%- else %}<div class="puck" role="group" aria-label="Hue motion sensor"><a href="{{ base }}#bind-p1" aria-label="What motion does"><i></i></a></div>{% endif -%}
+{%- endmacro %}

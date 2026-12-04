@@ -1,0 +1,11088 @@
+{
+"lights": {
+"1": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:45:12"
+},
+"type": "On/Off plug-in unit",
+"name": "Nova Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "safety",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:c9:5b:76:98-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"2": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:59:17"
+},
+"type": "On/Off plug-in unit",
+"name": "Normal Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "safety",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:61:b3:65:ae-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"3": {
+"state": {
+"on": false,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:14"
+},
+"type": "On/Off plug-in unit",
+"name": "Bubble Machine",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:49:5e:f8:f3-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"4": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:44"
+},
+"type": "On/Off plug-in unit",
+"name": "Paper Moons Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "safety",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:0c:42:a5:cf-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"5": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:27"
+},
+"type": "On/Off plug-in unit",
+"name": "Lucky Cat Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "safety",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:8d:ed:72:80-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"6": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:31"
+},
+"type": "On/Off plug-in unit",
+"name": "Fin Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "safety",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:41:e7:13:23-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"7": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:24"
+},
+"type": "On/Off plug-in unit",
+"name": "Higejbito",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:9d:5d:d2:a1-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"8": {
+"state": {
+"on": false,
+"bri": 254,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:19"
+},
+"type": "Extended color light",
+"name": "Sam's Closet Light",
+"modelid": "LCB002",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue color downlight",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 200,
+"maxlumen": 1200,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "floodbulb",
+"function": "mixed",
+"direction": "downwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:f0:63:69:8f-0b",
+"swversion": "1.163.1",
+"swconfigid": "8B1EEC74",
+"productid": "Philips-LCB002-1-BR30HECLv1"
+},
+"10": {
+"state": {
+"on": false,
+"bri": 235,
+"hue": 64053,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6482,
+0.2873
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:44"
+},
+"type": "Extended color light",
+"name": "Laundry Light",
+"modelid": "LCA007",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue color lamp",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 200,
+"maxlumen": 1100,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "sultanbulb",
+"function": "mixed",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:6b:d3:2e:a8-0b",
+"swversion": "1.163.1",
+"swconfigid": "D11C1AA7",
+"productid": "Philips-LCA007-1-A19HECLv1"
+},
+"11": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:36"
+},
+"type": "On/Off plug-in unit",
+"name": "Zen Sand Table",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:c9:33:8d:32-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"13": {
+"state": {
+"on": false,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:51"
+},
+"type": "On/Off plug-in unit",
+"name": "Shelf Ifk",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:57:64:6d:59-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"16": {
+"state": {
+"on": false,
+"bri": 128,
+"hue": 64053,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6482,
+0.2873
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:54"
+},
+"type": "Extended color light",
+"name": "Dotvz Light",
+"modelid": "LCB002",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue color downlight",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 200,
+"maxlumen": 1200,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "floodbulb",
+"function": "mixed",
+"direction": "downwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:c2:b7:43:51-0b",
+"swversion": "1.163.1",
+"swconfigid": "8B1EEC74",
+"productid": "Philips-LCB002-1-BR30HECLv1"
+},
+"17": {
+"state": {
+"on": false,
+"bri": 128,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:48:10"
+},
+"type": "Extended color light",
+"name": "Garage Overhead",
+"modelid": "LCA007",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue color lamp",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 200,
+"maxlumen": 1100,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "sultanbulb",
+"function": "mixed",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:49:58:2d:dd-0b",
+"swversion": "1.163.1",
+"swconfigid": "D11C1AA7",
+"productid": "Philips-LCA007-1-A19HECLv1"
+},
+"18": {
+"state": {
+"on": true,
+"bri": 125,
+"hue": 7707,
+"sat": 253,
+"effect": "none",
+"xy": [
+0.1742,
+0.0679
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:30"
+},
+"type": "Extended color light",
+"name": "FY XL Taha 1",
+"modelid": "1746230V7",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Taha XL outdoor spot",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 1200,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "groundspot",
+"function": "decorative",
+"direction": "upwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:fc:8b:d7:ad-0b",
+"swversion": "1.163.1",
+"swconfigid": "71501278",
+"productid": "3241-3129-1221_HC07_PSG02"
+},
+"19": {
+"state": {
+"on": true,
+"bri": 125,
+"hue": 62903,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.3175,
+0.5912
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T22:26:21"
+},
+"type": "Extended color light",
+"name": "FY XL Taha 2",
+"modelid": "1746230V7",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Taha XL outdoor spot",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 1200,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "groundspot",
+"function": "decorative",
+"direction": "upwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:a2:37:b4:47-0b",
+"swversion": "1.163.1",
+"swconfigid": "71501278",
+"productid": "3241-3129-1221_HC07_PSG02"
+},
+"20": {
+"state": {
+"on": true,
+"bri": 125,
+"hue": 46637,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6843,
+0.3137
+],
+"ct": 153,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:46:43"
+},
+"type": "Extended color light",
+"name": "FY XL Taha 3",
+"modelid": "1746230V7",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Taha XL outdoor spot",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 1200,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "groundspot",
+"function": "decorative",
+"direction": "upwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:2f:66:9b:5c-0b",
+"swversion": "1.163.1",
+"swconfigid": "71501278",
+"productid": "3241-3129-1221_HC07_PSG02"
+},
+"21": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:20"
+},
+"type": "On/Off plug-in unit",
+"name": "Hall Niper Ogfuln",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:93:4a:a9:8f-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"23": {
+"state": {
+"on": false,
+"bri": 254,
+"hue": 8391,
+"sat": 142,
+"effect": "none",
+"xy": [
+0.459,
+0.4103
+],
+"ct": 369,
+"alert": "select",
+"colormode": "ct",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:41"
+},
+"type": "Extended color light",
+"name": "Guest Closet",
+"modelid": "440400982843",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Play",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 560,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "hueplay",
+"function": "decorative",
+"direction": "upwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:ea:48:69:30-0b",
+"swversion": "1.163.1",
+"swconfigid": "DBDD3252",
+"productid": "Philips-PCM054-1-HuePlayECLv2"
+},
+"24": {
+"state": {
+"on": false,
+"bri": 128,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:23"
+},
+"type": "Extended color light",
+"name": "Mid Closet Light",
+"modelid": "440400982843",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Play",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 560,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "hueplay",
+"function": "decorative",
+"direction": "upwards",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:00:4d:fc:f4-0b",
+"swversion": "1.163.1",
+"swconfigid": "DBDD3252",
+"productid": "Philips-PCM054-1-HuePlayECLv2"
+},
+"27": {
+"state": {
+"on": false,
+"bri": 128,
+"hue": 1090,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6693,
+0.325
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:43:58"
+},
+"type": "Extended color light",
+"name": "Dgifulio Segsign",
+"modelid": "1744030V7",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue Econic outdoor wall",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 100,
+"maxlumen": 1134,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "walllantern",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:89:ba:48:cb-0b",
+"swversion": "1.163.1",
+"swconfigid": "1674BA71",
+"productid": "3241-3127-7871_HC05_PSU01"
+},
+"28": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:58"
+},
+"type": "On/Off plug-in unit",
+"name": "Sam's Vuze Lamp",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:02:5b:52:f6-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"29": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:24"
+},
+"type": "On/Off plug-in unit",
+"name": "ZavaFioj - Wall Plug",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:79:6a:7a:dc-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"30": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:45:24"
+},
+"type": "On/Off plug-in unit",
+"name": "ZavaFioj - Door Plug",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:df:c8:8a:66-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"31": {
+"state": {
+"on": false,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:45:05"
+},
+"type": "On/Off plug-in unit",
+"name": "Garage Wall",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:6d:f5:75:a7-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"32": {
+"state": {
+"on": false,
+"bri": 1,
+"hue": 64725,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6678,
+0.2968
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-17T21:44:16"
+},
+"type": "Extended color light",
+"name": "Brass Globe",
+"modelid": "LCE001",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue color candle",
+"capabilities": {
+"certified": true,
+"control": {
+"mindimlevel": 200,
+"maxlumen": 450,
+"colorgamuttype": "C",
+"colorgamut": [
+[
+0.6915,
+0.3083
+],
+[
+0.17,
+0.7
+],
+[
+0.1532,
+0.0475
+]
+],
+"ct": {
+"min": 153,
+"max": 500
+}
+},
+"streaming": {
+"renderer": true,
+"proxy": true
+}
+},
+"config": {
+"archetype": "candlebulb",
+"function": "mixed",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:7c:15:71:73-0b",
+"swversion": "1.163.1",
+"swconfigid": "593CC9A7",
+"productid": "Philips-LCE001-1-E12ECLv2"
+},
+"33": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:41"
+},
+"type": "On/Off plug-in unit",
+"name": "Kitchen Nuraa Lide Light",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:f6:01:d4:9c-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+},
+"34": {
+"state": {
+"on": true,
+"alert": "select",
+"mode": "homeautomation",
+"reachable": true
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-07-18T21:56:44"
+},
+"type": "On/Off plug-in unit",
+"name": "Kitchen Mirror ",
+"modelid": "LOM010",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue smart plug",
+"capabilities": {
+"certified": true,
+"control": {},
+"streaming": {
+"renderer": false,
+"proxy": false
+}
+},
+"config": {
+"archetype": "plug",
+"function": "functional",
+"direction": "omnidirectional",
+"startup": {
+"mode": "powerfail",
+"configured": true
+}
+},
+"uniqueid": "00:17:88:01:2e:4a:64:ed-0b",
+"swversion": "1.163.1",
+"swconfigid": "4DF79891",
+"productid": "Philips-LOM010-1-SPPIUv2"
+}
+},
+"groups": {
+"81": {
+"name": "Living Room Ifk",
+"lights": [
+"34",
+"11",
+"6",
+"7",
+"2",
+"3",
+"1",
+"21",
+"33"
+],
+"sensors": [
+"61"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": true
+},
+"recycle": false,
+"class": "Nursery",
+"action": {
+"on": true,
+"alert": "select"
+}
+},
+"82": {
+"name": "Sam's Closet",
+"lights": [
+"8"
+],
+"sensors": [
+"2",
+"24"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Bedroom",
+"action": {
+"on": false,
+"bri": 254,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"83": {
+"name": "Laundry Room",
+"lights": [
+"10"
+],
+"sensors": [
+"23"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Laundry room",
+"action": {
+"on": false,
+"bri": 235,
+"hue": 64053,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6482,
+0.2873
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"84": {
+"name": "Bubble Machine Plug",
+"lights": [
+"3"
+],
+"sensors": [],
+"type": "Zone",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Studio",
+"action": {
+"on": false,
+"alert": "select"
+}
+},
+"85": {
+"name": "Dotvz & Dgifulio",
+"lights": [
+"27",
+"16"
+],
+"sensors": [
+"22"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Balcony",
+"action": {
+"on": false,
+"bri": 128,
+"hue": 64053,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6482,
+0.2873
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"86": {
+"name": "Garage",
+"lights": [
+"31",
+"17"
+],
+"sensors": [
+"18"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Carport",
+"action": {
+"on": false,
+"bri": 128,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"87": {
+"name": "Frontyard Up",
+"lights": [
+"20",
+"19",
+"18"
+],
+"sensors": [],
+"type": "Room",
+"state": {
+"all_on": true,
+"any_on": true
+},
+"recycle": false,
+"class": "Living room",
+"action": {
+"on": true,
+"bri": 125,
+"hue": 7707,
+"sat": 253,
+"effect": "none",
+"xy": [
+0.1742,
+0.0679
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"89": {
+"name": "House Sensors",
+"lights": [
+"16",
+"17",
+"10",
+"8"
+],
+"sensors": [],
+"type": "Zone",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Other",
+"action": {
+"on": false,
+"bri": 254,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"90": {
+"name": "Guest Closet",
+"lights": [
+"23"
+],
+"sensors": [
+"29"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Closet",
+"action": {
+"on": false,
+"bri": 254,
+"hue": 8391,
+"sat": 142,
+"effect": "none",
+"xy": [
+0.459,
+0.4103
+],
+"ct": 369,
+"alert": "select",
+"colormode": "ct"
+}
+},
+"91": {
+"name": "Mid Closet",
+"lights": [
+"24"
+],
+"sensors": [
+"60"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Closet",
+"action": {
+"on": false,
+"bri": 128,
+"hue": 8308,
+"sat": 121,
+"effect": "none",
+"xy": [
+0.448,
+0.4047
+],
+"ct": 350,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"92": {
+"name": "Shelf Ifk",
+"lights": [
+"13",
+"32"
+],
+"sensors": [],
+"type": "Zone",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Man cave",
+"action": {
+"on": false,
+"bri": 1,
+"hue": 64725,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6678,
+0.2968
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"93": {
+"name": "Sam's Room Ifk & Signs",
+"lights": [
+"29",
+"30",
+"4",
+"5",
+"28"
+],
+"sensors": [
+"62"
+],
+"type": "Room",
+"state": {
+"all_on": true,
+"any_on": true
+},
+"recycle": false,
+"class": "Studio",
+"action": {
+"on": true,
+"alert": "select"
+}
+},
+"94": {
+"name": "Fgiezus Ifk",
+"lights": [
+"13",
+"32"
+],
+"sensors": [
+"63"
+],
+"type": "Room",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "Living room",
+"action": {
+"on": false,
+"bri": 1,
+"hue": 64725,
+"sat": 254,
+"effect": "none",
+"xy": [
+0.6678,
+0.2968
+],
+"ct": 500,
+"alert": "select",
+"colormode": "xy"
+}
+},
+"95": {
+"name": "Sam's Room Ifk",
+"lights": [
+"29",
+"30",
+"28"
+],
+"sensors": [],
+"type": "Zone",
+"state": {
+"all_on": true,
+"any_on": true
+},
+"recycle": false,
+"class": "Studio",
+"action": {
+"on": true,
+"alert": "select"
+}
+},
+"200": {
+"name": "Living Room TV",
+"lights": [],
+"sensors": [],
+"type": "Entertainment",
+"state": {
+"all_on": false,
+"any_on": false
+},
+"recycle": false,
+"class": "TV",
+"stream": {
+"proxymode": "auto",
+"proxynode": "/bridge",
+"active": false,
+"owner": null
+},
+"locations": {},
+"action": {
+"on": false,
+"alert": "none"
+}
+}
+},
+"config": {
+"name": "Middle Bridge",
+"zigbeechannel": 20,
+"bridgeid": "EC5EEDFFFEAF55DC",
+"mac": "ec:5e:ed:af:55:dc",
+"dhcp": true,
+"ipaddress": "192.0.2.201",
+"netmask": "255.255.255.0",
+"gateway": "192.0.2.1",
+"proxyaddress": "none",
+"proxyport": 0,
+"UTC": "2026-10-20T05:52:04",
+"localtime": "2026-10-19T22:52:04",
+"timezone": "America/Los_Angeles",
+"modelid": "BSB002",
+"datastoreversion": "197",
+"swversion": "1978418030",
+"apiversion": "1.78.0",
+"swupdate2": {
+"checkforupdate": false,
+"lastchange": "2026-10-10T21:04:52",
+"bridge": {
+"state": "noupdates",
+"lastinstall": "2026-10-10T21:04:52"
+},
+"state": "noupdates",
+"autoinstall": {
+"updatetime": "T14:00:00",
+"on": true
+}
+},
+"linkbutton": false,
+"portalservices": true,
+"analyticsconsent": false,
+"portalconnection": "disconnected",
+"portalstate": {
+"signedon": false,
+"incoming": false,
+"outgoing": false,
+"communication": "disconnected"
+},
+"internetservices": {
+"internet": "connected",
+"remoteaccess": "connected",
+"time": "connected",
+"swupdate": "connected"
+},
+"factorynew": false,
+"replacesbridgeid": null,
+"starterkitid": "",
+"backup": {
+"status": "idle",
+"errorcode": 0
+},
+"httpblocked": false,
+"whitelist": {
+"key:7f89f67a": {
+"last use date": "2024-12-19T02:11:27",
+"create date": "2024-08-01T02:18:07",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:2284D4F1": {
+"last use date": "2025-06-27T00:04:11",
+"create date": "2024-08-01T02:28:03",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:a76c9700": {
+"last use date": "2025-01-09T21:13:47",
+"create date": "2024-08-07T23:37:27",
+"name": "Hue Essentials#iPhone",
+"lastaccesstype": "none"
+},
+"key:b205b154": {
+"last use date": "2026-04-20T04:10:11",
+"create date": "2024-08-07T23:38:46",
+"name": "Hue Essentials#iPhone",
+"lastaccesstype": "none"
+},
+"key:060466e7": {
+"last use date": "2024-10-14T06:50:06",
+"create date": "2024-09-25T00:42:42",
+"name": "HueSyncBox#0F7AE9C80145",
+"lastaccesstype": "none"
+},
+"key:cda3ee72": {
+"last use date": "2024-10-14T09:52:26",
+"create date": "2024-09-25T02:15:08",
+"name": "Hue Essentials#KORVEX 4K TR7",
+"lastaccesstype": "none"
+},
+"key:37dd2dde": {
+"last use date": "2024-09-25T05:24:44",
+"create date": "2024-09-25T04:29:00",
+"name": "Hue Essentials#Ges OS X 14.5 x86_64",
+"lastaccesstype": "none"
+},
+"key:4cad0690": {
+"last use date": "2025-01-10T05:57:22",
+"create date": "2024-09-28T03:17:33",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:02a832ad": {
+"last use date": "2024-10-03T06:23:47",
+"create date": "2024-10-03T06:23:10",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:0face2cf": {
+"last use date": "2026-10-16T04:55:30",
+"create date": "2024-10-12T03:51:47",
+"name": "iConnectHue#iPhone",
+"lastaccesstype": "https"
+},
+"key:deda728b": {
+"last use date": "2024-10-14T07:01:23",
+"create date": "2024-10-14T06:50:01",
+"name": "HueSyncBox#0F7AE9C80145",
+"lastaccesstype": "none"
+},
+"key:8053d38b": {
+"last use date": "2024-10-17T02:43:27",
+"create date": "2024-10-14T08:21:50",
+"name": "HueSyncBox#0F7AE9C80145",
+"lastaccesstype": "none"
+},
+"key:4fbf99ba": {
+"last use date": "2025-01-10T20:27:48",
+"create date": "2024-10-19T20:50:41",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:3cafbf53": {
+"last use date": "2024-12-02T04:41:06",
+"create date": "2024-12-02T02:12:47",
+"name": "iConnectHue#iPhone",
+"lastaccesstype": "none"
+},
+"key:9407311b": {
+"last use date": "2025-03-17T23:18:50",
+"create date": "2024-12-02T02:20:41",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:a6ccae63": {
+"last use date": "2025-02-17T04:13:30",
+"create date": "2024-12-19T02:16:47",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:8cdf3009": {
+"last use date": "2025-12-05T00:01:11",
+"create date": "2025-01-10T20:28:25",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:93be7746": {
+"last use date": "2026-10-11T03:27:44",
+"create date": "2025-07-04T06:46:36",
+"name": "Hue#iPhone",
+"lastaccesstype": "https"
+},
+"key:7bd0f605": {
+"last use date": "2026-03-03T02:17:57",
+"create date": "2026-03-03T02:05:02",
+"name": "Hue#iPhone",
+"lastaccesstype": "none"
+},
+"key:0a525831": {
+"last use date": "2026-05-24T04:34:29",
+"create date": "2026-03-03T02:12:32",
+"name": "iConnectHue#iPhone",
+"lastaccesstype": "none"
+},
+"key:aaf6c119": {
+"last use date": "2026-06-05T18:55:49",
+"create date": "2026-03-09T19:11:07",
+"name": "script#homebot",
+"lastaccesstype": "none"
+},
+"key:15375e19": {
+"last use date": "2026-10-20T05:52:04",
+"create date": "2026-03-09T23:21:16",
+"name": "home-assistant#home",
+"lastaccesstype": "https"
+}
+}
+},
+"schedules": {
+"1": {
+"name": "6BC75E96-A4D8-46F8-BBFE-92_G87_2",
+"description": "XFDani[87][2]6BC75E96-A4D8-46F8-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 2
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "enabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:52:00",
+"recycle": false
+},
+"2": {
+"name": "F63768FA-7245-4EA6-94AD-F9_G87_2",
+"description": "XFDani[87][2]F63768FA-7245-4EA6-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 3
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "disabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:51:42",
+"recycle": false
+},
+"3": {
+"name": "0BBB1979-6D19-4D82-A5A2-DF_G87_2",
+"description": "XFDani[87][2]0BBB1979-6D19-4D82-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 4
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "disabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:51:48",
+"recycle": false
+},
+"4": {
+"name": "01EA01B6-8B6E-4CBA-B031-91_G87_2",
+"description": "XFDani[87][2]01EA01B6-8B6E-4CBA-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 5
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "disabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:51:54",
+"recycle": false
+},
+"5": {
+"name": "3B442880-414E-42D3-A43E-41_G87_2",
+"description": "XFDani[87][2]3B442880-414E-42D3-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 6
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "enabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:52:00",
+"recycle": false
+},
+"6": {
+"name": "6A0FEA5D-17B9-455B-A947-1B_G87_2",
+"description": "XFDani[87][2]6A0FEA5D-17B9-455B-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 7
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "disabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:51:54",
+"recycle": false
+},
+"7": {
+"name": "BBEB0BC6-B815-4A00-A9B0-9E_G87_2",
+"description": "XFDani[87][2]BBEB0BC6-B815-4A00-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 8
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "enabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:52:00",
+"recycle": false
+},
+"8": {
+"name": "F53D336D-31E6-4D8C-9FD6-BC_G87_2",
+"description": "XFDani[87][2]F53D336D-31E6-4D8C-",
+"command": {
+"address": "/api/key:0face2cf/sensors/68/state",
+"body": {
+"status": 1
+},
+"method": "PUT"
+},
+"time": "PT00:00:06",
+"created": "2026-04-15T17:33:30",
+"status": "disabled",
+"autodelete": false,
+"starttime": "2026-10-20T05:51:54",
+"recycle": false
+}
+},
+"scenes": {
+"MSzUKt0oVhIWQ6T": {
+"name": "Motion Sensor 12 Restore",
+"type": "LightScene",
+"lights": [
+"17",
+"31"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "BF176480:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T03:05:16",
+"version": 2
+},
+"vtovZ5HxuXMUom7N": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "9E3EEB09_AB5B0^^"
+},
+"picture": "",
+"lastupdated": "2026-02-28T23:52:01",
+"version": 2
+},
+"06YLLsvcCVjR71Lu": {
+"name": "Read",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "B761223C_AB530^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:28:55",
+"version": 2
+},
+"X9SNruOWy12bOGhI": {
+"name": "Bright",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "ptHCY_r83"
+},
+"picture": "",
+"image": "732ff1d9-76a7-4630-aad0-c8acc499bb0b",
+"lastupdated": "2024-08-05T21:22:08",
+"version": 2
+},
+"iGeJ5seLJAB4rJcB": {
+"name": "Dimmed",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "0LN8L_r83"
+},
+"picture": "",
+"image": "8c74b9ba-6e89-4083-a2a7-b10a1e566fed",
+"lastupdated": "2024-08-05T21:22:08",
+"version": 2
+},
+"uKasj4DpIiTNB-ql": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "8cjV-_r86"
+},
+"picture": "",
+"image": "7fd2ccc5-5749-4142-b7a5-66405a676f03",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"R530hwbZx01bgQbC": {
+"name": "Concentrate",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "cvLFX_r86"
+},
+"picture": "",
+"image": "b90c8900-a6b7-422c-a5d3-e170187dbf8c",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"658kuP6yi5Labw05": {
+"name": "Read",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "6soDP_r86"
+},
+"picture": "",
+"image": "e101a77f-9984-4f61-aac8-15741983c656",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"1vXT02KmkQeSOHk": {
+"name": "Motion Sensor 25 Restore",
+"type": "LightScene",
+"lights": [
+"3"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "F47B8358:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-12T10:47:45",
+"version": 2
+},
+"rbD-0XEWqUpd9mrL": {
+"name": "Bright",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "6GavR_r85"
+},
+"picture": "",
+"image": "732ff1d9-76a7-4630-aad0-c8acc499bb0b",
+"lastupdated": "2025-01-09T21:03:39",
+"version": 2
+},
+"T6SVzby1FBw-TAXd": {
+"name": "Dimmed",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "KdF7t_r85"
+},
+"picture": "",
+"image": "8c74b9ba-6e89-4083-a2a7-b10a1e566fed",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"FIH4pOnno3kCh01": {
+"name": "Motion Sensor 15 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "B098683A:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-01-11T02:56:26",
+"version": 2
+},
+"aKYkmDlP0jn7eki2": {
+"name": "Bright",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "4YSAy_r86"
+},
+"picture": "",
+"image": "732ff1d9-76a7-4630-aad0-c8acc499bb0b",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"2rSGweVL83oEZZsK": {
+"name": "Dimmed",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "ejrBq_r86"
+},
+"picture": "",
+"image": "8c74b9ba-6e89-4083-a2a7-b10a1e566fed",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"-eRyg7FqY47abjjB": {
+"name": "Read",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "B761223C_AB5B0^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:35:56",
+"version": 2
+},
+"8DTgIjdxFx8ihei7": {
+"name": "Red",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "zvdXl_r85"
+},
+"picture": "",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"RvsetYPoI7ob-DjW": {
+"name": "Red",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "CVqBI_r86"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"qmO73ajl51s4Ziqm": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "VbB91_r86"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2026-09-27T16:22:11",
+"version": 2
+},
+"IopjKLOKgC09vggZ": {
+"name": "Tuizo Reds",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "CDBBF7FB_AB5B0^^"
+},
+"picture": "",
+"lastupdated": "2026-02-28T23:53:20",
+"version": 2
+},
+"KEH7w6ZnKb2dlppc": {
+"name": "Rainbow",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "TNpbT_r83"
+},
+"picture": "",
+"lastupdated": "2024-08-06T00:04:39",
+"version": 2
+},
+"XSae9XOO92nnY15b": {
+"name": "Zohoho pink",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "AvdxZ_r87"
+},
+"picture": "",
+"image": "b037f15f-f7e4-46ab-b624-45ba2886c127",
+"lastupdated": "2024-08-07T23:37:31",
+"version": 2
+},
+"ei1J4llvCcqfUa5": {
+"name": "Motion Sensor 12 Restore",
+"type": "LightScene",
+"lights": [
+"17"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "0F089685:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-11T12:35:05",
+"version": 2
+},
+"nFtOYAJ3eCbfEmgh": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "Sh0PV_r83"
+},
+"picture": "",
+"image": "7fd2ccc5-5749-4142-b7a5-66405a676f03",
+"lastupdated": "2024-08-08T10:21:44",
+"version": 2
+},
+"6cs5RaOZ6gugfBOM": {
+"name": "Concentrate",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "EqC86_r83"
+},
+"picture": "",
+"image": "b90c8900-a6b7-422c-a5d3-e170187dbf8c",
+"lastupdated": "2024-08-08T10:21:44",
+"version": 2
+},
+"1X89P9A2nW0roUSt": {
+"name": "Read",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "uWC-3_r83"
+},
+"picture": "",
+"image": "e101a77f-9984-4f61-aac8-15741983c656",
+"lastupdated": "2024-08-08T10:21:44",
+"version": 2
+},
+"VhL-dnQcYHDT0RDR": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "HcxJw_r83"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2024-08-14T22:36:21",
+"version": 2
+},
+"Achc11TFzHn69q3I": {
+"name": "Rest",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "wei0x_r83"
+},
+"picture": "",
+"image": "11a09ad5-8d65-4e90-959b-f05981a9ab1b",
+"lastupdated": "2024-08-08T10:21:44",
+"version": 2
+},
+"qn9METOi4PlYjuxu": {
+"name": "Nightlight",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "aY6vw_r83"
+},
+"picture": "",
+"image": "28bbfeff-1a0c-444e-bb4b-0b74b88e0c95",
+"lastupdated": "2024-08-08T10:21:45",
+"version": 2
+},
+"tItg-jV4zf5lcXuM": {
+"name": "Nightlight",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "g9KXA_r86"
+},
+"picture": "",
+"image": "28bbfeff-1a0c-444e-bb4b-0b74b88e0c95",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"NO83K2deAcOsr7Qx": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "GlxW3_r87"
+},
+"picture": "",
+"image": "7fd2ccc5-5749-4142-b7a5-66405a676f03",
+"lastupdated": "2024-08-13T20:53:59",
+"version": 2
+},
+"QfnUfWMSKIczANN6": {
+"name": "Concentrate",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "61aqq_r87"
+},
+"picture": "",
+"image": "b90c8900-a6b7-422c-a5d3-e170187dbf8c",
+"lastupdated": "2024-08-13T20:53:59",
+"version": 2
+},
+"pjjsd03EApRielJe": {
+"name": "Read",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "TbE6Z_r87"
+},
+"picture": "",
+"image": "e101a77f-9984-4f61-aac8-15741983c656",
+"lastupdated": "2024-08-13T20:54:00",
+"version": 2
+},
+"IEsqUOBbBRGCaWbx": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "vRBY7_r87"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2024-08-13T20:54:00",
+"version": 2
+},
+"06mASt4sO28gCq26": {
+"name": "Nightlight",
+"type": "GroupScene",
+"group": "87",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "AZihP_r87"
+},
+"picture": "",
+"image": "28bbfeff-1a0c-444e-bb4b-0b74b88e0c95",
+"lastupdated": "2024-08-13T20:54:00",
+"version": 2
+},
+"gXk4bQ3hKVaJTXps": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "Ley4r_r85"
+},
+"picture": "",
+"image": "7fd2ccc5-5749-4142-b7a5-66405a676f03",
+"lastupdated": "2025-01-09T21:03:39",
+"version": 2
+},
+"wIjn5uazaZ7PX6Mo": {
+"name": "Concentrate",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "O-m-N_r85"
+},
+"picture": "",
+"image": "b90c8900-a6b7-422c-a5d3-e170187dbf8c",
+"lastupdated": "2025-01-09T21:03:39",
+"version": 2
+},
+"zzgQeNEStOT1VCFf": {
+"name": "Read",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "x05wJ_r85"
+},
+"picture": "",
+"image": "e101a77f-9984-4f61-aac8-15741983c656",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"vk25ifyXcdFFCzdd": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "gKNdc_r85"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2026-09-27T16:22:11",
+"version": 2
+},
+"ONflYsKAeigT8UnG": {
+"name": "Nightlight",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "rjFGH_r85"
+},
+"picture": "",
+"image": "28bbfeff-1a0c-444e-bb4b-0b74b88e0c95",
+"lastupdated": "2026-08-16T09:33:10",
+"version": 2
+},
+"YONCRtbM9fGGCWxc": {
+"name": "Kapposineef",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "qcWZ5_r85"
+},
+"picture": "",
+"image": "a235fd77-25e7-450a-979a-42dbaee82a5d",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"czd2D8F-SghlSf4n": {
+"name": "Pink Anosechi",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "E0B3E08F_AB5B0^^"
+},
+"picture": "",
+"lastupdated": "2026-02-28T23:54:32",
+"version": 2
+},
+"CaPgA7foNePY3LC": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "6BC75E96_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:30",
+"version": 2
+},
+"y1fAAiSNkcU0RSE": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "F63768FA_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:30",
+"version": 2
+},
+"8JnDGJmqlmpNyr5": {
+"name": "Motion Sensor 9 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "728B2BDA:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T04:52:01",
+"version": 2
+},
+"f9knZnJduVTmb5VV": {
+"name": "Tuizo Reds",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "CDBBF7FB_AB550^^"
+},
+"picture": "",
+"lastupdated": "2025-01-11T05:01:35",
+"version": 2
+},
+"TIr9cT4k8bO1RRFr": {
+"name": "Bright",
+"type": "GroupScene",
+"group": "90",
+"lights": [
+"23"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "VZeMw_r90"
+},
+"picture": "",
+"image": "732ff1d9-76a7-4630-aad0-c8acc499bb0b",
+"lastupdated": "2024-09-16T23:17:26",
+"version": 2
+},
+"a9yRuzyQRpt1suMO": {
+"name": "Red",
+"type": "GroupScene",
+"group": "90",
+"lights": [
+"23"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "9fxzQ_r90"
+},
+"picture": "",
+"lastupdated": "2024-09-16T23:19:09",
+"version": 2
+},
+"-ugrmz3oMjj68FWA": {
+"name": "Bright",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "BS8lw_r91"
+},
+"picture": "",
+"image": "732ff1d9-76a7-4630-aad0-c8acc499bb0b",
+"lastupdated": "2024-09-16T23:22:44",
+"version": 2
+},
+"6-6zm8JryjJIo0pP": {
+"name": "Dimmed",
+"type": "GroupScene",
+"group": "91",
+"lights": [
+"24"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "0iFbL_r91"
+},
+"picture": "",
+"image": "8c74b9ba-6e89-4083-a2a7-b10a1e566fed",
+"lastupdated": "2024-09-16T23:22:44",
+"version": 2
+},
+"iCVtrjLDVkh1bLu": {
+"name": "Motion Sensor 15 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "64F945A6:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T05:44:32",
+"version": 2
+},
+"usQaRiuANpG60n-5": {
+"name": "Fuchsia",
+"type": "GroupScene",
+"group": "90",
+"lights": [
+"23"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "Ugnr4_r90"
+},
+"picture": "",
+"lastupdated": "2024-09-26T20:23:14",
+"version": 2
+},
+"zTKdtLDPLY81A6q1": {
+"name": "Rainbow",
+"type": "GroupScene",
+"group": "90",
+"lights": [
+"23"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "j3Aee_r90"
+},
+"picture": "",
+"lastupdated": "2024-09-26T20:23:23",
+"version": 2
+},
+"iW0UvKtzQp38l4C": {
+"name": "Motion Sensor 30 Restore",
+"type": "LightScene",
+"lights": [
+"24"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "8F41FF8F:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T04:53:11",
+"version": 2
+},
+"eP6YSgrXjsEejHM": {
+"name": "Motion Sensor 25 Restore",
+"type": "LightScene",
+"lights": [
+"3"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "9671C1D6:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T04:58:51",
+"version": 2
+},
+"n7C-vcBsMBmNnibD": {
+"name": "Fuchsia",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "nl9nn_r85"
+},
+"picture": "",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"9NliJ9Nf2qSuGDLp": {
+"name": "Rainbow",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "GZGGI_r85"
+},
+"picture": "",
+"lastupdated": "2025-01-09T21:03:39",
+"version": 2
+},
+"tS-kjQCRMPqyESZw": {
+"name": "Rainbow",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "Gn4jA_r86"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"-LNyNJgLmKUDKXej": {
+"name": "Fuchsia",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "0IDWV_r86"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"XzN8uTbZ6SC68Wgy": {
+"name": "Red",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "VcZ6U_r83"
+},
+"picture": "",
+"lastupdated": "2024-09-26T20:29:46",
+"version": 2
+},
+"BgblKlwORMIbkeYE": {
+"name": "Fuchsia",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "KZn7h_r83"
+},
+"picture": "",
+"lastupdated": "2024-09-26T20:29:54",
+"version": 2
+},
+"GSP3mBiWNekwBJAZ": {
+"name": "Rainbow",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "uOKmr_r83"
+},
+"picture": "",
+"lastupdated": "2024-09-26T20:30:06",
+"version": 2
+},
+"pfNO8Pj7MEOaEV7C": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "81",
+"lights": [
+"1",
+"2",
+"3",
+"6",
+"7",
+"11",
+"21",
+"33",
+"34"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "RMCBQ_r81"
+},
+"picture": "",
+"image": "7fd2ccc5-5749-4142-b7a5-66405a676f03",
+"lastupdated": "2025-05-29T22:02:12",
+"version": 2
+},
+"4-uhvqCHc5lj7J0Q": {
+"name": "Concentrate",
+"type": "GroupScene",
+"group": "81",
+"lights": [
+"1",
+"2",
+"3",
+"6",
+"7",
+"11",
+"21",
+"33",
+"34"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "YbVzT_r81"
+},
+"picture": "",
+"image": "b90c8900-a6b7-422c-a5d3-e170187dbf8c",
+"lastupdated": "2025-05-29T22:02:12",
+"version": 2
+},
+"av4cPfn41NjbYU93": {
+"name": "Nzuhohojg",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "KYhEH_r83"
+},
+"picture": "",
+"image": "63d50cd6-5909-4f7b-8810-137d08f57c54",
+"lastupdated": "2024-10-03T06:43:10",
+"version": 2
+},
+"gIscgFwDP8rlrCGh": {
+"name": "Kapposineef",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "g4A6v_r83"
+},
+"picture": "",
+"image": "a235fd77-25e7-450a-979a-42dbaee82a5d",
+"lastupdated": "2024-10-03T06:43:20",
+"version": 2
+},
+"SOs2X9TKzDKtazFM": {
+"name": "Nzuhohojg",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "bjpua_r85"
+},
+"picture": "",
+"image": "63d50cd6-5909-4f7b-8810-137d08f57c54",
+"lastupdated": "2025-01-09T21:03:39",
+"version": 2
+},
+"AOtJmDy-b4JEQlj9": {
+"name": "Tuizo Reds",
+"type": "GroupScene",
+"group": "82",
+"lights": [
+"8"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "CDBBF7FB_AB520^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:24:12",
+"version": 2
+},
+"6UarNHAiGKe84tIT": {
+"name": "Read",
+"type": "GroupScene",
+"group": "82",
+"lights": [
+"8"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "B761223C_AB520^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:24:24",
+"version": 2
+},
+"Vh9GeuR33CAMZEyf": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "82",
+"lights": [
+"8"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "9E3EEB09_AB520^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:24:36",
+"version": 2
+},
+"e1dMicnEqqhxZCj": {
+"name": "Motion Sensor 9 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "F6D5F09C:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-12T14:43:10",
+"version": 2
+},
+"V7q1-RKlnLsee13O": {
+"name": "Read",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "B761223C_AB560^^"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"0cn0rlZ2vnXngkOr": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "9E3EEB09_AB560^^"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:51",
+"version": 2
+},
+"xh1fOEm4D-UXVxMg": {
+"name": "Tuizo Reds",
+"type": "GroupScene",
+"group": "86",
+"lights": [
+"17",
+"31"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "CDBBF7FB_AB560^^"
+},
+"picture": "",
+"lastupdated": "2025-02-13T00:40:50",
+"version": 2
+},
+"-sT8etcPSiWYJab": {
+"name": "Motion Sensor 3 Restore",
+"type": "LightScene",
+"lights": [
+"10"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "740BA002:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-10T02:27:41",
+"version": 2
+},
+"E8YWXkvVUK2HmpFW": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "ABDC5A33_AB530^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:29:33",
+"version": 2
+},
+"yHhaa6Z6Hk6asV9X": {
+"name": "Energize",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "9E3EEB09_AB530^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:29:59",
+"version": 2
+},
+"E-oJpqULKxHQn4fT": {
+"name": "Tuizo Reds",
+"type": "GroupScene",
+"group": "83",
+"lights": [
+"10"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "CDBBF7FB_AB530^^"
+},
+"picture": "",
+"lastupdated": "2024-12-13T06:30:08",
+"version": 2
+},
+"qFejOJbRBd3ykXib": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "ABDC5A33_AB550^^"
+},
+"picture": "",
+"lastupdated": "2025-02-13T11:01:34",
+"version": 2
+},
+"TnlBWBQkRMii0Z4l": {
+"name": "Read",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "B761223C_AB550^^"
+},
+"picture": "",
+"lastupdated": "2025-02-13T11:01:40",
+"version": 2
+},
+"IMvCDTtkpsCLZEXk": {
+"name": "Hubmos Purples",
+"type": "GroupScene",
+"group": "85",
+"lights": [
+"16",
+"27"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "E52C2E6E_AB550^^"
+},
+"picture": "",
+"lastupdated": "2025-01-09T21:03:40",
+"version": 2
+},
+"KPkYpbRmK0d5kk2": {
+"name": "Motion Sensor 30 Restore",
+"type": "LightScene",
+"lights": [
+"24"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "3E92584A:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-12T14:42:07",
+"version": 2
+},
+"DsT7EzMbSqRKi3S": {
+"name": "Motion Sensor 9 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "A7930BB5:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-01-10T12:11:03",
+"version": 2
+},
+"GZPZK5UnxVtDT1Q": {
+"name": "Motion Sensor 15 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "C712CCF0:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-01-10T12:11:28",
+"version": 2
+},
+"2OjRMXvlRg8uFif": {
+"name": "Motion Sensor 15 Restore",
+"type": "LightScene",
+"lights": [
+"16",
+"27"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": false,
+"appdata": {
+"version": 0,
+"data": "0721AB9D:EA00000"
+},
+"picture": "",
+"lastupdated": "2025-02-12T10:12:42",
+"version": 2
+},
+"QnnEiPVZtvzksvTb": {
+"name": "Read",
+"type": "GroupScene",
+"group": "81",
+"lights": [
+"1",
+"2",
+"3",
+"6",
+"7",
+"11",
+"21",
+"33",
+"34"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "r8pWK_r81"
+},
+"picture": "",
+"image": "e101a77f-9984-4f61-aac8-15741983c656",
+"lastupdated": "2025-05-29T22:02:12",
+"version": 2
+},
+"j-Nhd1YVQphrJ54g": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "81",
+"lights": [
+"1",
+"2",
+"3",
+"6",
+"7",
+"11",
+"21",
+"33",
+"34"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "CklLL_r81"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2025-05-29T22:02:11",
+"version": 2
+},
+"TRs9BDX6FkoeKmtk": {
+"name": "Nightlight",
+"type": "GroupScene",
+"group": "81",
+"lights": [
+"1",
+"2",
+"3",
+"6",
+"7",
+"11",
+"21",
+"33",
+"34"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "nyYc4_r81"
+},
+"picture": "",
+"image": "28bbfeff-1a0c-444e-bb4b-0b74b88e0c95",
+"lastupdated": "2025-05-29T22:02:11",
+"version": 2
+},
+"N6GI5Cxw3Kdgr34": {
+"name": "Motion Sensor 3 Restore",
+"type": "LightScene",
+"lights": [
+"10"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 0,
+"data": "6C143A75:EA00000"
+},
+"picture": "",
+"lastupdated": "2026-10-20T04:16:43",
+"version": 2
+},
+"TgLVUlHiyizmrqH": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "0BBB1979_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:30",
+"version": 2
+},
+"EmaObtg0lrCNGLV": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "01EA01B6_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:30",
+"version": 2
+},
+"MryVGUWdR4pPsL1": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "3B442880_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:30",
+"version": 2
+},
+"JqfRcVDXcdjD0zS": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "6A0FEA5D_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:31",
+"version": 2
+},
+"ucbX8XwVf6qVAPv": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "BBEB0BC6_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:31",
+"version": 2
+},
+"6LjujT1ttosF1a1": {
+"name": "Rainbow Mix-Animation",
+"type": "LightScene",
+"lights": [
+"18",
+"19",
+"20"
+],
+"owner": "key:0face2cf",
+"recycle": true,
+"locked": true,
+"appdata": {
+"version": 5,
+"data": "F53D336D_CF57000"
+},
+"picture": "",
+"lastupdated": "2026-04-15T17:33:31",
+"version": 2
+},
+"XVZdIZhoL2DvcrJy": {
+"name": "Relax",
+"type": "GroupScene",
+"group": "82",
+"lights": [
+"8"
+],
+"owner": "",
+"recycle": false,
+"locked": false,
+"appdata": {
+"version": 1,
+"data": "qrrcN_r82"
+},
+"picture": "",
+"image": "a1f7da49-d181-4328-abea-68c9dc4b5416",
+"lastupdated": "2026-09-27T16:23:03",
+"version": 2
+}
+},
+"rules": {
+"1": {
+"name": "XFDWS24Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:03",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/82/action",
+"method": "PUT",
+"body": {
+"scene": "6UarNHAiGKe84tIT"
+}
+},
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"2": {
+"name": "XFDWS24Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:06",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/82/action",
+"method": "PUT",
+"body": {
+"scene": "Vh9GeuR33CAMZEyf"
+}
+},
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"3": {
+"name": "XFDSns50RstState1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:06",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/82/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"4": {
+"name": "XFDWS24Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:08",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "eq",
+"value": "2"
+}
+],
+"actions": [
+{
+"address": "/groups/82/action",
+"method": "PUT",
+"body": {
+"scene": "AOtJmDy-b4JEQlj9"
+}
+},
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 3
+}
+}
+]
+},
+"5": {
+"name": "XFDSns24State1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:12",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/82/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/82/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"6": {
+"name": "XFDSns50RstState1002_On",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:13",
+"lasttriggered": "2026-10-20T03:36:21",
+"timestriggered": 15,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/82/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"7": {
+"name": "XFDSns50RstState1002_Off",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:13",
+"lasttriggered": "2026-10-20T03:39:08",
+"timestriggered": 15,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/82/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"8": {
+"name": "XFDWS24Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T03:26:59",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/24/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/24/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "gt",
+"value": "2"
+},
+{
+"address": "/sensors/50/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/50/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"9": {
+"name": "XFDDS48Btn1000",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:56:31",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/92/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/92/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"10": {
+"name": "XFDDS48RotR",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:56:54",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/92/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/92/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"11": {
+"name": "XFDMotion9",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:41",
+"lasttriggered": "2026-10-20T04:56:50",
+"timestriggered": 148,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "f9knZnJduVTmb5VV"
+}
+},
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"12": {
+"name": "XFDMotion9.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:42",
+"lasttriggered": "2026-10-18T01:19:26",
+"timestriggered": 3,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "f9knZnJduVTmb5VV"
+}
+},
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"13": {
+"name": "Sensor 9.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:42",
+"lasttriggered": "2026-10-20T04:52:01",
+"timestriggered": 137,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "ddx",
+"value": "PT00:04:15"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/8JnDGJmqlmpNyr5",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"bri_inc": -127
+}
+},
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"14": {
+"name": "Sensor 9.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:42",
+"lasttriggered": "2026-10-17T13:52:18",
+"timestriggered": 3,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "8JnDGJmqlmpNyr5"
+}
+},
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"15": {
+"name": "Sensor 9.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:42",
+"lasttriggered": "2026-10-20T04:52:31",
+"timestriggered": 133,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"16": {
+"name": "Sensor 9.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:57:42",
+"lasttriggered": "2026-10-20T05:45:02",
+"timestriggered": 2502,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"17": {
+"name": "XFDMotion12",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:04",
+"lasttriggered": "2026-10-20T03:00:43",
+"timestriggered": 21,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"scene": "V7q1-RKlnLsee13O"
+}
+},
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"18": {
+"name": "XFDMotion12.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:04",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"scene": "V7q1-RKlnLsee13O"
+}
+},
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"19": {
+"name": "Sensor 12.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:04",
+"lasttriggered": "2026-10-20T03:05:16",
+"timestriggered": 22,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "ddx",
+"value": "PT00:04:15"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/MSzUKt0oVhIWQ6T",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"bri_inc": -127
+}
+},
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"20": {
+"name": "Sensor 12.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:05",
+"lasttriggered": "2026-10-17T08:39:34",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "MSzUKt0oVhIWQ6T"
+}
+},
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"21": {
+"name": "Sensor 12.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:05",
+"lasttriggered": "2026-10-20T03:05:46",
+"timestriggered": 21,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"22": {
+"name": "Sensor 12.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:05",
+"lasttriggered": "2026-10-20T03:05:46",
+"timestriggered": 73,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/86/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"23": {
+"name": "XFDWS18Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:53",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/18/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"scene": "V7q1-RKlnLsee13O"
+}
+},
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"24": {
+"name": "XFDWS18Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:57",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/18/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "gt",
+"value": "0"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"scene": "xh1fOEm4D-UXVxMg"
+}
+},
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"25": {
+"name": "XFDSns53RstState1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:58:57",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/86/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"26": {
+"name": "XFDSns18State1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:02",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/18/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/86/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/86/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"27": {
+"name": "XFDSns53RstState1002_On",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:02",
+"lasttriggered": "2026-10-20T03:00:44",
+"timestriggered": 22,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/86/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"28": {
+"name": "XFDSns53RstState1002_Off",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:02",
+"lasttriggered": "2026-10-20T03:05:46",
+"timestriggered": 22,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/86/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/53/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/18/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/53/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"29": {
+"name": "XFDMotion3",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:30",
+"lasttriggered": "2026-10-20T04:10:51",
+"timestriggered": 7,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"scene": "E-oJpqULKxHQn4fT"
+}
+},
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"30": {
+"name": "XFDMotion3.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:30",
+"lasttriggered": "2026-10-18T09:41:11",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"scene": "E-oJpqULKxHQn4fT"
+}
+},
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"31": {
+"name": "Sensor 3.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:30",
+"lasttriggered": "2026-10-20T04:16:43",
+"timestriggered": 8,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "ddx",
+"value": "PT00:04:15"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/N6GI5Cxw3Kdgr34",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"bri_inc": -20
+}
+},
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"32": {
+"name": "Sensor 3.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:30",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "N6GI5Cxw3Kdgr34"
+}
+},
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"33": {
+"name": "Sensor 3.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:30",
+"lasttriggered": "2026-10-20T04:17:13",
+"timestriggered": 8,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"34": {
+"name": "Sensor 3.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:31",
+"lasttriggered": "2026-10-20T04:17:13",
+"timestriggered": 32,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/83/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"35": {
+"name": "XFDMotion3",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:38",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"36": {
+"name": "XFDMotion3.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:38",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/3/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/4/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/54/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/54/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"37": {
+"name": "XFDMotion9",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:58",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"38": {
+"name": "XFDMotion9.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T10:59:58",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/9/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/10/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/51/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/51/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"39": {
+"name": "XFDMotion12",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:24",
+"lasttriggered": "2026-10-19T19:07:21",
+"timestriggered": 2,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"40": {
+"name": "XFDMotion12.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:24",
+"lasttriggered": "2026-10-19T22:44:48",
+"timestriggered": 8,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/12/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/13/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/52/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/52/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"41": {
+"name": "XFDWS23Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:46",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/23/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"scene": "06YLLsvcCVjR71Lu"
+}
+},
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"42": {
+"name": "XFDWS23Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:48",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/23/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "gt",
+"value": "0"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"scene": "E-oJpqULKxHQn4fT"
+}
+},
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"43": {
+"name": "XFDSns55RstState1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:48",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/83/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"44": {
+"name": "XFDSns23State1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:59",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/23/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/83/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/83/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"45": {
+"name": "XFDSns55RstState1002_On",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:59",
+"lasttriggered": "2026-10-20T04:10:51",
+"timestriggered": 8,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/83/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"46": {
+"name": "XFDSns55RstState1002_Off",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:00:59",
+"lasttriggered": "2026-10-20T04:17:13",
+"timestriggered": 9,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/83/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/55/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/23/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/55/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"47": {
+"name": "XFDWS22Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:01:16",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/22/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "qFejOJbRBd3ykXib"
+}
+},
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"48": {
+"name": "XFDWS22Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:01:21",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/22/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "TnlBWBQkRMii0Z4l"
+}
+},
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"49": {
+"name": "XFDSns56RstState1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:01:21",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"50": {
+"name": "XFDWS22Btn1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:01:42",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/22/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "gt",
+"value": "1"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "f9knZnJduVTmb5VV"
+}
+},
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"51": {
+"name": "XFDSns22State1002",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:03",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/22/state/buttonevent",
+"operator": "eq",
+"value": "1002"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"52": {
+"name": "XFDSns56RstState1002_On",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:03",
+"lasttriggered": "2026-10-20T05:40:08",
+"timestriggered": 180,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"53": {
+"name": "XFDSns56RstState1002_Off",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:03",
+"lasttriggered": "2026-10-20T05:45:02",
+"timestriggered": 180,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/56/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/22/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/56/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"54": {
+"name": "XFDMotion15",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:14",
+"lasttriggered": "2026-10-20T05:40:07",
+"timestriggered": 80,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "f9knZnJduVTmb5VV"
+}
+},
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"55": {
+"name": "XFDMotion15.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:14",
+"lasttriggered": "2026-10-16T01:00:16",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"scene": "f9knZnJduVTmb5VV"
+}
+},
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"56": {
+"name": "Sensor 15.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:14",
+"lasttriggered": "2026-10-20T05:44:32",
+"timestriggered": 58,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "ddx",
+"value": "PT00:04:15"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/iCVtrjLDVkh1bLu",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"bri_inc": -127
+}
+},
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"57": {
+"name": "Sensor 15.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:15",
+"lasttriggered": "2026-10-17T11:21:22",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "iCVtrjLDVkh1bLu"
+}
+},
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"58": {
+"name": "Sensor 15.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:15",
+"lasttriggered": "2026-10-20T05:45:02",
+"timestriggered": 45,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"59": {
+"name": "Sensor 15.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:15",
+"lasttriggered": "2026-10-20T05:45:02",
+"timestriggered": 412,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/85/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"60": {
+"name": "XFDMotion15",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:18",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"61": {
+"name": "XFDMotion15.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:18",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/15/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/16/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/57/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/57/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"62": {
+"name": "XFDMotion30",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "2026-10-20T04:44:45",
+"timestriggered": 45,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/30/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/31/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "-eRyg7FqY47abjjB"
+}
+},
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"63": {
+"name": "XFDMotion30.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/31/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/31/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "-eRyg7FqY47abjjB"
+}
+},
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"64": {
+"name": "Sensor 30.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "2026-10-20T04:53:11",
+"timestriggered": 46,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/30/state/presence",
+"operator": "ddx",
+"value": "PT00:04:15"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/iW0UvKtzQp38l4C",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"bri_inc": -127
+}
+},
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"65": {
+"name": "Sensor 30.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "2026-10-18T15:09:16",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/30/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "iW0UvKtzQp38l4C"
+}
+},
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"66": {
+"name": "Sensor 30.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "2026-10-20T04:53:41",
+"timestriggered": 45,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/58/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"67": {
+"name": "Sensor 30.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:02:36",
+"lasttriggered": "2026-10-20T04:53:41",
+"timestriggered": 67,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/30/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/58/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"68": {
+"name": "XFDDS48Btn2000",
+"owner": "key:0face2cf",
+"created": "2025-04-15T20:03:55",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"69": {
+"name": "XFDDS48RotR",
+"owner": "key:0face2cf",
+"created": "2025-04-15T20:11:48",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"70": {
+"name": "XFDMotion25",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "2026-10-20T04:55:06",
+"timestriggered": 37,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/84/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+},
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"71": {
+"name": "XFDMotion25.dark",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "lt",
+"value": "1"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/84/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+},
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"72": {
+"name": "Sensor 25.dim",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "2026-10-20T04:58:51",
+"timestriggered": 38,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "ddx",
+"value": "PT00:01:15"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/scenes/eP6YSgrXjsEejHM",
+"method": "PUT",
+"body": {
+"storelightstate": true
+}
+},
+{
+"address": "/groups/84/action",
+"method": "PUT",
+"body": {
+"bri_inc": 0
+}
+},
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"73": {
+"name": "Sensor 25.restore",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "2026-10-18T14:21:48",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/0/action",
+"method": "PUT",
+"body": {
+"scene": "eP6YSgrXjsEejHM"
+}
+},
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"74": {
+"name": "Sensor 25.finalize",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "2026-10-20T04:59:21",
+"timestriggered": 37,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "ddx",
+"value": "PT00:00:30"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "gt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/84/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"75": {
+"name": "Sensor 25.arm",
+"owner": "key:0face2cf",
+"created": "2025-02-13T11:03:49",
+"lasttriggered": "2026-10-20T04:59:21",
+"timestriggered": 60,
+"status": "enabled",
+"recycle": true,
+"conditions": [
+{
+"address": "/groups/84/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"76": {
+"name": "XFDTG55:30B5BCCD:Dotvz Off",
+"owner": "key:0face2cf",
+"created": "2025-02-15T07:20:00",
+"lasttriggered": "2026-10-19T14:43:00",
+"timestriggered": 5,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/85/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+}
+]
+},
+"77": {
+"name": "XFDDS48Btn3000",
+"owner": "key:0face2cf",
+"created": "2025-04-15T20:12:03",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "3000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/93/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/93/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"78": {
+"name": "XFDDS48RotR",
+"owner": "key:0face2cf",
+"created": "2025-04-15T20:12:06",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "resourcedeleted",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/48/state/buttonevent",
+"operator": "eq",
+"value": "3000"
+},
+{
+"address": "/sensors/48/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/93/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/93/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"79": {
+"name": "XFDMotion25",
+"owner": "key:0face2cf",
+"created": "2025-05-07T16:41:42",
+"lasttriggered": "2026-10-19T22:43:13",
+"timestriggered": 23,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "dx"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"80": {
+"name": "XFDMotion25.dark",
+"owner": "key:0face2cf",
+"created": "2025-05-07T16:41:42",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/25/state/presence",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/26/state/dark",
+"operator": "dx"
+},
+{
+"address": "/sensors/59/state/status",
+"operator": "lt",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/sensors/59/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"81": {
+"name": "XFDDimmer62Btn1000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:28:23",
+"lasttriggered": "2026-10-20T03:35:50",
+"timestriggered": 4,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/95/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/95/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"82": {
+"name": "XFDHueDim62Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-04-14T18:13:28",
+"lasttriggered": "2026-10-19T05:02:22",
+"timestriggered": 4,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/95/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/95/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"83": {
+"name": "XFDDimmer62Btn4000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:28:53",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/93/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+},
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+},
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"84": {
+"name": "XFDHueDim62Btn4000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:28:57",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/93/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+},
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+},
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+}
+]
+},
+"85": {
+"name": "XFDDimmer62Btn2000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:29:19",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/92/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"86": {
+"name": "XFDHueDim62Btn2000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:29:22",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/92/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+}
+]
+},
+"87": {
+"name": "XFDDimmer62Btn3000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:29:42",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "3000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/93/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"88": {
+"name": "XFDHueDim62Btn3000",
+"owner": "key:0face2cf",
+"created": "2025-05-09T03:30:57",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/62/state/buttonevent",
+"operator": "eq",
+"value": "3000"
+},
+{
+"address": "/sensors/62/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/93/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+}
+]
+},
+"89": {
+"name": "XFDDimmer63Btn1000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:27:07",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"90": {
+"name": "XFDHueDim63Btn1000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:27:13",
+"lasttriggered": "2026-10-16T10:54:46",
+"timestriggered": 1,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+}
+]
+},
+"91": {
+"name": "XFDDimmer63Btn2000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:27:34",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": true
+}
+}
+]
+},
+"92": {
+"name": "XFDHueDim63Btn2000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:27:37",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"transitiontime": 0,
+"on": false
+}
+}
+]
+},
+"93": {
+"name": "XFDDimmer66Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:46:33",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"94": {
+"name": "XFDHueDim66Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:46:38",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"95": {
+"name": "XFDDimmer63Btn4000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:29:01",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+},
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"96": {
+"name": "XFDHueDim63Btn4000",
+"owner": "key:0face2cf",
+"created": "2025-05-14T01:29:05",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/63/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/63/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/81/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"97": {
+"name": "XFDDimmer60Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:39",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "-eRyg7FqY47abjjB"
+}
+},
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"98": {
+"name": "XFDDimmer60Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:42",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "eq",
+"value": "1"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "vtovZ5HxuXMUom7N"
+}
+},
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+},
+"99": {
+"name": "XFDSns64RstState1000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:43",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"100": {
+"name": "XFDHueDim60Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:47",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"101": {
+"name": "XFDSns64RstState1000_On",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:47",
+"lasttriggered": "2026-10-20T04:44:46",
+"timestriggered": 46,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"102": {
+"name": "XFDSns64RstState1000_Off",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:51:47",
+"lasttriggered": "2026-10-20T04:53:41",
+"timestriggered": 46,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"103": {
+"name": "XFDDimmer60Btn1000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:52:03",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "gt",
+"value": "1"
+},
+{
+"address": "/sensors/64/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/64/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"104": {
+"name": "XFDDimmer60Btn2000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:53:33",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"bri_inc": 25,
+"transitiontime": 4
+}
+}
+]
+},
+"105": {
+"name": "XFDDimmer60Btn3000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:53:41",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "3000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"bri_inc": -25,
+"transitiontime": 4
+}
+}
+]
+},
+"106": {
+"name": "XFDDimmer60Btn1001",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:53:53",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "1001"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"107": {
+"name": "XFDDimmer60Btn4000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:06",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "eq",
+"value": "0"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "IopjKLOKgC09vggZ"
+}
+},
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 1
+}
+}
+]
+},
+"108": {
+"name": "XFDDimmer60Btn4000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:09",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "gt",
+"value": "0"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"scene": "czd2D8F-SghlSf4n"
+}
+},
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"109": {
+"name": "XFDSns65RstState4000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:09",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "ddx",
+"value": "PT00:00:05"
+},
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "lt",
+"value": "1000"
+}
+],
+"actions": [
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"110": {
+"name": "XFDHueDim60Btn4000",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:12",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "disabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+},
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"111": {
+"name": "XFDSns65RstState4000_On",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:12",
+"lasttriggered": "2026-10-20T04:44:46",
+"timestriggered": 46,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "lt",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 1000
+}
+}
+]
+},
+"112": {
+"name": "XFDSns65RstState4000_Off",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:12",
+"lasttriggered": "2026-10-20T04:53:41",
+"timestriggered": 46,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/groups/91/state/any_on",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/65/state/status",
+"operator": "eq",
+"value": "1000"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "stable",
+"value": "PT00:00:05"
+}
+],
+"actions": [
+{
+"address": "/sensors/65/state",
+"method": "PUT",
+"body": {
+"status": 0
+}
+}
+]
+},
+"113": {
+"name": "XFDDimmer60Btn4001",
+"owner": "key:0face2cf",
+"created": "2026-02-28T23:54:40",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/60/state/buttonevent",
+"operator": "eq",
+"value": "4001"
+},
+{
+"address": "/sensors/60/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/91/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"114": {
+"name": "XFDDimmer66Btn2000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:46:53",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"115": {
+"name": "XFDHueDim66Btn2000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:46:56",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "2000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"116": {
+"name": "XFDDimmer66Btn4000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:47:07",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "false"
+}
+],
+"actions": [
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+},
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": true
+}
+}
+]
+},
+"117": {
+"name": "XFDHueDim66Btn4000",
+"owner": "key:0face2cf",
+"created": "2026-04-05T04:47:21",
+"lasttriggered": "none",
+"timestriggered": 0,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/66/state/buttonevent",
+"operator": "eq",
+"value": "4000"
+},
+{
+"address": "/sensors/66/state/lastupdated",
+"operator": "dx"
+},
+{
+"address": "/groups/94/state/any_on",
+"operator": "eq",
+"value": "true"
+}
+],
+"actions": [
+{
+"address": "/groups/94/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+},
+{
+"address": "/groups/81/action",
+"method": "PUT",
+"body": {
+"on": false
+}
+}
+]
+},
+"118": {
+"name": "XFDTG57:7471B449:Turn Off KoJ",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:32:55",
+"lasttriggered": "2026-10-19T14:43:00",
+"timestriggered": 5,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "true"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"transitiontime": 4,
+"on": false
+}
+}
+]
+},
+"119": {
+"name": "XFDani[87][2]6BC75E96-A4D8-46F8-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:51:42",
+"timestriggered": 17307,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/2",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "y1fAAiSNkcU0RSE"
+}
+}
+]
+},
+"120": {
+"name": "XFDani[87][2]F63768FA-7245-4EA6-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:51:48",
+"timestriggered": 17307,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "3"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/3",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "TgLVUlHiyizmrqH"
+}
+}
+]
+},
+"121": {
+"name": "XFDani[87][2]0BBB1979-6D19-4D82-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:51:54",
+"timestriggered": 17307,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "4"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/4",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "EmaObtg0lrCNGLV"
+}
+}
+]
+},
+"122": {
+"name": "XFDani[87][2]01EA01B6-8B6E-4CBA-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:52:00",
+"timestriggered": 17307,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "5"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/5",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "MryVGUWdR4pPsL1"
+}
+}
+]
+},
+"123": {
+"name": "XFDani[87][2]3B442880-414E-42D3-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:51:54",
+"timestriggered": 17306,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "6"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/6",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "JqfRcVDXcdjD0zS"
+}
+}
+]
+},
+"124": {
+"name": "XFDani[87][2]6A0FEA5D-17B9-455B-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:52:00",
+"timestriggered": 17306,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "7"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/7",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "ucbX8XwVf6qVAPv"
+}
+}
+]
+},
+"125": {
+"name": "XFDani[87][2]BBEB0BC6-B815-4A00-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:51:54",
+"timestriggered": 17305,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "8"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/8",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "6LjujT1ttosF1a1"
+}
+}
+]
+},
+"126": {
+"name": "XFDani[87][2]F53D336D-31E6-4D8C-",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T05:52:00",
+"timestriggered": 17305,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/68/state/status",
+"operator": "eq",
+"value": "1"
+},
+{
+"address": "/sensors/68/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/1",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "CaPgA7foNePY3LC"
+}
+}
+]
+},
+"127": {
+"name": "XFDani[87][2]rl:start",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:31",
+"lasttriggered": "2026-10-20T00:53:00",
+"timestriggered": 5,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/67/state/status",
+"operator": "eq",
+"value": "2"
+},
+{
+"address": "/sensors/67/state/lastupdated",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/schedules/1",
+"method": "PUT",
+"body": {
+"status": "enabled"
+}
+},
+{
+"address": "/groups/87/action",
+"method": "PUT",
+"body": {
+"scene": "CaPgA7foNePY3LC",
+"bri": 125,
+"on": true
+}
+}
+]
+},
+"129": {
+"name": "XFDTG57:71BAE87D:Turn On KoJ",
+"owner": "key:0face2cf",
+"created": "2026-04-15T17:33:32",
+"lasttriggered": "2026-10-20T00:53:00",
+"timestriggered": 5,
+"status": "enabled",
+"recycle": false,
+"conditions": [
+{
+"address": "/sensors/1/state/daylight",
+"operator": "eq",
+"value": "false"
+},
+{
+"address": "/sensors/1/state/daylight",
+"operator": "dx"
+}
+],
+"actions": [
+{
+"address": "/sensors/67/state",
+"method": "PUT",
+"body": {
+"status": 2
+}
+}
+]
+}
+},
+"sensors": {
+"1": {
+"state": {
+"daylight": false,
+"lastupdated": "2026-10-20T00:53:00"
+},
+"config": {
+"on": true,
+"configured": true,
+"sunriseoffset": 30,
+"sunsetoffset": -30
+},
+"name": "Daylight",
+"type": "Daylight",
+"modelid": "PHDL00",
+"manufacturername": "Signify Netherlands B.V.",
+"swversion": "1.0"
+},
+"3": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T04:12:28"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:25:29"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"sensitivity": 1,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Laundry Room Sensor",
+"type": "ZLLPresence",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:76:1c:c8:df-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"4": {
+"state": {
+"lightlevel": 5039,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:47:15"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:25:29"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"tholddark": 11583,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue ambient light sensor 1",
+"type": "ZLLLightLevel",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue ambient light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:76:1c:c8:df-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"5": {
+"state": {
+"temperature": 2939,
+"lastupdated": "2026-10-20T05:49:20"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:25:29"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue temperature sensor 1",
+"type": "ZLLTemperature",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue temperature sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:76:1c:c8:df-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"9": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T05:03:58"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:07"
+},
+"config": {
+"on": true,
+"battery": 98,
+"reachable": true,
+"alert": "none",
+"sensitivity": 1,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Dgifulio Sensor",
+"type": "ZLLPresence",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:3b:c4:b5:75-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"10": {
+"state": {
+"lightlevel": 0,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:51:29"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:07"
+},
+"config": {
+"on": true,
+"battery": 98,
+"reachable": true,
+"alert": "none",
+"tholddark": 16084,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue outdoor light sensor 2",
+"type": "ZLLLightLevel",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:3b:c4:b5:75-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"11": {
+"state": {
+"temperature": 1856,
+"lastupdated": "2026-10-20T05:50:18"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:07"
+},
+"config": {
+"on": true,
+"battery": 98,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue outdoor temp. sensor 2",
+"type": "ZLLTemperature",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor temp. sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:3b:c4:b5:75-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"12": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T03:01:01"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:22:10"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"sensitivity": 2,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Garage Sensor",
+"type": "ZLLPresence",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:03:9c:23:a0-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"13": {
+"state": {
+"lightlevel": 0,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:50:21"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:22:10"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"tholddark": 16000,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue ambient light sensor 2",
+"type": "ZLLLightLevel",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue ambient light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:03:9c:23:a0-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"14": {
+"state": {
+"temperature": 2103,
+"lastupdated": "2026-10-20T05:50:43"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:22:10"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue temperature sensor 2",
+"type": "ZLLTemperature",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue temperature sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:03:9c:23:a0-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"15": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T05:40:17"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:24:57"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"sensitivity": 1,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Dotvz Sensor",
+"type": "ZLLPresence",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:94:d7:fa:93-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"16": {
+"state": {
+"lightlevel": 0,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:50:41"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:24:57"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"tholddark": 15999,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue outdoor light sensor 3",
+"type": "ZLLLightLevel",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:94:d7:fa:93-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"17": {
+"state": {
+"temperature": 2146,
+"lastupdated": "2026-10-20T05:51:54"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:24:57"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue outdoor temp. sensor 3",
+"type": "ZLLTemperature",
+"modelid": "SML004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue outdoor temp. sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:94:d7:fa:93-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"18": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:27:29"
+},
+"config": {
+"on": true,
+"battery": 19,
+"reachable": true,
+"devicemode": "singlerocker",
+"devicemodevalues": [
+"singlerocker",
+"singlepushbutton",
+"dualrocker",
+"dualpushbutton",
+"none"
+],
+"pending": []
+},
+"name": "Garage Switch",
+"type": "ZLLSwitch",
+"modelid": "RDM001",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue wall switch module",
+"diversityid": "a54bcacf-5212-46a6-aff5-b8f22f372756",
+"swversion": "2.85.5",
+"uniqueid": "00:17:88:01:07:fd:65:65-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+}
+]
+}
+]
+}
+},
+"22": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:23:05"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"devicemode": "singlerocker",
+"devicemodevalues": [
+"singlerocker",
+"singlepushbutton",
+"dualrocker",
+"dualpushbutton",
+"none"
+],
+"pending": []
+},
+"name": "Dotvz & Dgifulio Switch",
+"type": "ZLLSwitch",
+"modelid": "RDM004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue wall switch module",
+"diversityid": "f1a288fd-83d2-47e6-8d00-4dec6c6eb5f2",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:e0:6d:c9:fc-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+}
+]
+}
+]
+}
+},
+"23": {
+"state": {
+"buttonevent": 1002,
+"lastupdated": "2026-10-18T09:41:07"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:27:59"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"devicemode": "singlerocker",
+"devicemodevalues": [
+"singlerocker",
+"singlepushbutton",
+"dualrocker",
+"dualpushbutton",
+"none"
+],
+"pending": []
+},
+"name": "Laundry Room Switch",
+"type": "ZLLSwitch",
+"modelid": "RDM004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue wall switch module",
+"diversityid": "f1a288fd-83d2-47e6-8d00-4dec6c6eb5f2",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:73:0a:a9:d3-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+}
+]
+}
+]
+}
+},
+"24": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:35:41"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"devicemode": "singlerocker",
+"devicemodevalues": [
+"singlerocker",
+"singlepushbutton",
+"dualrocker",
+"dualpushbutton",
+"none"
+],
+"pending": []
+},
+"name": "Sam's Closet Switch",
+"type": "ZLLSwitch",
+"modelid": "RDM004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue wall switch module",
+"diversityid": "f1a288fd-83d2-47e6-8d00-4dec6c6eb5f2",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:df:16:ac:4a-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+}
+]
+}
+]
+}
+},
+"25": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T04:57:36"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:19:11"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"sensitivity": 1,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Bubble Machine Sensor",
+"type": "ZLLPresence",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:c9:87:96:be-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"26": {
+"state": {
+"lightlevel": 1360,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:47:47"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:19:11"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"tholddark": 21685,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue ambient light sensor 3",
+"type": "ZLLLightLevel",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue ambient light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:c9:87:96:be-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"27": {
+"state": {
+"temperature": 2494,
+"lastupdated": "2026-10-20T05:47:43"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:19:11"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Hue temperature sensor 3",
+"type": "ZLLTemperature",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue temperature sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:c9:87:96:be-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"30": {
+"state": {
+"presence": false,
+"lastupdated": "2026-10-20T04:48:56"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:25"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"sensitivity": 0,
+"sensitivitymax": 4,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Mid Closet Sensor",
+"type": "ZLLPresence",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue motion sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:e2:27:cc:06-02-0406",
+"capabilities": {
+"certified": true,
+"primary": true
+}
+},
+"31": {
+"state": {
+"lightlevel": 12270,
+"dark": true,
+"daylight": false,
+"lastupdated": "2026-10-20T05:50:06"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:25"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"tholddark": 15198,
+"tholdoffset": 7000,
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Mid Closet Sensor Light",
+"type": "ZLLLightLevel",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue ambient light sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:e2:27:cc:06-02-0400",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"32": {
+"state": {
+"temperature": 2554,
+"lastupdated": "2026-10-20T05:51:48"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:17:25"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"alert": "none",
+"ledindication": false,
+"usertest": false,
+"pending": []
+},
+"name": "Mid Closet Sensor Temp",
+"type": "ZLLTemperature",
+"modelid": "SML003",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue temperature sensor",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:e2:27:cc:06-02-0402",
+"capabilities": {
+"certified": true,
+"primary": false
+}
+},
+"45": {
+"state": {
+"presence": true,
+"lastupdated": "2025-02-08T23:22:51"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Sam's iPhone",
+"type": "CLIPPresence",
+"modelid": "XFDPresence",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "37F01E7B-E2D3-49A8-9F3A-04258350",
+"recycle": false
+},
+"46": {
+"state": {
+"presence": true,
+"lastupdated": "2025-02-08T23:22:51"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "XFDAnybodyHome",
+"type": "CLIPPresence",
+"modelid": "XFDPresence",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "39AE286A-A881-40DA-A762-01152A23",
+"recycle": false
+},
+"50": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T03:39:08"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDSns24State1002",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "426AEE1E-9AA3-496B-B358-D3F9BAF5",
+"recycle": false
+},
+"51": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T05:45:02"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 9 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "823B6AB9-2A59-42F8-ADF8-A488C7A0",
+"recycle": false
+},
+"52": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T03:05:46"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 12 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "624B3887-250F-4657-9C2B-3E713FC8",
+"recycle": false
+},
+"53": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T03:05:46"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDSns18State1002",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "6B052FF2-E699-4C16-9D9F-93AAA714",
+"recycle": false
+},
+"54": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:17:13"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 3 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "51F0115F-81C1-4AC6-BBAE-50F81E3A",
+"recycle": false
+},
+"55": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:17:13"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDSns23State1002",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "05B7E166-6903-4D5D-AB54-A785BC9C",
+"recycle": false
+},
+"56": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T05:45:02"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDSns22State1002",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "43FFB0BF-7099-467F-810C-291449FD",
+"recycle": false
+},
+"57": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T05:45:02"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 15 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "5A75EF3B-CA95-4A88-9CA9-C5755F13",
+"recycle": false
+},
+"58": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:53:41"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 30 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "D545E980-5066-45FA-8BFF-1F43A02E",
+"recycle": false
+},
+"59": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:59:21"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Motion Sensor 25 Activity State",
+"type": "CLIPGenericStatus",
+"modelid": "MotionSensorState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "4FB1262E-3B2F-48DE-85ED-FA3FA1D6",
+"recycle": false
+},
+"60": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:18:40"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"pending": []
+},
+"name": "Mid Closet Dimmer",
+"type": "ZLLSwitch",
+"modelid": "RWL022",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue dimmer switch",
+"diversityid": "83e16248-5b62-4590-94ab-7f858a547b11",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:ea:23:6a:ba-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 1003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 1004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 2000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 2001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 2002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 2003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 2004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 3000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 3001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 3002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 3003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 3004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 4000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 4001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 4002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 4003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 4004,
+"eventtype": "long_press"
+}
+]
+}
+]
+}
+},
+"61": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:20:03"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"devicemode": "singlerocker",
+"devicemodevalues": [
+"singlerocker",
+"singlepushbutton",
+"dualrocker",
+"dualpushbutton",
+"none"
+],
+"pending": []
+},
+"name": "Living Room Ifk Lights",
+"type": "ZLLSwitch",
+"modelid": "RDM004",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue wall switch module",
+"diversityid": "f1a288fd-83d2-47e6-8d00-4dec6c6eb5f2",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:3a:a1:c7:0a-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+}
+]
+}
+]
+}
+},
+"62": {
+"state": {
+"buttonevent": 1002,
+"lastupdated": "2026-10-20T03:35:50"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:20:17"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"pending": []
+},
+"name": "Sam's Room Ifk Dimmer",
+"type": "ZLLSwitch",
+"modelid": "RWL022",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue dimmer switch",
+"diversityid": "83e16248-5b62-4590-94ab-7f858a547b11",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:e6:ff:0a:b4-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 1003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 1004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 2000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 2001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 2002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 2003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 2004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 3000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 3001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 3002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 3003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 3004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 4000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 4001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 4002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 4003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 4004,
+"eventtype": "long_press"
+}
+]
+}
+]
+}
+},
+"63": {
+"state": {
+"buttonevent": 1002,
+"lastupdated": "2026-10-16T10:54:47"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-02-20T22:19:42"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"pending": []
+},
+"name": "Fgiezus Ifk Dimmer",
+"type": "ZLLSwitch",
+"modelid": "RWL022",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue dimmer switch",
+"diversityid": "83e16248-5b62-4590-94ab-7f858a547b11",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:6c:bf:22:5c-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 1003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 1004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 2000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 2001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 2002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 2003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 2004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 3000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 3001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 3002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 3003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 3004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 4000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 4001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 4002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 4003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 4004,
+"eventtype": "long_press"
+}
+]
+}
+]
+}
+},
+"64": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:53:41"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDHueDim60Btn1000",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "15D78C8E-09A9-4AF4-A14F-3EAB1FA4",
+"recycle": false
+},
+"65": {
+"state": {
+"status": 0,
+"lastupdated": "2026-10-20T04:53:41"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "Press state XFDHueDim60Btn4000",
+"type": "CLIPGenericStatus",
+"modelid": "ButtonState",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "0E4479D7-EE60-4030-A559-674169D0",
+"recycle": false
+},
+"66": {
+"state": {
+"buttonevent": null,
+"lastupdated": "none"
+},
+"swupdate": {
+"state": "noupdates",
+"lastinstall": "2026-04-05T21:28:06"
+},
+"config": {
+"on": true,
+"battery": 100,
+"reachable": true,
+"pending": []
+},
+"name": "Living Room Ifk Dimmer",
+"type": "ZLLSwitch",
+"modelid": "RWL022",
+"manufacturername": "Signify Netherlands B.V.",
+"productname": "Hue dimmer switch",
+"diversityid": "83e16248-5b62-4590-94ab-7f858a547b11",
+"swversion": "2.85.1",
+"uniqueid": "00:17:88:01:d1:de:1d:97-01-fc00",
+"capabilities": {
+"certified": true,
+"primary": true,
+"inputs": [
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 1000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 1001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 1002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 1003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 1004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 2000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 2001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 2002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 2003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 2004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 3000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 3001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 3002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 3003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 3004,
+"eventtype": "long_press"
+}
+]
+},
+{
+"repeatintervals": [
+800
+],
+"events": [
+{
+"buttonevent": 4000,
+"eventtype": "initial_press"
+},
+{
+"buttonevent": 4001,
+"eventtype": "repeat"
+},
+{
+"buttonevent": 4002,
+"eventtype": "short_release"
+},
+{
+"buttonevent": 4003,
+"eventtype": "long_release"
+},
+{
+"buttonevent": 4004,
+"eventtype": "long_press"
+}
+]
+}
+]
+}
+},
+"67": {
+"state": {
+"status": 2,
+"lastupdated": "2026-10-20T00:53:00"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "XFDani[87]sn:state",
+"type": "CLIPGenericStatus",
+"modelid": "AnimationSensor",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "XFDani[87]sn:state",
+"recycle": false
+},
+"68": {
+"state": {
+"status": 1,
+"lastupdated": "2026-10-20T05:52:00"
+},
+"config": {
+"on": true,
+"reachable": true
+},
+"name": "XFDani[87][2]sn:step",
+"type": "CLIPGenericStatus",
+"modelid": "AnimationSensor",
+"manufacturername": "xfiredesigns",
+"swversion": "1.0",
+"uniqueid": "XFDani[87][2]sn:step",
+"recycle": false
+}
+},
+"resourcelinks": {
+"23358": {
+"name": "Jody's Closet Switch",
+"description": "Resources of Jody's Closet Switch",
+"type": "Link",
+"classid": 10120,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/24",
+"/sensors/50",
+"/rules/3",
+"/rules/2",
+"/rules/8",
+"/rules/1",
+"/rules/7",
+"/rules/6",
+"/rules/5",
+"/rules/4",
+"/scenes/6UarNHAiGKe84tIT",
+"/scenes/Vh9GeuR33CAMZEyf",
+"/scenes/AOtJmDy-b4JEQlj9"
+]
+},
+"21230": {
+"name": "Dgifulio Sensor",
+"description": "Resources of Dgifulio Sensor",
+"type": "Link",
+"classid": 10022,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/9",
+"/sensors/10",
+"/sensors/1",
+"/sensors/51",
+"/rules/11",
+"/rules/37",
+"/rules/16",
+"/rules/13",
+"/rules/15",
+"/rules/12",
+"/rules/38",
+"/rules/14",
+"/scenes/f9knZnJduVTmb5VV"
+]
+},
+"43948": {
+"name": "Garage Sensor",
+"description": "Resources of Garage Sensor",
+"type": "Link",
+"classid": 10020,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/12",
+"/sensors/1",
+"/sensors/52",
+"/sensors/13",
+"/rules/19",
+"/rules/21",
+"/rules/39",
+"/rules/18",
+"/rules/20",
+"/rules/17",
+"/rules/22",
+"/rules/40",
+"/scenes/V7q1-RKlnLsee13O",
+"/scenes/MSzUKt0oVhIWQ6T"
+]
+},
+"60649": {
+"name": "Garage Switch",
+"description": "Resources of Garage Switch",
+"type": "Link",
+"classid": 10120,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/18",
+"/sensors/53",
+"/rules/27",
+"/rules/23",
+"/rules/26",
+"/rules/25",
+"/rules/28",
+"/rules/24",
+"/scenes/V7q1-RKlnLsee13O",
+"/scenes/xh1fOEm4D-UXVxMg"
+]
+},
+"37937": {
+"name": "Laundry Room Sensor",
+"description": "Resources of Laundry Room Sensor",
+"type": "Link",
+"classid": 10020,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/3",
+"/sensors/1",
+"/sensors/4",
+"/sensors/54",
+"/rules/32",
+"/rules/29",
+"/rules/34",
+"/rules/31",
+"/rules/36",
+"/rules/33",
+"/rules/30",
+"/rules/35",
+"/scenes/E-oJpqULKxHQn4fT"
+]
+},
+"42773": {
+"name": "Laundry Room Switch",
+"description": "Resources of Laundry Room Switch",
+"type": "Link",
+"classid": 10120,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/23",
+"/sensors/55",
+"/rules/44",
+"/rules/43",
+"/rules/46",
+"/rules/42",
+"/rules/45",
+"/rules/41",
+"/scenes/E-oJpqULKxHQn4fT",
+"/scenes/06YLLsvcCVjR71Lu"
+]
+},
+"14747": {
+"name": "Fgiezus Ifk Dimmer",
+"description": "Resources of Fgiezus Ifk Dimmer",
+"type": "Link",
+"classid": 10011,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/63",
+"/rules/90",
+"/rules/96",
+"/rules/92",
+"/rules/95",
+"/rules/91",
+"/rules/89"
+]
+},
+"15558": {
+"name": "Dotvz Sensor",
+"description": "Resources of Dotvz Sensor",
+"type": "Link",
+"classid": 10022,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/15",
+"/sensors/57",
+"/sensors/16",
+"/sensors/1",
+"/rules/58",
+"/rules/55",
+"/rules/60",
+"/rules/57",
+"/rules/54",
+"/rules/59",
+"/rules/56",
+"/rules/61",
+"/scenes/f9knZnJduVTmb5VV"
+]
+},
+"2916": {
+"name": "Dotvz & Dgifulio Switch",
+"description": "Resources of Dotvz & Dgifulio Switch",
+"type": "Link",
+"classid": 10120,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/22",
+"/sensors/56",
+"/rules/53",
+"/rules/47",
+"/rules/52",
+"/rules/51",
+"/rules/49",
+"/rules/50",
+"/rules/48",
+"/scenes/qFejOJbRBd3ykXib",
+"/scenes/f9knZnJduVTmb5VV",
+"/scenes/TnlBWBQkRMii0Z4l"
+]
+},
+"40078": {
+"name": "Kai\u2019s Closet Sensor",
+"description": "Resources of Kai\u2019s Closet Sensor",
+"type": "Link",
+"classid": 10020,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/30",
+"/sensors/31",
+"/sensors/58",
+"/rules/64",
+"/rules/67",
+"/rules/63",
+"/rules/66",
+"/rules/62",
+"/rules/65",
+"/scenes/-eRyg7FqY47abjjB"
+]
+},
+"38347": {
+"name": "Bubble Machine Sensor",
+"description": "Resources of Bubble Machine Sensor",
+"type": "Link",
+"classid": 10020,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/25",
+"/sensors/1",
+"/sensors/59",
+"/sensors/26",
+"/rules/71",
+"/rules/73",
+"/rules/70",
+"/rules/75",
+"/rules/80",
+"/rules/72",
+"/rules/74",
+"/rules/79",
+"/scenes/eP6YSgrXjsEejHM"
+]
+},
+"14063": {
+"name": "Sam's Room Ifk Dimmer",
+"description": "Resources of Sam's Room Ifk Dimmer",
+"type": "Link",
+"classid": 10011,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/62",
+"/rules/84",
+"/rules/81",
+"/rules/86",
+"/rules/83",
+"/rules/88",
+"/rules/85",
+"/rules/82",
+"/rules/87"
+]
+},
+"51978": {
+"name": "Mid Closet Dimmer",
+"description": "Resources of Mid Closet Dimmer",
+"type": "Link",
+"classid": 10011,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/60",
+"/sensors/64",
+"/sensors/65",
+"/rules/110",
+"/rules/99",
+"/rules/109",
+"/rules/104",
+"/rules/100",
+"/rules/105",
+"/rules/111",
+"/rules/101",
+"/rules/112",
+"/rules/106",
+"/rules/102",
+"/rules/107",
+"/rules/113",
+"/rules/103",
+"/rules/97",
+"/rules/108",
+"/rules/98",
+"/scenes/vtovZ5HxuXMUom7N",
+"/scenes/czd2D8F-SghlSf4n",
+"/scenes/-eRyg7FqY47abjjB",
+"/scenes/IopjKLOKgC09vggZ"
+]
+},
+"7869": {
+"name": "Living Room Ifk Dimmer",
+"description": "Resources of Living Room Ifk Dimmer",
+"type": "Link",
+"classid": 10011,
+"owner": "key:0face2cf",
+"recycle": false,
+"links": [
+"/sensors/66",
+"/rules/94",
+"/rules/93",
+"/rules/115",
+"/rules/116",
+"/rules/117",
+"/rules/114"
+]
+}
+}
+}

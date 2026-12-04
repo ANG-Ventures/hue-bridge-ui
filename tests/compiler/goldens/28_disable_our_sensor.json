@@ -1,0 +1,103 @@
+{
+ "name": "disable_our_sensor",
+ "shape": "an action disables our own memory sensor",
+ "mirrors": "all4hue: enable or disable a sensor",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g28",
+  "name": "G28 disable",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "enable_sensor",
+      "sensor": "@m",
+      "on": false
+     }
+    ],
+    "restrictions": []
+   }
+  ],
+  "virtuals": [
+   {
+    "name": "m",
+    "flag": true,
+    "initial": 1
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "sensor_on": {
+   "v_m": false
+  },
+  "light": {
+   "on": false
+  },
+  "unchanged": true
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "v_m",
+    "name": "G28 disable v_m",
+    "type": "CLIPGenericFlag",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "flag": true
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:v_m/config",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

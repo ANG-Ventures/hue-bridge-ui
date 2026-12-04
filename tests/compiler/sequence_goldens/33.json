@@ -1,0 +1,149 @@
+{
+  "rules": [
+    {
+      "name": "Golden 33 r0",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "1"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "dx"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/groups/82/action",
+          "method": "PUT",
+          "body": {
+            "transitiontime": 10,
+            "scene": "scene0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Golden 33 r1",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "1"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "ddx",
+          "value": "PT00:00:03"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/groups/82/action",
+          "method": "PUT",
+          "body": {
+            "transitiontime": 10,
+            "scene": "scene1"
+          }
+        },
+        {
+          "address": "/sensors/$ref:seq/state",
+          "method": "PUT",
+          "body": {
+            "status": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Golden 33 r2",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "2"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "ddx",
+          "value": "PT00:00:03"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/groups/82/action",
+          "method": "PUT",
+          "body": {
+            "transitiontime": 10,
+            "scene": "scene2"
+          }
+        },
+        {
+          "address": "/sensors/$ref:seq/state",
+          "method": "PUT",
+          "body": {
+            "status": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Golden 33 r3",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "3"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "ddx",
+          "value": "PT00:00:03"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/sensors/$ref:seq/state",
+          "method": "PUT",
+          "body": {
+            "status": 1
+          }
+        }
+      ]
+    }
+  ],
+  "permutation": [
+    0,
+    1,
+    2
+  ]
+}

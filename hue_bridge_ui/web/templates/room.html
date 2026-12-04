@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ g.name }} · {% endblock %}
+{% block body %}
+{%- set gc = g.colour -%}
+<a class="back" href="/">{{ ui.icon("back") }}Home</a>
+<div class="roomgrid">
+  <div>
+    {%- set g_lock = g.lights|selectattr("key", "in", fx_live)|list|length > 0 %}
+    {%- set t = ui.tgt(wr, "group", g.bid, g.id, g_lock) %}
+    <div class="hero" data-ls="{{ g.ls_attr }}"><div class="glow {{ paint.glow(gc) }}"></div><div class="veil"></div><div class="body">
+      <div class="caps">{{ g.bridge.name }} · {{ g.type }}{% if g.klass and g.klass != g.name %} · {{ g.klass }}{% endif %}{% if g.bid not in wr %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+      <h2>{{ g.name }}</h2>
+      <div class="meta"><span data-f="count"><b>{{ g.lit|length }}</b> of {{ g.lights|length }} lights on{% if gc.on %} · {{ g.pct }}%{% endif %}</span><span data-f="gwords">{% if gc.on %} · {{ g.colour_words }}{% endif %}</span></div>
+      <div class="controls">{{ ui.orb(paint, gc, "Toggle " ~ g.name, "lg", t) }}{{ ui.lum(paint, gc, g.pct, "Room brightness", g.name, t) }}</div>
+      {% if g_lock %}{{ ui.in_effect() }}{% endif %}
+      {{ ui.note() }}
+      <div class="row-btns">
+        {%- if pin_on %}
+        <button type="button" class="pinbtn{{ ' on' if is_pinned }}" data-pin="{{ g.bridge.slug }}/{{ g.id }}" aria-pressed="{{ 'true' if is_pinned else 'false' }}">{{ ui.icon("pin") }}<span data-f="pinword">{{ "Pinned on Home" if is_pinned else "Pin to Home" }}</span></button>
+        {%- else %}
+        <button type="button" class="pinbtn{{ ' on' if is_pinned }}" disabled aria-pressed="{{ 'true' if is_pinned else 'false' }}" title="This server takes no changes; pins are set with `python -m hue_bridge_ui pin`">{{ ui.icon("pin") }}{{ "Pinned on Home" if is_pinned else "Pin to Home" }}</button>
+        {%- endif %}
+        {%- if g.lights|selectattr("streamable")|list %}
+        <a class="pinbtn" href="/effects?tab=run&amp;room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("fx") }}Run an effect here</a>
+        {%- else %}
+        <button type="button" class="pinbtn" disabled aria-describedby="nofx">{{ ui.icon("fx") }}Run an effect here</button><span class="hint nofx" id="nofx">No light in this {{ g.type|lower }} can stream an effect.</span>
+        {%- endif %}
+      </div>
+    </div></div>
+    <div class="section"><h3>Lights <small>{{ g.lights|length }} in this {{ g.type|lower }}</small></h3>
+      <div class="lights">
+      {#- one 46 px line per light: orb, the brightness bar labelled with the light's name, a chevron. The chevron
+          opens the drawer under the row (white, colour, Kelvin, product, the light's own page); one open at a time. -#}
+      {%- for lt in g.lights %}{% set lc = {"rgb": lt.rgb, "on": lt.on} %}{% set lt_t = ui.tgt(wr, "light", lt.bid, lt.id, lt.key in fx_live) %}{% set dr = "ld-" ~ loop.index %}
+        <div class="light {{ paint.c(lt.rgb) }}{{ '' if lt.on else ' off' }}{{ ' plug' if lt.plug }}" data-ls="{{ lt.ls_token }}">
+          <button type="button" class="orb{% if lt.on %} on {{ paint.c(lt.rgb) }}{% endif %}" data-act="toggle"{{ lt_t }} aria-pressed="{{ 'true' if lt.on else 'false' }}" aria-label="Toggle {{ lt.name }}">{{ ui.icon("power") }}</button>
+          {%- if lt.plug %}
+          <div class="lpill"><span class="nm">{{ lt.name }}</span>{% if not lt.reachable %}<span class="lw">unreachable</span>{% endif %}</div>
+          {%- else %}
+          {{ ui.lum(paint, lc, lt.pct, lt.name, lt.name, lt_t, aria="Brightness " ~ lt.name, warn="" if lt.reachable else "unreachable") }}
+          {%- endif %}
+          <button type="button" class="lmore" data-more data-name="{{ lt.name }}" aria-expanded="false" aria-controls="{{ dr }}" aria-label="More for {{ lt.name }}, closed">{{ ui.icon("down") }}</button>
+          {%- if lt.key in fx_live %}{{ ui.in_effect() }}{% endif %}
+          {{ ui.note() }}
+          <div class="drawer" id="{{ dr }}" hidden>
+            <div class="dname">{{ lt.name }}</div>
+            {%- if lt.has_ct %}{{ ui.ctbar(paint, lt, lt_t) }}{% endif %}
+            {%- if lt.has_colour %}{{ ui.huebar(paint, lt, lt_t, dot=True) }}{% endif %}
+            <a class="dlink" href="/devices/{{ g.bridge.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}" aria-label="Open this {{ 'plug' if lt.plug else 'light' }}: {{ lt.name }}"><span>{{ lt.product }}</span><span class="go">Open this {{ 'plug' if lt.plug else 'light' }}{{ ui.icon("chev") }}</span></a>
+          </div>
+        </div>
+      {%- endfor %}
+      </div>
+    </div>
+  </div>
+  <div>
+    {%- set cards = scene_cards(g.scenes) %}
+    <div class="section first"><h3><span class="lab">Scenes<small>{{ cards|length }}</small></span><a class="newscene" href="/scenes/new?room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("plus") }}New scene</a></h3>
+      <div class="scenegrid">{% for cd in cards %}{{ ui.scard(paint, cd, wr) }}{% else %}<div class="hint">No scenes are attached to this group on its bridge.</div>{% endfor %}</div></div>
+    <div class="section"><h3>Switches &amp; sensors <small>{{ devices|length }} in this {{ g.type|lower }}</small></h3>
+      <div class="drows">{% for d in devices %}{{ ui.device_row(d) }}{% endfor %}</div>
+      {%- if not devices %}
+      <a class="cta" href="/switches"><div><b>Program an accessory</b><span>No switch or sensor acts on this {{ g.type|lower }}; pick any in the programmer and point it here.</span></div>{{ ui.icon("chev") }}</a>
+      {%- else %}{% set nb = devices|selectattr("room_by_name")|list|length %}<p class="hint">Matched from what each accessory's enabled rules turn on{% if nb %}; {{ nb }} matched by name (no enabled rule aims at a room){% endif %}.</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

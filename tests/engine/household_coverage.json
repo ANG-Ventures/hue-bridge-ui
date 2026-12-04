@@ -1,0 +1,636 @@
+{
+ "entries": {
+  "act PUT /groups/*/action bri+on": {
+   "counts": {
+    "192.0.2.93": 4
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[bri+on]"
+   ]
+  },
+  "act PUT /groups/*/action bri+on+scene": {
+   "counts": {
+    "192.0.2.122": 5,
+    "192.0.2.193": 1,
+    "192.0.2.201": 1,
+    "192.0.2.93": 4
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "the scene's lightstates win, the bri/on beside it are dropped, on both implementations; no bridge measurement",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_scene_with_bri_and_on_in_one_action_matches_oracle"
+   ]
+  },
+  "act PUT /groups/*/action bri+on+transitiontime+xy": {
+   "counts": {
+    "192.0.2.193": 2,
+    "192.0.2.93": 1
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[bri+on+transitiontime+xy]"
+   ]
+  },
+  "act PUT /groups/*/action bri+on+xy": {
+   "counts": {
+    "192.0.2.193": 2
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[bri+on+xy]"
+   ]
+  },
+  "act PUT /groups/*/action bri_inc": {
+   "counts": {
+    "192.0.2.193": 7,
+    "192.0.2.201": 6
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[bri_inc]"
+   ]
+  },
+  "act PUT /groups/*/action bri_inc+transitiontime": {
+   "counts": {
+    "192.0.2.122": 16,
+    "192.0.2.193": 6,
+    "192.0.2.201": 2,
+    "192.0.2.93": 34
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[bri_inc+transitiontime]"
+   ]
+  },
+  "act PUT /groups/*/action on": {
+   "counts": {
+    "192.0.2.122": 13,
+    "192.0.2.193": 15,
+    "192.0.2.201": 27,
+    "192.0.2.93": 15
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[on]"
+   ]
+  },
+  "act PUT /groups/*/action on+transitiontime": {
+   "counts": {
+    "192.0.2.122": 18,
+    "192.0.2.193": 18,
+    "192.0.2.201": 25,
+    "192.0.2.93": 16
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[on+transitiontime]"
+   ]
+  },
+  "act PUT /groups/*/action scene": {
+   "counts": {
+    "192.0.2.122": 113,
+    "192.0.2.193": 74,
+    "192.0.2.201": 38,
+    "192.0.2.93": 94
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "a scene light outside the recalled group: the engine skips it, the model sets it; no household rule has one (fixture count)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle",
+    "tests/engine/test_household_semantics.py::test_scene_recall_applies_only_group_members_model_divergent",
+    "tests/engine/test_household_semantics.py::test_household_scene_recalls_stay_inside_their_group"
+   ]
+  },
+  "act PUT /groups/*/action scene+transitiontime": {
+   "counts": {
+    "192.0.2.93": 4
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; the transition is the engine's",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_scene_recall_with_transitiontime_matches_oracle"
+   ]
+  },
+  "act PUT /groups/*/action transitiontime+xy": {
+   "counts": {
+    "192.0.2.93": 3
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "end state equal to the model; transitiontime reaches Z2M as `transition` (engine-defined, no bridge comparison)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_group_action_body_shape_matches_oracle[transitiontime+xy]"
+   ]
+  },
+  "act PUT /scenes/* storelightstate": {
+   "counts": {
+    "192.0.2.193": 7,
+    "192.0.2.201": 6
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "the oracle's storelightstate is written in the test from the v1 reference, not measured on a bridge",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_scene_restore_after_intervening_app_change_matches_oracle"
+   ]
+  },
+  "act PUT /schedules/* status": {
+   "counts": {
+    "192.0.2.122": 45,
+    "192.0.2.193": 9,
+    "192.0.2.201": 9,
+    "192.0.2.93": 43
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "an imported timer is armed (`enabled`, restarts the countdown) or disarmed (`disabled`) by the rule; timing from the test's independent timer model (Hue's documented semantics), no bridge measurement of a PT timer; an action naming a schedule the store lacks is refused (error 3)",
+   "physical": "unverified",
+   "tests": [
+    "tests/engine/test_timer_schedules.py::test_household_animation_chain_runs_and_stops_like_the_oracle",
+    "tests/engine/test_timer_schedules.py::test_rearm_restarts_the_countdown_and_disable_cancels_it",
+    "tests/engine/test_household_semantics.py::test_schedule_action_is_refused_and_the_rest_of_the_rule_runs"
+   ],
+   "timing": "model-only"
+  },
+  "act PUT /sensors/<CLIPGenericStatus>/state status": {
+   "counts": {
+    "192.0.2.122": 173,
+    "192.0.2.193": 172,
+    "192.0.2.201": 87,
+    "192.0.2.93": 153
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_status_gt_lt_and_status_ddx_match_oracle",
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "act PUT /sensors/<CLIPPresence>/state presence": {
+   "counts": {
+    "192.0.2.122": 2,
+    "192.0.2.193": 2,
+    "192.0.2.93": 2
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_clip_presence_eq_dx_and_write_match_oracle"
+   ]
+  },
+  "cond ddx /sensors/<<missing>>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 3,
+    "192.0.2.193": 3
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "the sensor no longer exists: the rule can never fire on either implementation. The bridge marks such a rule `resourcedeleted` (measured on a bridge); the engine leaves its status alone",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rule_naming_a_deleted_sensor_is_inert_matches_oracle"
+   ]
+  },
+  "cond ddx /sensors/<CLIPGenericStatus>/state/status": {
+   "counts": {
+    "192.0.2.193": 7,
+    "192.0.2.201": 6
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "an overdue countdown after an outage is dropped when a target light changed unseen (engine-defined, timer_dropped manual_override)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_status_gt_lt_and_status_ddx_match_oracle",
+    "tests/engine/test_household_semantics.py::test_overdue_timer_after_manual_override_is_dropped",
+    "tests/engine/test_household_semantics.py::test_overdue_timer_without_manual_change_fires_control"
+   ]
+  },
+  "cond ddx /sensors/<ZLLPresence>/state/presence": {
+   "counts": {
+    "192.0.2.193": 7,
+    "192.0.2.201": 6
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "on-time countdowns match the model; an overdue one on an unconfirmed presence value is dropped (engine-defined, timer_dropped unconfirmed)",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle",
+    "tests/engine/test_household_semantics.py::test_overdue_occupancy_timer_unconfirmed_motion_is_dropped",
+    "tests/engine/test_household_semantics.py::test_overdue_occupancy_timer_confirmed_motion_fires_control",
+    "tests/engine/test_household_semantics.py::test_overdue_occupancy_timer_new_generation_supersedes"
+   ]
+  },
+  "cond ddx /sensors/<ZLLSwitch>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 21,
+    "192.0.2.193": 12,
+    "192.0.2.201": 6,
+    "192.0.2.93": 19
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_switch_lastupdated_ddx_long_press_shape_matches_oracle"
+   ]
+  },
+  "cond dx /sensors/<<missing>>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 12,
+    "192.0.2.193": 17,
+    "192.0.2.201": 6
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "the sensor no longer exists: the rule can never fire on either implementation. The bridge marks such a rule `resourcedeleted` (measured on a bridge); the engine leaves its status alone",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rule_naming_a_deleted_sensor_is_inert_matches_oracle"
+   ]
+  },
+  "cond dx /sensors/<CLIPGenericStatus>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 45,
+    "192.0.2.193": 9,
+    "192.0.2.201": 9,
+    "192.0.2.93": 43
+   },
+   "engine": "runs",
+   "evidence": "bridge",
+   "note": "a same-value write fires `lastupdated dx` and not `status dx` (measured on a bridge); never-updated: model-only",
+   "source": "p3a-hardening/README.md",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_cold_start_never_updated_dx_ddx_stable_match_oracle",
+    "tests/engine/test_household_semantics.py::test_status_gt_lt_and_status_ddx_match_oracle"
+   ]
+  },
+  "cond dx /sensors/<CLIPPresence>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 2,
+    "192.0.2.193": 2,
+    "192.0.2.93": 2
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_clip_presence_eq_dx_and_write_match_oracle"
+   ]
+  },
+  "cond dx /sensors/<Daylight>/state/daylight": {
+   "counts": {
+    "192.0.2.193": 5,
+    "192.0.2.201": 3
+   },
+   "engine": "runs",
+   "evidence": "engine-defined",
+   "note": "the engine's own Daylight producer (NOAA approximation); never compared with a bridge's Daylight sensor",
+   "tests": [
+    "tests/engine/test_plug_daylight.py::test_live_transition_fires_dx_at_the_offset_boundary",
+    "tests/engine/test_plug_daylight.py::test_transition_missed_while_down_is_stale_not_an_edge",
+    "tests/engine/test_plug_daylight.py::test_unconfigured_daylight_is_null_and_never_fires"
+   ]
+  },
+  "cond dx /sensors/<ZLLLightLevel>/state/dark": {
+   "counts": {
+    "192.0.2.193": 12,
+    "192.0.2.201": 11
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "rule half equal to the model; lux -> dark (tholddark 16000) is the engine's mapping, no bridge comparison",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_lightlevel_dark_eq_dx_matches_oracle"
+   ]
+  },
+  "cond dx /sensors/<ZLLPresence>/state/presence": {
+   "counts": {
+    "192.0.2.193": 19,
+    "192.0.2.201": 17
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle",
+    "tests/engine/test_household_semantics.py::test_overdue_occupancy_timer_new_generation_supersedes"
+   ]
+  },
+  "cond dx /sensors/<ZLLRelativeRotary>/state/lastupdated": {
+   "counts": {
+    "192.0.2.93": 28
+   },
+   "engine": "inert",
+   "evidence": "unsupported",
+   "note": "no rotary producer and a client cannot create a ZLLRelativeRotary: these conditions are never true",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rotary_conditions_are_inert"
+   ]
+  },
+  "cond dx /sensors/<ZLLSwitch>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 110,
+    "192.0.2.193": 64,
+    "192.0.2.201": 46,
+    "192.0.2.93": 107
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_cold_start_never_updated_dx_ddx_stable_match_oracle",
+    "tests/engine/test_household_semantics.py::test_disabled_and_deleted_rules_never_fire_match_oracle[disabled]"
+   ]
+  },
+  "cond eq /groups/*/state/any_on": {
+   "counts": {
+    "192.0.2.122": 89,
+    "192.0.2.193": 69,
+    "192.0.2.201": 56,
+    "192.0.2.93": 86
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "cond eq /sensors/<<missing>>/state/buttonevent": {
+   "counts": {
+    "192.0.2.122": 12,
+    "192.0.2.193": 17,
+    "192.0.2.201": 6
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "the sensor no longer exists: the rule can never fire on either implementation. The bridge marks such a rule `resourcedeleted` (measured on a bridge); the engine leaves its status alone",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rule_naming_a_deleted_sensor_is_inert_matches_oracle"
+   ]
+  },
+  "cond eq /sensors/<CLIPGenericStatus>/state/status": {
+   "counts": {
+    "192.0.2.122": 181,
+    "192.0.2.193": 95,
+    "192.0.2.201": 45,
+    "192.0.2.93": 167
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle",
+    "tests/engine/test_household_semantics.py::test_rule_naming_a_deleted_sensor_is_inert_matches_oracle"
+   ]
+  },
+  "cond eq /sensors/<CLIPPresence>/state/presence": {
+   "counts": {
+    "192.0.2.122": 2,
+    "192.0.2.193": 2,
+    "192.0.2.93": 2
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_clip_presence_eq_dx_and_write_match_oracle"
+   ]
+  },
+  "cond eq /sensors/<Daylight>/state/daylight": {
+   "counts": {
+    "192.0.2.193": 37,
+    "192.0.2.201": 23
+   },
+   "engine": "runs",
+   "evidence": "engine-defined",
+   "note": "the eq itself matches the model; the value is the engine's NOAA producer, unverified against a bridge",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_daylight_unconfigured_keeps_the_household_motion_rule_off",
+    "tests/engine/test_household_semantics.py::test_daylight_configured_gates_the_household_motion_rule_at_sunset"
+   ]
+  },
+  "cond eq /sensors/<ZLLLightLevel>/state/dark": {
+   "counts": {
+    "192.0.2.193": 24,
+    "192.0.2.201": 22
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "rule half equal to the model; lux -> dark is the engine's mapping",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_lightlevel_dark_eq_dx_matches_oracle"
+   ]
+  },
+  "cond eq /sensors/<ZLLPresence>/state/presence": {
+   "counts": {
+    "192.0.2.193": 52,
+    "192.0.2.201": 46
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "cond eq /sensors/<ZLLSwitch>/state/buttonevent": {
+   "counts": {
+    "192.0.2.122": 110,
+    "192.0.2.193": 64,
+    "192.0.2.201": 46,
+    "192.0.2.93": 107
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_overdue_timer_after_manual_override_is_dropped",
+    "tests/engine/test_household_semantics.py::test_switch_lastupdated_ddx_long_press_shape_matches_oracle"
+   ]
+  },
+  "cond gt /sensors/<CLIPGenericStatus>/state/status": {
+   "counts": {
+    "192.0.2.122": 24,
+    "192.0.2.193": 28,
+    "192.0.2.201": 18,
+    "192.0.2.93": 18
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_status_gt_lt_and_status_ddx_match_oracle",
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "cond gt /sensors/<ZLLRelativeRotary>/state/expectedrotation": {
+   "counts": {
+    "192.0.2.93": 26
+   },
+   "engine": "inert",
+   "evidence": "unsupported",
+   "note": "no rotary producer and a client cannot create a ZLLRelativeRotary: these conditions are never true",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rotary_conditions_are_inert"
+   ]
+  },
+  "cond lt /sensors/<CLIPGenericStatus>/state/status": {
+   "counts": {
+    "192.0.2.122": 70,
+    "192.0.2.193": 70,
+    "192.0.2.201": 40,
+    "192.0.2.93": 56
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_status_gt_lt_and_status_ddx_match_oracle",
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "cond lt /sensors/<ZLLRelativeRotary>/state/expectedrotation": {
+   "counts": {
+    "192.0.2.93": 24
+   },
+   "engine": "inert",
+   "evidence": "unsupported",
+   "note": "no rotary producer and a client cannot create a ZLLRelativeRotary: these conditions are never true",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rotary_conditions_are_inert"
+   ]
+  },
+  "cond stable /sensors/<<missing>>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 4,
+    "192.0.2.193": 6
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "the sensor no longer exists: the rule can never fire on either implementation. The bridge marks such a rule `resourcedeleted` (measured on a bridge); the engine leaves its status alone",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_rule_naming_a_deleted_sensor_is_inert_matches_oracle"
+   ]
+  },
+  "cond stable /sensors/<ZLLSwitch>/state/lastupdated": {
+   "counts": {
+    "192.0.2.122": 40,
+    "192.0.2.193": 24,
+    "192.0.2.201": 12,
+    "192.0.2.93": 38
+   },
+   "engine": "guard-only",
+   "evidence": "divergent",
+   "note": "the engine evaluates `stable` only when a named attribute changes; the model also fires it from a timer. No bridge probe decides it",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_stable_is_a_guard_on_the_engine_and_a_trigger_in_the_model",
+    "tests/engine/test_household_semantics.py::test_cold_start_never_updated_dx_ddx_stable_match_oracle"
+   ]
+  },
+  "rule status disabled": {
+   "counts": {
+    "192.0.2.122": 82,
+    "192.0.2.193": 57,
+    "192.0.2.201": 24,
+    "192.0.2.93": 91
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_disabled_and_deleted_rules_never_fire_match_oracle[disabled]"
+   ]
+  },
+  "rule status enabled": {
+   "counts": {
+    "192.0.2.122": 136,
+    "192.0.2.193": 111,
+    "192.0.2.201": 98,
+    "192.0.2.93": 146
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_household_motion_state_machine_matches_oracle"
+   ]
+  },
+  "rule status resourcedeleted": {
+   "counts": {
+    "192.0.2.122": 19,
+    "192.0.2.193": 26,
+    "192.0.2.201": 6
+   },
+   "engine": "inert",
+   "evidence": "model-only",
+   "note": "the bridge's flip to resourcedeleted is measured (measured on a bridge); that such a rule never runs is not",
+   "tests": [
+    "tests/engine/test_household_semantics.py::test_disabled_and_deleted_rules_never_fire_match_oracle[resourcedeleted]"
+   ]
+  },
+  "sched timer PT (one-shot, armed by status) +A (F5) -> PUT /sensors/<CLIPGenericStatus>/state status": {
+   "counts": {
+    "192.0.2.93": 6
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "imported (POST /schedules stays refused), runs on the engine: fires once at arm + PT + a two-sided A draw (shape measured on a W-form only, f5_jitter), ends disabled (f2_oneshot end state), the command writes the mapped CLIP sensor as the importing bridge's owner; overdue / restart / never-armed-here handling is engine-defined; timing model-only, physical unverified",
+   "physical": "unverified",
+   "tests": [
+    "tests/engine/test_timer_schedules.py::test_every_household_schedule_is_a_runnable_timer",
+    "tests/engine/test_timer_schedules.py::test_armed_timer_fires_its_mapped_clip_command_once",
+    "tests/engine/test_timer_schedules.py::test_command_runs_as_the_importing_bridge_owner",
+    "tests/engine/test_timer_schedules.py::test_imported_enabled_timer_is_disarmed_never_fired",
+    "tests/engine/test_timer_schedules.py::test_timer_due_while_the_gate_is_shut",
+    "tests/engine/test_timer_schedules.py::test_armed_timer_survives_restart",
+    "tests/engine/test_timer_schedules.py::test_fired_timer_never_fires_again_after_restart",
+    "tests/engine/test_timer_schedules.py::test_crash_between_disarm_and_command_does_not_refire",
+    "tests/engine/test_timer_schedules.py::test_randomized_timer_fires_once_inside_its_window",
+    "tests/engine/test_timer_schedules.py::test_randomized_draw_is_two_sided"
+   ],
+   "timing": "model-only"
+  },
+  "sched timer PT (one-shot, armed by status) -> PUT /sensors/<CLIPGenericStatus>/state status": {
+   "counts": {
+    "192.0.2.122": 40,
+    "192.0.2.193": 8,
+    "192.0.2.201": 8,
+    "192.0.2.93": 32
+   },
+   "engine": "runs",
+   "evidence": "model-only",
+   "note": "imported (POST /schedules stays refused), runs on the engine: fires once at arm + PT, ends disabled (f2_oneshot end state), the command writes the mapped CLIP sensor as the importing bridge's owner; overdue / restart / never-armed-here handling is engine-defined; timing model-only, physical unverified",
+   "physical": "unverified",
+   "tests": [
+    "tests/engine/test_timer_schedules.py::test_every_household_schedule_is_a_runnable_timer",
+    "tests/engine/test_timer_schedules.py::test_armed_timer_fires_its_mapped_clip_command_once",
+    "tests/engine/test_timer_schedules.py::test_command_runs_as_the_importing_bridge_owner",
+    "tests/engine/test_timer_schedules.py::test_imported_enabled_timer_is_disarmed_never_fired",
+    "tests/engine/test_timer_schedules.py::test_timer_due_while_the_gate_is_shut",
+    "tests/engine/test_timer_schedules.py::test_armed_timer_survives_restart",
+    "tests/engine/test_timer_schedules.py::test_fired_timer_never_fires_again_after_restart",
+    "tests/engine/test_timer_schedules.py::test_crash_between_disarm_and_command_does_not_refire"
+   ],
+   "timing": "model-only"
+  }
+ }
+}

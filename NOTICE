@@ -1,0 +1,93 @@
+Hue Bridge UI
+Copyright (c) 2026 ANG Ventures
+Licensed under the MIT License (see LICENSE).
+
+This product includes third-party material, listed below. Each item keeps its
+own licence or terms; the MIT License does not apply to it.
+
+
+Fonts
+-----
+
+hue_bridge_ui/web/static/fonts/outfit-400.woff2, outfit-500.woff2, outfit-600.woff2
+  Outfit, version 1.100
+  Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+hue_bridge_ui/web/static/fonts/nunitosans-400.woff2, nunitosans-600.woff2
+  Nunito Sans, version 3.101
+  Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)
+
+Both fonts are licensed under the SIL Open Font License, Version 1.1. The full
+licence text, with both copyright lines, is in hue_bridge_ui/web/static/fonts/OFL.txt
+and at https://openfontlicense.org. The files are Modified Versions in the
+licence's sense: static instances cut from the upstream variable fonts in the
+Google Fonts repository (https://github.com/google/fonts, ofl/outfit and
+ofl/nunitosans) and subset to Latin; hue_bridge_ui/web/static/fonts/SOURCES.md records
+the upstream files and their SHA-256 sums. The font names are unchanged because
+the upstream licence files declare no Reserved Font Name. The fonts are not sold
+by themselves; they are distributed only as part of this software.
+
+
+Icons
+-----
+
+The icons in hue_bridge_ui/web/templates/base.html and hue_bridge_ui/web/templates/_ui.html
+and hue_bridge_ui/web/static/favicon.svg were written in this repository's design work
+and name no upstream source. Two of them, "down" (a chevron) and "plus" in
+_ui.html, are one- and two-line stroke shapes that are geometrically identical to the
+chevron-down and plus icons of Feather (https://github.com/feathericons/feather);
+Lucide and Tabler Icons carry the same two shapes. Whether they were copied is
+not known. Feather is licensed as follows:
+
+  The MIT License (MIT)
+
+  Copyright (c) 2013-2023 Cole Bemis
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+
+Hue bridge root certificates
+----------------------------
+
+hue_bridge_ui/bridge/ca/hue_bridge_ca.pem holds two self-signed root CA certificates:
+  C=NL, O=Philips Hue, CN=root-bridge       (expires 2038-01-19)
+  C=NL, O=Signify Hue, CN=Hue Root CA 01    (expires 2050-12-31)
+
+Hue bridges' TLS certificates chain to these roots. Hue Bridge UI uses them only to
+verify a bridge's certificate and ships them unmodified. They contain no private
+key. They are not covered by the MIT License. No licence is stated for them, and
+this project has not found a statement from Signify that permits or forbids
+redistributing them. To use a different set, point HUE_BRIDGE_UI_CA at your own copy
+(see README.md).
+
+
+Container image
+---------------
+
+The Docker image built from this repository's Dockerfile contains Debian
+packages, Python and the Python packages Hue Bridge UI depends on (see
+pyproject.toml), each under its own licence. Among them, python-mbedtls (MIT)
+links the Debian bookworm build of Mbed TLS 2.28, which Debian lists as
+Apache-2.0.
+
+
+Trademarks
+----------
+
+Hue Bridge UI is an independent project. It is not affiliated with, endorsed by or sponsored by Signify N.V., Philips Hue or iConnectHue. Philips and Hue are trademarks of Signify Holding; iConnectHue is a trademark of its owner. These names are used only to say what this software works with.

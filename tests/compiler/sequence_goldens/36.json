@@ -1,0 +1,119 @@
+{
+  "rules": [
+    {
+      "name": "Golden 36 r0",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "1"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "dx"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/groups/82/action",
+          "method": "PUT",
+          "body": {
+            "transitiontime": 17,
+            "on": true,
+            "xy": [
+              0.3,
+              0.3
+            ],
+            "bri": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "Golden 36 r1",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "1"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "ddx",
+          "value": "PT00:00:03"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/groups/82/action",
+          "method": "PUT",
+          "body": {
+            "transitiontime": 17,
+            "on": true,
+            "xy": [
+              0.5,
+              0.4
+            ],
+            "bri": 120
+          }
+        },
+        {
+          "address": "/sensors/$ref:seq/state",
+          "method": "PUT",
+          "body": {
+            "status": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Golden 36 r2",
+      "status": "enabled",
+      "recycle": false,
+      "conditions": [
+        {
+          "address": "/sensors/$ref:seq/state/status",
+          "operator": "eq",
+          "value": "2"
+        },
+        {
+          "address": "/sensors/$ref:seq/state/lastupdated",
+          "operator": "ddx",
+          "value": "PT00:00:03"
+        },
+        {
+          "address": "/sensors/$ref:armed/state/flag",
+          "operator": "eq",
+          "value": "true"
+        }
+      ],
+      "actions": [
+        {
+          "address": "/sensors/$ref:seq/state",
+          "method": "PUT",
+          "body": {
+            "status": 1
+          }
+        }
+      ]
+    }
+  ],
+  "permutation": [
+    0,
+    1
+  ]
+}

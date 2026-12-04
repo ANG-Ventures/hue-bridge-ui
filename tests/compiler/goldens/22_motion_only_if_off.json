@@ -1,0 +1,97 @@
+{
+ "name": "motion_only_if_off",
+ "shape": "presence acts only while the room is off (group power restriction)",
+ "mirrors": "hueDynamic: motion rule requiring all target lights off",
+ "standins": {
+  "pir": "CLIPPresence",
+  "lux": "CLIPLightLevel"
+ },
+ "scenes": {},
+ "light": {
+  "on": true,
+  "bri": 100,
+  "ct": 366,
+  "transitiontime": 0
+ },
+ "source": {
+  "version": 1,
+  "id": "g22",
+  "name": "G22 motion",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "presence",
+     "sensor": "$pir",
+     "present": true
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 199
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "group_is",
+      "group": "82",
+      "on": false
+     }
+    ]
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "pir",
+   "state": {
+    "presence": true
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 100
+  },
+  "unchanged": true
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/groups/82/state/any_on",
+      "operator": "eq",
+      "value": "false"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 199,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

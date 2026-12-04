@@ -1,0 +1,198 @@
+{
+ "name": "cycle_idle_reset",
+ "shape": "an idle cycle restarts at step 0",
+ "mirrors": "Hue Essentials: reset of a successive-press sequence",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  },
+  "b": {
+   "on": true,
+   "bri": 60,
+   "ct": 454
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g07",
+  "name": "G07 reset",
+  "programs": [
+   {
+    "kind": "cycle",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "steps": [
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:a"
+      }
+     ],
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:b"
+      }
+     ]
+    ],
+    "restrictions": [],
+    "reset_after_s": 3
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  },
+  {
+   "wait": 7
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  },
+  "virtual": {
+   "c0": 1
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "c0",
+    "name": "G07 reset c0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "0"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 1
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "1"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:b"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 0
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r2",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "gt",
+      "value": "0"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/lastupdated",
+      "operator": "ddx",
+      "value": "PT00:00:03"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

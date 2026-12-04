@@ -1,0 +1,186 @@
+{
+ "form": {
+  "g": "82",
+  "p1_ws": "07:00",
+  "p1_we": "22:00",
+  "p1_m": "on",
+  "p1_after": "5",
+  "p2_ws": "23:00",
+  "p2_we": "06:00",
+  "p2_m": "on",
+  "p2_m_p": "5",
+  "p2_after": "1"
+ },
+ "compiled": {
+  "rules": [
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T07:00:00/T22:00:00"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 254
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": true
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "ddx",
+      "value": "PT00:05:00"
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T23:00:00/T06:00:00"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 13
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": true
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "ddx",
+      "value": "PT00:01:00"
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   }
+  ],
+  "sensors": [
+   {
+    "type": "CLIPGenericFlag",
+    "state": {
+     "flag": false
+    }
+   },
+   {
+    "type": "CLIPGenericFlag",
+    "state": {
+     "flag": false
+    }
+   }
+  ]
+ }
+}

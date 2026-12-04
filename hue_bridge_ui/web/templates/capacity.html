@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Capacity · {% endblock %}
+{% block body %}
+<section>
+  <div class="hgroup"><div><h2>Capacity</h2><div class="sub">Live <code>/capabilities</code> per bridge, with the reserve Hue Bridge UI always leaves free so iConnectHue can still save</div></div></div>
+  <div class="capgrid">
+  {%- for b, live, rows in meters %}
+    <section class="panel">
+      <h3>{{ b.name }}</h3>
+      <p class="hint">{{ b.lights|length }} lights · rules by owner: {{ b.rule_owners["iConnectHue"] }} iConnectHue · {{ b.rule_owners["other app"] }} other app · {{ b.rule_owners["Hue Bridge UI"] }} Hue Bridge UI</p>
+      {%- if not live %}<p class="hint"><span class="badge warn">not read</span> /capabilities was not read (offline or bridge unreachable); no numbers are invented.</p>{% endif %}
+      {{ ui.meters(paint, rows) }}
+      <p class="hint"><a href="/bridge/{{ b.slug }}/advanced">Rules, sensors, schedules and resource links with ownership →</a></p>
+    </section>
+  {%- endfor %}
+  </div>
+</section>
+{% endblock %}

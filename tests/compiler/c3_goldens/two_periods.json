@@ -1,0 +1,238 @@
+{
+ "form": {
+  "g": "82",
+  "p1_ws": "07:00",
+  "p1_we": "22:00",
+  "p1_m": "on",
+  "p1_m_p": "80",
+  "p1_after": "5",
+  "p2_ws": "22:00",
+  "p2_we": "07:00",
+  "p2_m": "on",
+  "p2_m_p": "10",
+  "p2_after": "2",
+  "p2_then": "dim",
+  "dark": "1",
+  "daylight": "1"
+ },
+ "compiled": {
+  "rules": [
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T07:00:00/T22:00:00"
+     },
+     {
+      "address": "/sensors/4/state/dark",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/1/state/daylight",
+      "operator": "eq",
+      "value": "false"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 203
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": true
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "ddx",
+      "value": "PT00:05:00"
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T22:00:00/T07:00:00"
+     },
+     {
+      "address": "/sensors/4/state/dark",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/1/state/daylight",
+      "operator": "eq",
+      "value": "false"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 25
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": true
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p1/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "ddx",
+      "value": "PT00:02:00"
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "bri": 51
+      }
+     }
+    ]
+   },
+   {
+    "conditions": [
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/3/state/presence",
+      "operator": "ddx",
+      "value": "PT00:02:30"
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state/flag",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false
+      }
+     },
+     {
+      "address": "/sensors/$ref:v_p2/state",
+      "method": "PUT",
+      "body": {
+       "flag": false
+      }
+     }
+    ]
+   }
+  ],
+  "sensors": [
+   {
+    "type": "CLIPGenericFlag",
+    "state": {
+     "flag": false
+    }
+   },
+   {
+    "type": "CLIPGenericFlag",
+    "state": {
+     "flag": false
+    }
+   }
+  ]
+ }
+}

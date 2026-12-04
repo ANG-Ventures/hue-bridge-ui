@@ -1,0 +1,95 @@
+[project]
+name = "hue_bridge_ui"
+version = "0.1.0"
+description = "Self-hosted web UI for Philips Hue bridges"
+readme = "README.md"
+# LICENSE and NOTICE sit at the root of the released tree; setuptools' default license-files globs pick both
+# up. Not listed by name, so a checkout without them still builds (setuptools turns an unmatched
+# license-files pattern into an error from 2027-02-18).
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "jinja2>=3.1",
+    "httpx>=0.27",
+    # host-streamed effects: the DTLS transport (2.10.1 proved on x86_64, plus an arm64 import smoke)
+    "python-mbedtls==2.10.1",
+    # Not imported here: fastapi 0.165.1 calls opentelemetry's get_logger(name, version, provider) positionally,
+    # and 1.46.0 made those keyword-only, so every request answers 500. The image installs requirements.lock
+    # (every version, hash-checked); this bound only keeps a bare `pip install .` off that pair.
+    "opentelemetry-api<1.46",
+]
+
+[project.urls]
+Homepage = "https://github.com/ANG-Ventures/hue-bridge-ui"
+Source = "https://github.com/ANG-Ventures/hue-bridge-ui"
+Issues = "https://github.com/ANG-Ventures/hue-bridge-ui/issues"
+
+[project.optional-dependencies]
+# the engine process only (imported lazily by hue_bridge_ui.engine.mqtt.PahoTransport); Hue Bridge UI never needs it
+engine = ["paho-mqtt>=2.1,<3"]
+dev = ["pytest", "hypothesis", "mypy", "import-linter", "paho-mqtt>=2.1,<3"]
+
+[build-system]
+requires = ["setuptools>=77"]  # 77: PEP 639 `license = "MIT"` string
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["hue_bridge_ui", "hue_bridge_ui.core", "hue_bridge_ui.bridge", "hue_bridge_ui.web", "hue_bridge_ui.writer", "hue_bridge_ui.control", "hue_bridge_ui.cleanup", "hue_bridge_ui.model", "hue_bridge_ui.stream", "hue_bridge_ui.backend", "hue_bridge_ui.backend.hue_v1_rules", "hue_bridge_ui.backend.own_engine", "hue_bridge_ui.engine", "hue_bridge_ui.sim", "hue_bridge_ui.importer", "hue_bridge_ui.schedules"]
+
+[tool.setuptools.package-data]
+"hue_bridge_ui.core" = ["py.typed"]
+"hue_bridge_ui" = ["py.typed"]
+"hue_bridge_ui.bridge" = ["ca/*.pem"]
+"hue_bridge_ui.web" = ["templates/*.html", "static/*.css", "static/*.js", "static/*.svg", "static/fonts/*.woff2", "static/fonts/*.md", "static/fonts/OFL.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+mypy_path = "."
+explicit_package_bases = true
+exclude = ["^tests/fixtures/", "^\\.venv/"]
+
+# The engine never reaches the Hue side; the UI reaches the engine only through the
+# bridge client. `lint-imports` (tests/engine/test_contracts.py also runs it + a planted violation).
+[tool.importlinter]
+root_packages = ["hue_bridge_ui"]
+
+[[tool.importlinter.contracts]]
+name = "engine never imports the Hue side"
+type = "forbidden"
+source_modules = ["hue_bridge_ui.engine"]
+forbidden_modules = ["hue_bridge_ui.bridge", "hue_bridge_ui.writer", "hue_bridge_ui.backend", "hue_bridge_ui.web", "hue_bridge_ui.control"]
+
+[[tool.importlinter.contracts]]
+name = "UI and model reach the engine only through the bridge client"
+type = "forbidden"
+source_modules = ["hue_bridge_ui.web", "hue_bridge_ui.model"]
+forbidden_modules = ["hue_bridge_ui.engine"]
+
+# The UI never reaches the stream engine, the DTLS transport or the op-bound
+# restore capability (tests/stream/test_engine.py runs it).
+[[tool.importlinter.contracts]]
+name = "web never reaches the stream engine or the restore capability"
+type = "forbidden"
+source_modules = ["hue_bridge_ui.web", "hue_bridge_ui.model"]
+forbidden_modules = ["hue_bridge_ui.stream.engine", "hue_bridge_ui.stream.transport", "hue_bridge_ui.writer.restore"]
+
+[[tool.importlinter.contracts]]
+name = "the simulator imports only hue_bridge_ui.core"
+type = "forbidden"
+source_modules = ["hue_bridge_ui.sim"]
+forbidden_modules = ["hue_bridge_ui.bridge", "hue_bridge_ui.writer", "hue_bridge_ui.backend", "hue_bridge_ui.web", "hue_bridge_ui.control", "hue_bridge_ui.model", "hue_bridge_ui.engine", "hue_bridge_ui.importer", "hue_bridge_ui.runtime", "hue_bridge_ui.config"]
+
+[[tool.importlinter.contracts]]
+name = "only the foreign-delete door reaches hue_bridge_ui.cleanup"
+type = "forbidden"
+source_modules = ["hue_bridge_ui.control", "hue_bridge_ui.backend", "hue_bridge_ui.model", "hue_bridge_ui.web.programs", "hue_bridge_ui.web.model",
+                  "hue_bridge_ui.engine", "hue_bridge_ui.bridge", "hue_bridge_ui.core"]
+forbidden_modules = ["hue_bridge_ui.cleanup"]

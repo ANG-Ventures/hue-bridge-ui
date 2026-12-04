@@ -1,0 +1,113 @@
+{
+ "name": "clock_with_window",
+ "shape": "clock trigger + time-window restriction (inside): fires",
+ "mirrors": "all4hue: time trigger limited to a window",
+ "standins": {},
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g38",
+  "name": "G38 clock",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "at",
+     "time": "$T(+120)"
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 147
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "time_window",
+      "start": "$T(-600)",
+      "end": "$T(+600)"
+     }
+    ]
+   }
+  ]
+ },
+ "fire": [
+  {
+   "wait": 125
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 147
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "k0",
+    "name": "G38 clock k0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:k0/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/config/localtime",
+      "operator": "in",
+      "value": "T11:50:00/T12:10:00"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 147,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ],
+  "schedules": [
+   {
+    "sym": "t0",
+    "name": "G38 clock t0",
+    "description": "Hue Bridge UI automation g38",
+    "command": {
+     "address": "/api/key:sched@<gen>/sensors/$ref:k0/state",
+     "method": "PUT",
+     "body": {
+      "status": 1
+     }
+    },
+    "localtime": "W127/T12:02:00",
+    "status": "enabled",
+    "recycle": false
+   }
+  ]
+ }
+}

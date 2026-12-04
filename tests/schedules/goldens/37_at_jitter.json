@@ -1,0 +1,103 @@
+{
+ "name": "at_jitter",
+ "shape": "F5 on F1: W127/T..A00:00:30 fires within the jitter window",
+ "mirrors": "Hue app: randomized time",
+ "standins": {},
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g37",
+  "name": "G37 clock",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "at",
+     "time": "$T(+120)",
+     "random_s": 30
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 146
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "wait": 155
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 146
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "k0",
+    "name": "G37 clock k0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:k0/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 146,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ],
+  "schedules": [
+   {
+    "sym": "t0",
+    "name": "G37 clock t0",
+    "description": "Hue Bridge UI automation g37",
+    "command": {
+     "address": "/api/key:sched@<gen>/sensors/$ref:k0/state",
+     "method": "PUT",
+     "body": {
+      "status": 1
+     }
+    },
+    "localtime": "W127/T12:02:00A00:00:30",
+    "status": "enabled",
+    "recycle": false
+   }
+  ]
+ }
+}

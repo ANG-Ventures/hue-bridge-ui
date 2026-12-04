@@ -1,0 +1,95 @@
+{
+ "name": "motion_off_after",
+ "shape": "no presence for N s turns the room off (ddx countdown)",
+ "mirrors": "all4hue: delayed inactivity rule, no schedule",
+ "standins": {
+  "pir": "CLIPPresence",
+  "lux": "CLIPLightLevel"
+ },
+ "scenes": {},
+ "light": {
+  "on": true,
+  "bri": 100,
+  "ct": 366,
+  "transitiontime": 0
+ },
+ "source": {
+  "version": 1,
+  "id": "g20",
+  "name": "G20 vacancy",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "presence",
+     "sensor": "$pir",
+     "present": false,
+     "after_s": 3
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": false
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "pir",
+   "state": {
+    "presence": true
+   }
+  },
+  {
+   "set": "pir",
+   "state": {
+    "presence": false
+   }
+  },
+  {
+   "wait": 5
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": false
+  },
+  "settle": 6,
+  "delay_s": 3
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "eq",
+      "value": "false"
+     },
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "ddx",
+      "value": "PT00:00:03"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": false,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

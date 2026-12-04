@@ -1,0 +1,254 @@
+{
+ "name": "hold_synth_long_release",
+ "shape": "no-native-hold switch: release after a hold runs the long-release action",
+ "mirrors": "Hue Essentials: release handling distinguishes whether a hold occurred",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g12",
+  "name": "G12 synth",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "hold",
+     "native_hold": false
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 220
+     }
+    ],
+    "restrictions": []
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "long_release",
+     "native_hold": false
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "ct": 454
+     }
+    ],
+    "restrictions": []
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release",
+     "native_hold": false
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 30
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1000
+   }
+  },
+  {
+   "wait": 3
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 220,
+   "ct": 454
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "h0",
+    "name": "G12 synth h0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1000"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:h0/state",
+      "method": "PUT",
+      "body": {
+       "status": 0
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1000"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "ddx",
+      "value": "PT00:00:01"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:h0/state",
+      "method": "PUT",
+      "body": {
+       "status": 1
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r2",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1000"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "ddx",
+      "value": "PT00:00:01"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 220,
+       "transitiontime": 0
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r3",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:h0/state/status",
+      "operator": "eq",
+      "value": "1"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "ct": 454,
+       "transitiontime": 0
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r4",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:h0/state/status",
+      "operator": "eq",
+      "value": "0"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 30,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

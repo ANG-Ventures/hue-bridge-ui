@@ -1,0 +1,174 @@
+{
+ "name": "cycle_two_scenes",
+ "shape": "two presses walk a 2-scene cycle (memory sensor)",
+ "mirrors": "hueDynamic: scene cycle via virtual counter",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  },
+  "b": {
+   "on": true,
+   "bri": 60,
+   "ct": 454
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g05",
+  "name": "G05 cycle",
+  "programs": [
+   {
+    "kind": "cycle",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "steps": [
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:a"
+      }
+     ],
+     [
+      {
+       "kind": "recall_scene",
+       "group": "82",
+       "scene": "$scene:b"
+      }
+     ]
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  },
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 60,
+   "ct": {
+    "gt": 452,
+    "lt": 456
+   }
+  },
+  "virtual": {
+   "c0": 0
+  },
+  "note": "a recalled scene's ct reads back +-1 on the real bulb (measured on a bridge: scene ct 454 -> 453)"
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "c0",
+    "name": "G05 cycle c0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "0"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 1
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$ref:c0/state/status",
+      "operator": "eq",
+      "value": "1"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:b"
+      }
+     },
+     {
+      "address": "/sensors/$ref:c0/state",
+      "method": "PUT",
+      "body": {
+       "status": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

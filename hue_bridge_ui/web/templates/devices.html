@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Devices · {% endblock %}
+{% block body %}
+<section>
+  <div class="hgroup"><div><h2>Devices</h2>{#- one line on a phone; the full breakdown is the line's title -#}
+  <div class="sub num devsum" title="{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer }} dimmers · {{ counts.wall }} wall modules · {{ counts.dial }} tap dials · {{ counts.motion }} motion sensors ({{ counts.motion_indoor }} indoor, {{ counts.motion_outdoor }} outdoor) · across {{ house.bridges|length }} bridges">{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer + counts.wall + counts.dial }} switches · {{ counts.motion }} sensors</div></div></div>
+  <form class="searchrow" method="get" action="/devices" role="search">{{ ui.icon("search") }}<input type="search" name="q" value="{{ q }}" placeholder="Search name, product, room" aria-label="Search devices on every bridge">{% if q %}<a class="clr" href="/devices" aria-label="Clear search">×</a>{% endif %}</form>
+  <div class="bridges">
+  {%- for s in sections %}{% set b = s.b %}
+    <section class="bridge{{ ' open' if s.open }}" id="br-{{ b.slug }}">
+      <a class="bh" href="{{ s.href }}" aria-expanded="{{ 'true' if s.open else 'false' }}">
+        <span class="ip{{ '' if b.reachable else ' down' }}">{{ ui.icon("bridge") }}</span>
+        <span><span class="nm">{{ b.name }}</span>
+          <span class="sub">{{ cap_line(b) }}</span>{{ cap_stats(b) }}</span>
+        <span class="chevw">{{ ui.icon("down") }}</span></a>
+      {%- if s.open %}
+      <div class="bb">
+        {{ kind("Lights", s.lights, "lamp", b) }}
+        {{ kind("Switches & remotes", s.switches, "dev", b) }}
+        {{ kind("Sensors", s.sensors, "dev", b) }}
+        {{ kind("Plugs", s.plugs, "lamp", b) }}
+        {%- if not s.total %}<p class="hint">Nothing on this bridge.</p>{% endif %}
+        <p class="hint"><a href="/bridge/{{ b.slug }}">{{ b.name }}: capacity, rules by owner, counts →</a></p>
+      </div>
+      {%- endif %}
+    </section>
+  {%- else %}
+    <p class="hint">Nothing on any bridge matches “{{ q }}”.</p>
+  {%- endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{#- address and API on one line, the capacity numbers as small stat chips under it -#}
+{%- macro cap_line(b) -%}
+{% if b.ip %}<b>{{ b.ip }}</b> · {% endif %}API {{ b.apiversion or "?" }}{% if not b.reachable %} · <span class="bad-t">unreachable</span>{% endif %}
+{%- endmacro %}
+{%- macro cap_stats(b) -%}
+<span class="stats"><span class="stat"><b>{{ capn(b, "lights", b.lights|length) }}</b> lights</span><span class="stat"><b>{{ capu(b, "rules", b.n_rules) }}</b> rules</span><span class="stat"><b>{{ capn(b, "scenes", b.scenes|length) }}</b> scenes</span><span class="stat"><b>{{ capn(b, "sensors", b.n_sensors) }}</b> sensor slots</span></span>
+{%- endmacro %}
+{%- macro capn(b, cls, n) -%}{% set c = b.cap(cls) %}{{ n }}/{{ c[0] if c[0] is not none else "?" }}{%- endmacro %}
+{%- macro capu(b, cls, n) -%}{% set c = b.cap(cls) %}{{ b.used(cls) if b.used(cls) is not none else n }}/{{ c[0] if c[0] is not none else "?" }}{%- endmacro %}
+
+{%- macro kind(title, items, mk, b) -%}
+{%- if items -%}
+<div class="kindhead"><h4>{{ title }}</h4><small>{{ items|length }}</small></div>
+<div class="drows">{% for x in items %}{% if mk == "lamp" %}{{ ui.lamp_row(paint, b, x) }}{% else %}{{ ui.device_row(x) }}{% endif %}{% endfor %}</div>
+{%- endif -%}
+{%- endmacro %}

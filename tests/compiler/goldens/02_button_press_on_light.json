@@ -1,0 +1,84 @@
+{
+ "name": "button_press_on_light",
+ "shape": "initial press sets a light on at a fixed brightness",
+ "mirrors": "hueDynamic: fixed-brightness power on",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g02",
+  "name": "G02 press",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "press"
+    },
+    "actions": [
+     {
+      "kind": "set_light",
+      "light": "8",
+      "on": true,
+      "bri": 177,
+      "transitiontime": 0
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1000
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 177
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1000"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/lights/8/state",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 177,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

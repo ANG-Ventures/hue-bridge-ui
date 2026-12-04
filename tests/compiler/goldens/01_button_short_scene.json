@@ -1,0 +1,87 @@
+{
+ "name": "button_short_scene",
+ "shape": "short release recalls a scene",
+ "mirrors": "hueDynamic: event + lastupdated-changed assignment",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g01",
+  "name": "G01 short",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "recall_scene",
+      "group": "82",
+      "scene": "$scene:a"
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

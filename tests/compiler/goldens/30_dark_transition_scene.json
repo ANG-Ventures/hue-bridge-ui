@@ -1,0 +1,92 @@
+{
+ "name": "dark_transition_scene",
+ "shape": "ambient sensor turning dark recalls a scene",
+ "mirrors": "all4hue: ambient-light category change",
+ "standins": {
+  "lux": "CLIPLightLevel"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g30",
+  "name": "G30 dusk",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "dark",
+     "sensor": "$lux",
+     "dark": true
+    },
+    "actions": [
+     {
+      "kind": "recall_scene",
+      "group": "82",
+      "scene": "$scene:a"
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "lux",
+   "state": {
+    "lightlevel": 30000
+   }
+  },
+  {
+   "set": "lux",
+   "state": {
+    "lightlevel": 2000
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$lux/state/dark",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/$lux/state/dark",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

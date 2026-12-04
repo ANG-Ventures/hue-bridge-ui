@@ -1,0 +1,104 @@
+{
+ "name": "every_times",
+ "shape": "F4 R02/PT00:01:00: exactly two repeats",
+ "mirrors": "iConnectHue: n-times timer",
+ "standins": {},
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g36",
+  "name": "G36 clock",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "every",
+     "interval_s": 60,
+     "times": 2
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "bri": 145
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "wait": 125
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 145
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "k0",
+    "name": "G36 clock k0",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:k0/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 145,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ],
+  "schedules": [
+   {
+    "sym": "t0",
+    "name": "G36 clock t0",
+    "description": "Hue Bridge UI automation g36",
+    "command": {
+     "address": "/api/key:sched@<gen>/sensors/$ref:k0/state",
+     "method": "PUT",
+     "body": {
+      "status": 1
+     }
+    },
+    "localtime": "R02/PT00:01:00",
+    "status": "enabled",
+    "recycle": false,
+    "autodelete": false
+   }
+  ]
+ }
+}

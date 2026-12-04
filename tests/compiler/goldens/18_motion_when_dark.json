@@ -1,0 +1,98 @@
+{
+ "name": "motion_when_dark",
+ "shape": "presence + dark recalls a scene",
+ "mirrors": "hueDynamic: motion rule requiring darkness",
+ "standins": {
+  "pir": "CLIPPresence",
+  "lux": "CLIPLightLevel"
+ },
+ "scenes": {
+  "a": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g18",
+  "name": "G18 motion",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "presence",
+     "sensor": "$pir",
+     "present": true
+    },
+    "actions": [
+     {
+      "kind": "recall_scene",
+      "group": "82",
+      "scene": "$scene:a"
+     }
+    ],
+    "restrictions": [
+     {
+      "kind": "dark_is",
+      "sensor": "$lux",
+      "dark": true
+     }
+    ]
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "pir",
+   "state": {
+    "presence": true
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 200,
+   "ct": 250
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "eq",
+      "value": "true"
+     },
+     {
+      "address": "/sensors/$pir/state/presence",
+      "operator": "dx"
+     },
+     {
+      "address": "/sensors/$lux/state/dark",
+      "operator": "eq",
+      "value": "true"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "scene": "$scene:a"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

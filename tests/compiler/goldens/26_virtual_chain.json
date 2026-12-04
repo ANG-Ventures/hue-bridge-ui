@@ -1,0 +1,146 @@
+{
+ "name": "virtual_chain",
+ "shape": "one program sets a virtual; another reacts to that value",
+ "mirrors": "Hue Essentials: automation chaining through helper sensors",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g26",
+  "name": "G26 chain",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "short_release"
+    },
+    "actions": [
+     {
+      "kind": "set_virtual",
+      "sensor": "@x",
+      "value": 3
+     }
+    ],
+    "restrictions": []
+   },
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "virtual_value",
+     "sensor": "@x",
+     "value": 3
+    },
+    "actions": [
+     {
+      "kind": "set_group",
+      "group": "82",
+      "transitiontime": 0,
+      "on": true,
+      "ct": 180
+     }
+    ],
+    "restrictions": []
+   }
+  ],
+  "virtuals": [
+   {
+    "name": "x",
+    "flag": false,
+    "initial": 0
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1002
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "ct": 180
+  },
+  "virtual": {
+   "v_x": 3
+  }
+ },
+ "compiled": {
+  "sensors": [
+   {
+    "sym": "v_x",
+    "name": "G26 chain v_x",
+    "type": "CLIPGenericStatus",
+    "modelid": "HueBridgeUIMemory",
+    "manufacturername": "hue_bridge_ui",
+    "swversion": "1.0",
+    "recycle": false,
+    "state": {
+     "status": 0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1002"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/sensors/$ref:v_x/state",
+      "method": "PUT",
+      "body": {
+       "status": 3
+      }
+     }
+    ]
+   },
+   {
+    "sym": "r1",
+    "conditions": [
+     {
+      "address": "/sensors/$ref:v_x/state/status",
+      "operator": "eq",
+      "value": "3"
+     },
+     {
+      "address": "/sensors/$ref:v_x/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "ct": 180,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

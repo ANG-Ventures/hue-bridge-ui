@@ -1,0 +1,45 @@
+# Hue Bridge UI front door for compose.example.yaml: HTTPS on the LAN with Caddy's own certificate, a password,
+# and the two headers the app needs. The app trusts only what this file sends it:
+#   1. every identity / front-door header the browser sent is deleted;
+#   2. basic_auth signs the user in (user `owner`, password from /hue-bridge-ui/frontdoor.password, hashed at start);
+#   3. X-Hue-Bridge-UI-Principal = the signed-in user, X-Hue-Bridge-UI-Secret = the shared secret `hue-bridge-ui setup` wrote.
+# The app allows Host `localhost` only (compose.example.yaml), so every request goes upstream as localhost. A
+# write's Origin becomes https://localhost only when it is this page's own origin; any other Origin (including a
+# literal https://localhost from another page) is replaced by `null` (no site's origin can equal it), so the app
+# refuses the write (403 cross_origin).
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	# a browser sends no SNI to an IP address: answer with HUE_BRIDGE_UI_HOST's certificate
+	default_sni {$HUE_BRIDGE_UI_HOST:localhost}
+}
+
+https://{$HUE_BRIDGE_UI_HOST:localhost} {
+	tls internal
+	encode zstd gzip
+
+	request_header -X-Hue-Bridge-UI-Principal
+	request_header -X-Hue-Bridge-UI-Secret
+	request_header -X-Principal
+	request_header -X-Forwarded-User
+	request_header -Remote-User
+	request_header -X-Remote-User
+
+	basic_auth {
+		owner {$HUE_BRIDGE_UI_PASSWORD_HASH}
+	}
+
+	@same_origin expression `{http.request.header.Origin} == "https://" + {http.request.hostport}`
+	@foreign_origin expression `{http.request.header.Origin} != "" && {http.request.header.Origin} != "https://" + {http.request.hostport}`
+	# foreign first: it must read the Origin the browser sent, before the same-origin rewrite below
+	request_header @foreign_origin Origin null
+	request_header @same_origin Origin https://localhost
+
+	reverse_proxy hue-bridge-ui:8791 {
+		header_up Host localhost
+		header_up X-Hue-Bridge-UI-Principal {http.auth.user.id}
+		header_up X-Hue-Bridge-UI-Secret {file./hue-bridge-ui/frontdoor.secret}
+		flush_interval -1
+	}
+}

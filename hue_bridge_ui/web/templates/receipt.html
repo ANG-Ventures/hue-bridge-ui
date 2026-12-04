@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Receipt {{ r.short }} · {% endblock %}
+{% block body %}
+<a class="back" href="/automations?bridge={{ b.slug }}">{{ ui.icon("back") }}Programs</a>
+<div class="hgroup"><div><div class="caps">Receipt · {{ b.name }}</div><h2>{{ r.name }}</h2>
+  <div class="sub num">{{ r.id }} · {{ r.at }} · by {{ r.who }} · {{ r.n }} created</div></div></div>
+<div class="rlist">
+{%- for o in ops %}<div class="ritem"><span class="badge {{ 'own-ours' if o.outcome == 'ok' else 'own-recovered_claim' }}">{{ o.kind }} · {{ o.outcome }}</span><span class="nm">{{ o.name or o.addr }} <small class="sym">{{ o.addr }}</small></span>{% if o.words %}<span class="pr">{{ o.words }}</span>{% endif %}</div>{% endfor %}
+</div>
+<form class="uninstallform section" id="uninstallform" data-b="{{ b.id }}" data-rid="{{ r.id }}" data-slug="{{ b.slug }}"{% if b.id not in wr %} data-ro="1"{% endif %}>
+  <div class="sheetbtns"><button type="submit" class="pbtn">Uninstall this program</button></div>
+  <p class="wnote" role="status" aria-live="polite" hidden></p>
+  <p class="hint">Uninstall is the receipt's revert: it deletes exactly what this receipt created, and refuses (naming the referrer) if anything else still points at one of them.</p>
+</form>
+{% endblock %}

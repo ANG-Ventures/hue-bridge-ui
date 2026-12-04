@@ -1,0 +1,87 @@
+{
+ "name": "hue_tap_press",
+ "shape": "a Hue Tap (modelid ZGPSWITCH; CLIP stand-in) button press, its own encoding (34/16/17/18), turns a light on",
+ "mirrors": "Hue app: Tap switch button 1 -> light on (legacy Tap buttonevent 34)",
+ "standins": {
+  "tap": {
+   "type": "CLIPSwitch",
+   "modelid": "ZGPSWITCH"
+  }
+ },
+ "scenes": {},
+ "light": {
+  "on": false,
+  "bri": 100,
+  "ct": 366
+ },
+ "source": {
+  "version": 1,
+  "id": "g31",
+  "name": "G31 tap",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$tap",
+     "button": 1,
+     "gesture": "press"
+    },
+    "actions": [
+     {
+      "kind": "set_light",
+      "light": "8",
+      "on": true,
+      "bri": 151,
+      "transitiontime": 0
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "tap",
+   "state": {
+    "buttonevent": 34
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": 151
+  }
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$tap/state/buttonevent",
+      "operator": "eq",
+      "value": "34"
+     },
+     {
+      "address": "/sensors/$tap/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/lights/8/state",
+      "method": "PUT",
+      "body": {
+       "on": true,
+       "bri": 151,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

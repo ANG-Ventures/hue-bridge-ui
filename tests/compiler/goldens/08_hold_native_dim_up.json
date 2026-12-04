@@ -1,0 +1,88 @@
+{
+ "name": "hold_native_dim_up",
+ "shape": "native hold event steps brightness up",
+ "mirrors": "all4hue: hold attached to repeated bridge reports",
+ "standins": {
+  "sw": "CLIPSwitch"
+ },
+ "scenes": {},
+ "light": {
+  "on": true,
+  "bri": 100,
+  "ct": 366,
+  "transitiontime": 0
+ },
+ "source": {
+  "version": 1,
+  "id": "g08",
+  "name": "G08 hold",
+  "programs": [
+   {
+    "kind": "behavior",
+    "trigger": {
+     "kind": "button",
+     "sensor": "$sw",
+     "button": 1,
+     "gesture": "hold",
+     "native_hold": true
+    },
+    "actions": [
+     {
+      "kind": "step_group",
+      "group": "82",
+      "bri_inc": 60,
+      "transitiontime": 0
+     }
+    ],
+    "restrictions": []
+   }
+  ]
+ },
+ "fire": [
+  {
+   "set": "sw",
+   "state": {
+    "buttonevent": 1001
+   }
+  }
+ ],
+ "expect": {
+  "light": {
+   "on": true,
+   "bri": {
+    "gt": 155,
+    "lt": 165
+   }
+  },
+  "note": "a relative step reads back +-1 on the real bulb (measured on a bridge: 100 + 60 -> 159)"
+ },
+ "compiled": {
+  "sensors": [],
+  "rules": [
+   {
+    "sym": "r0",
+    "conditions": [
+     {
+      "address": "/sensors/$sw/state/buttonevent",
+      "operator": "eq",
+      "value": "1001"
+     },
+     {
+      "address": "/sensors/$sw/state/lastupdated",
+      "operator": "dx"
+     }
+    ],
+    "actions": [
+     {
+      "address": "/groups/82/action",
+      "method": "PUT",
+      "body": {
+       "bri_inc": 60,
+       "transitiontime": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

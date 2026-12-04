@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}{{ b.name }} advanced · {% endblock %}
+{% block body %}
+<a class="back" href="/bridge/{{ b.slug }}">{{ ui.icon("back") }}{{ b.name }}</a>
+<section>
+  <div class="hgroup"><div><h2>{{ b.name }} <small class="caps">advanced, read-only</small></h2><div class="sub">Who made each item: Hue Bridge UI, another app, or the house itself (lights, sensors and rooms every app shares). Hue Bridge UI changes only what it made.</div></div></div>
+  {#- the ownership verdicts in words a house owner uses; the badge classes stay the verdicts -#}
+  {%- set own_words = {"ours": "Hue Bridge UI's", "shared_unowned": "shared", "recovered_claim": "marked Hue Bridge UI", "foreign": "another app's"} %}
+  <p class="legend">{% for k in ("ours", "shared_unowned", "recovered_claim", "foreign") %}<span class="badge own-{{ k }}">{{ own_words[k] }}</span>{% endfor %}</p>
+  <p class="hint">Shared: the house's own lights, sensors and rooms, which every app uses. Marked Hue Bridge UI: carries Hue Bridge UI's mark; this page does not look up Hue Bridge UI's install records, so it cannot say whether Hue Bridge UI made it. Programs lists what Hue Bridge UI installed.</p>
+  {%- for cls, rows in tables.items() %}
+  <div class="section"><h2>{{ cls }} ({{ rows|length }})</h2>
+    <div class="rlist">
+    {%- for r in rows %}{% set bd = r.body %}
+      <div class="ritem"><span class="badge own-{{ r.own }}" title="{{ r.why.replace("tag without receipt", "carries Hue Bridge UI's mark; install records were not checked on this page") }}">{{ own_words.get(r.own, r.own) }}</span><span class="nm">{{ bd.get("name") or r.id }}</span><span class="pr">{{ cls[:-1] }} {{ r.id }} · {{ bd.get("type") or bd.get("status") or "" }}{% if bd.get("owner") %} · owner {{ bd.get("owner") }}{% endif %}</span></div>
+    {%- endfor %}
+    </div></div>
+  {%- endfor %}
+</section>
+{% endblock %}
