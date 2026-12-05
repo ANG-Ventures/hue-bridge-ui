@@ -3,7 +3,7 @@
 {% block title %}Program {{ d.name }} · {% endblock %}
 {% block body %}
 <a class="back" href="/switches?kind={{ d.kind }}">{{ ui.icon("back") }}Switches</a>
-<div class="hgroup"><div><div class="caps">Programmer · {{ KINDS[d.kind] }}{% if ro_bridge %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+<div class="hgroup"><div><div class="caps">Programmer · {{ KINDS[d.kind] }}{% if ro_bridge and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>{{ d.name }}</h2><div class="sub">{{ d.product }} · {{ b.name }}{% if d.battery is not none %} · {{ d.battery }}% battery{% endif %} · last event {{ ago(d.lastupdated) }}</div></div></div>
 {{ prog_notes(ro_bridge, gated) }}
 <div class="stage">
@@ -31,7 +31,7 @@
 {% endblock %}
 
 {%- macro prog_notes(ro_bridge, gated) -%}
-{%- if ro_bridge %}<div class="soon" role="note"><i></i><div><b>Read-only</b><span>{{ RO_TEXT }} You can build and preview a program here.</span></div></div>
+{%- if ro_bridge %}<div class="soon" role="note"><i></i><div><b>{{ "No bridge" if demo else "Read-only" }}</b><span>{{ RO_TEXT }} You can build and preview a program here.</span></div></div>
 {%- elif gated %}<div class="soon" role="note"><i></i><div><b>Installing is switched off for now</b><span>The preview checks the program against the bridge and shows exactly what it would add. The install button stays off until installing is switched back on.</span></div></div>{% endif %}
 {%- endmacro %}
 

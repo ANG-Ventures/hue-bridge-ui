@@ -1,7 +1,7 @@
 """First run: pair Hue Bridge UI with a bridge using only its link button, and write what `serve` needs.
 
     python -m hue_bridge_ui setup [IP[:PORT] ...] [--data DIR] [--wait S] [--ca PEM]
-    python -m hue_bridge_ui setup --offline DIR              (no bridge: serve the fixture house under DIR, read-only)
+    python -m hue_bridge_ui setup --offline DIR              (no bridge: serve the fixture house under DIR, the Demo house)
     docker compose run --rm hue_bridge_ui setup [IP]          (the image's /data volume)
 
 1. Find bridges: the addresses given, else the ones hue_bridge_ui.env already names, else an mDNS query for
@@ -268,7 +268,7 @@ def run(data: Path, targets: Sequence[str], *, ca: Path = DEFAULT_CA, wait_s: fl
     if offline is not None:
         env["HUE_BRIDGE_UI_OFFLINE"] = str(offline)
         env["HUE_BRIDGE_UI_DB"] = demo_db
-        say(f"demo: serve the fixture house in {offline}, read-only, no bridge")
+        say(f"demo: serve the fixture house in {offline} (Demo house: no bridge, nothing is changed)")
     bridges = _bridges(env.get("HUE_BRIDGE_UI_BRIDGES", ""))
     wrote: list[str] = []
     paired: list[str] = []

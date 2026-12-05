@@ -10,7 +10,7 @@
   <div>
     {%- set t = ui.tgt(wr, "light", lt.bid, lt.id, lt.key in fx_live) %}
     <div class="hero" data-ls="{{ lt.ls_token }}"><div class="glow {{ paint.glow(ambient[0]) if ambient else 'g-off' }}"></div><div class="veil"></div><div class="body">
-      <div class="caps">{{ b.name }} · {{ "plug" if lt.plug else "light" }} {{ lt.id }}{% if lt.body.get("config", {}).get("archetype") %} · {{ lt.body["config"]["archetype"] }}{% endif %}{% if lt.bid not in wr %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+      <div class="caps">{{ b.name }} · {{ "plug" if lt.plug else "light" }} {{ lt.id }}{% if lt.body.get("config", {}).get("archetype") %} · {{ lt.body["config"]["archetype"] }}{% endif %}{% if lt.bid not in wr and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
       <h2>{{ lt.name }}</h2>
       <div class="meta">{{ lt.product or lt.type }}{% if lt.rooms %} · <a href="{{ lt.rooms[0].href }}">{{ lt.rooms[0].name }}</a>{% endif %}</div>
       <div class="meta"><span data-f="words">{% if lt.on %}On{% if not lt.plug %} · {{ lt.pct }}% · {{ lt.colour_words }}{% endif %}{% else %}Off{% endif %}</span> · {% if lt.reachable %}reachable{% else %}<span class="bad-t">unreachable</span>{% endif %}</div>

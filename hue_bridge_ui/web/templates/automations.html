@@ -5,7 +5,7 @@
 <section>
   <div class="hgroup"><div><h2>Programs</h2><div class="sub">What Hue Bridge UI has installed on {{ b.name }}, each with its receipt. Every device's own programmer is under Switches.</div></div>
     <nav class="seg" aria-label="Bridge">{% for x in house.bridges %}<a href="/automations?bridge={{ x.slug }}" class="{{ 'on' if x.id == b.id }}">{{ x.cue }}</a>{% endfor %}</nav></div>
-  {%- if not writable_prog %}<div class="soon" role="note"><i></i><div><b>Read-only</b><span>{{ RO_TEXT }} {{ b.name }} shows what other apps run, never edited.</span></div></div>
+  {%- if not writable_prog %}<div class="soon" role="note"><i></i><div><b>{{ "No bridge" if demo else "Read-only" }}</b><span>{{ RO_TEXT }} {{ b.name }} shows what other apps run, never edited.</span></div></div>
   {%- elif gated %}<div class="soon" role="note"><i></i><div><b>Installing is switched off for now</b><span>Previews work; installs open after the automation-core hardening lands. Uninstall stays available.</span></div></div>{% endif %}
   <div class="section rlist">
   {%- for r in installed %}<a class="ritem" href="/automations/{{ b.slug }}/receipt/{{ r.id }}"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }}</span></a>

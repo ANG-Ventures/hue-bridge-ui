@@ -8,7 +8,7 @@
 {#- a NEW scene needs a usable slot on its bridge (`/capacity` "usable by Hue Bridge UI"); unread = not guarded here, the writer still checks -#}
 {%- set full = (not sc) and g and g.bridge.scene_slots == 0 -%}
 <a class="back" href="{{ g.href if g else '/scenes' }}">{{ ui.icon("back") }}{{ g.name if g else "Scenes" }}</a>
-<div class="hgroup"><div><div class="caps">{{ "Scene" if sc else "New scene" }}{% if g %} · {{ g.name }} · {{ g.bridge.name }}{% endif %}{% if sc and ours %} · made here{% elif sc %} · another app's{% endif %}{% if bid and ro %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+<div class="hgroup"><div><div class="caps">{{ "Scene" if sc else "New scene" }}{% if g %} · {{ g.name }} · {{ g.bridge.name }}{% endif %}{% if sc and ours %} · made here{% elif sc %} · another app's{% endif %}{% if bid and ro and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>{{ sc.name if sc else "New scene" }}</h2>
   <div class="sub">{% if g or sc %}{{ lights|length }} lights{% else %}Pick a room to start from{% endif %}{% if sc and sc.locked %} · locked (used by a rule){% endif %}</div></div></div>
 {%- if not sc %}

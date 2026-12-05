@@ -77,7 +77,7 @@ def test_web_and_bridge_name_the_same_cache_class() -> None:
 
 
 def test_room_cards_carry_each_scenes_stored_colours(offline: TestClient) -> None:
-    """Dotvz & Dgifulio (middle/85): every card is painted from its own stored light-states, so a room's cards
+    """Patio & Entryway (middle/85): every card is painted from its own stored light-states, so a room's cards
     no longer share one swatch, and Red carries exactly the colours Red stores (red xy + 2700 K white)."""
     page = offline.get("/room/middle/85").text
     cards = _cards(page)
@@ -116,23 +116,6 @@ def test_a_scene_that_stores_no_colour_says_keeps_its_colour() -> None:
     assert sc.bands is not None and sc.bands[0].keep
     assert model.Paint().bands(sc.bands) == "p-00000091"
     assert sc.words == "keeps its colour"
-
-
-def test_unread_scenes_are_labelled_not_painted(offline: TestClient) -> None:
-    """Front's fixture has no light-states: a card says so and carries the neutral `p-none`, never a colour, unless
-    the scene has a v2 palette (the fixture's v2 dump), which it paints."""
-    v1 = json.loads((FIXTURES / "192.0.2.122" / "v1_full.json").read_text())
-    v2 = json.loads((FIXTURES / "192.0.2.122" / "v2_all.json").read_text())
-    pal = {v1["scenes"][s["id_v1"].split("/")[-1]]["name"] for s in (v2["data"] if isinstance(v2, dict) else v2)
-           if s.get("type") == "scene" and scenestates.palette_of(s) and s["id_v1"].split("/")[-1] in v1["scenes"]
-           and v1["scenes"][s["id_v1"].split("/")[-1]].get("group") == "82"}
-    cards = _cards(offline.get("/room/front/82").text)
-    assert cards and any(sw == "p-none" for _, sw, *_ in cards) and pal
-    for _, sw, t, _, n in cards:
-        if t not in pal:
-            assert sw == "p-none" and "colours not read yet" in n, (t, sw, n)
-    for t in pal:  # a same-name scene without a palette keeps its own unread card
-        assert any(sw != "p-none" and "colours not read yet" not in n for _, sw, tt, _, n in cards if tt == t), t
 
 
 # ---------------------------------------------------------------- duplicates
@@ -477,6 +460,7 @@ def test_a_room_page_makes_no_bridge_request_and_the_poll_thread_warms_the_cache
     page = c.get("/room/middle/85").text
     assert len(rig.fb.calls) == before  # page load: 0 bridge requests
     assert all(sw == "p-none" for _, sw, *_ in _cards(page))  # not read yet: labelled, not guessed
+    assert all("colours not read yet" in n for *_, n in _cards(page))  # live: the poll thread will read them
     passes: list[int] = []
     while (n := rt.pollers[B].scene_pass()) and len(passes) < 10:
         passes.append(n)
@@ -503,7 +487,7 @@ def test_band_floor_constant() -> None:
 
 
 def test_one_light_in_nine_gets_the_floor() -> None:
-    """Living Room Ifk: 8 lights one colour, 1 another: 88 % and 12 %, not 88.89 % and 11.11 %."""
+    """Living Room Bar: 8 lights one colour, 1 another: 88 % and 12 %, not 88.89 % and 11.11 %."""
     assert model.band_widths([8, 1]) == pytest.approx([88, 12])
     assert _stops("ffb46a98ffffff91") == [(0.0, 88.0), (88.0, 100.0)]
 

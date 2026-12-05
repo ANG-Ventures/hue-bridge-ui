@@ -18,7 +18,7 @@
     <div><div class="v num">{% if fr.after is not none %}{{ fr.after }}{% else %}—{% endif %}</div><div class="k">{{ fr.cls }} free after{% if fr.now is not none %} (now {{ fr.now }}){% else %} · not read{% endif %}</div></div>
     {%- endfor %}
   </div>
-  {%- if plan.free|selectattr("now", "none")|list %}<p class="hint">Free counts come from the bridge's live <code>/capabilities</code>; this view has none (offline or read-only bridge), so the reserve check runs again at install.</p>{% endif %}
+  {%- if plan.free|selectattr("now", "none")|list %}<p class="hint">Free counts come from the bridge's live <code>/capabilities</code>; this view has none ({{ "the demo house has no bridge" if demo else "offline or read-only bridge" }}), so the reserve check runs again at install.</p>{% endif %}
   <h3>Rules</h3>
   <div class="rlist">{% for r in plan.rules %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI · new</span><span class="nm">{{ r.name }} <small class="sym">{{ r.sym }}</small></span><span class="pr">{{ r.words }}</span></div>{% endfor %}</div>
   {%- if plan.sensors %}<h3>Memory sensors</h3>

@@ -5,7 +5,7 @@
 {% block body %}
 {%- set ro = b.id not in wr -%}
 <a class="back" href="/automations?bridge={{ b.slug }}">{{ ui.icon("back") }}Programs</a>
-<div class="hgroup"><div><div class="caps">Generic editor · {{ b.name }}{% if ro %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+<div class="hgroup"><div><div class="caps">Generic editor · {{ b.name }}{% if ro and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>Automation source</h2><div class="sub">Anything the automation model can express: triggers, restrictions, actions, cycles, waits, virtual memory. The compiler checks it like any programmer's output.</div></div></div>
 <nav class="seg" aria-label="Bridge">{% for x in house.bridges %}<a href="/automations/{{ x.slug }}/source" class="{{ 'on' if x.id == b.id }}">{{ x.cue }}</a>{% endfor %}</nav>
 <form class="srcform section" method="post" action="/automations/{{ b.slug }}/source">

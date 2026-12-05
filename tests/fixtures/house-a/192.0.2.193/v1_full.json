@@ -22,10 +22,10 @@
 "lastinstall": "2026-07-18T21:34:10"
 },
 "type": "Extended color light",
-"name": "Taha 1",
+"name": "Fern 1",
 "modelid": "1741730V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha outdoor spotlight",
+"productname": "Hue Fern outdoor spotlight",
 "capabilities": {
 "certified": true,
 "control": {
@@ -92,10 +92,10 @@
 "lastinstall": "2026-07-18T21:33:27"
 },
 "type": "Extended color light",
-"name": "XL Taha 1",
+"name": "XL Fern 1",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -162,10 +162,10 @@
 "lastinstall": "2026-07-19T22:16:03"
 },
 "type": "Extended color light",
-"name": "XL Taha 2",
+"name": "XL Fern 2",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -232,10 +232,10 @@
 "lastinstall": "2026-07-17T22:00:08"
 },
 "type": "Extended color light",
-"name": "XL Taha 3",
+"name": "XL Fern 3",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -302,10 +302,10 @@
 "lastinstall": "2026-07-18T21:49:30"
 },
 "type": "Extended color light",
-"name": "XL Taha 6",
+"name": "XL Fern 6",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -372,10 +372,10 @@
 "lastinstall": "2026-07-19T21:40:26"
 },
 "type": "Extended color light",
-"name": "XL Taha 9",
+"name": "XL Fern 9",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -442,10 +442,10 @@
 "lastinstall": "2026-07-18T21:31:37"
 },
 "type": "Extended color light",
-"name": "XL Taha 4",
+"name": "XL Fern 4",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -512,10 +512,10 @@
 "lastinstall": "2026-07-19T21:40:19"
 },
 "type": "Extended color light",
-"name": "XL Taha 10",
+"name": "XL Fern 10",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -582,10 +582,10 @@
 "lastinstall": "2026-07-18T21:31:41"
 },
 "type": "Extended color light",
-"name": "XL Taha 8",
+"name": "XL Fern 8",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -652,10 +652,10 @@
 "lastinstall": "2026-07-18T21:31:23"
 },
 "type": "Extended color light",
-"name": "XL Taha 7",
+"name": "XL Fern 7",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -722,10 +722,10 @@
 "lastinstall": "2026-07-17T22:07:51"
 },
 "type": "Extended color light",
-"name": "XL Taha 5",
+"name": "XL Fern 5",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -1702,7 +1702,7 @@
 "lastinstall": "2026-07-19T21:40:22"
 },
 "type": "Extended color light",
-"name": "Hukl Segsign",
+"name": "Gate Pendant",
 "modelid": "1744030V7",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue Econic outdoor wall",
@@ -1772,7 +1772,7 @@
 "lastinstall": "2026-07-17T21:57:31"
 },
 "type": "Extended color light",
-"name": "Cabin Segsign",
+"name": "Cabin Pendant",
 "modelid": "1744030V7",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue Econic outdoor wall",
@@ -1982,7 +1982,7 @@
 "lastinstall": "2026-07-19T21:58:45"
 },
 "type": "Extended color light",
-"name": "Nassenao Light",
+"name": "Fountain Light",
 "modelid": "LCG005",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color spot",
@@ -2042,7 +2042,7 @@
 "lastinstall": "2026-07-19T21:45:08"
 },
 "type": "On/Off plug-in unit",
-"name": "Ccusc Barn Light",
+"name": "North Barn Light",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -2071,7 +2071,7 @@
 },
 "groups": {
 "81": {
-"name": "Ccusc Barn",
+"name": "North Barn",
 "lights": [
 "32"
 ],
@@ -2209,7 +2209,7 @@
 }
 },
 "84": {
-"name": "Jud Barn",
+"name": "Old Barn",
 "lights": [
 "18",
 "19",
@@ -2322,7 +2322,7 @@
 "any_on": false
 },
 "recycle": false,
-"class": "Nassenao",
+"class": "Fountain",
 "action": {
 "on": false,
 "bri": 1,
@@ -2369,7 +2369,7 @@
 }
 },
 "88": {
-"name": "Nassenao Light",
+"name": "Fountain Light",
 "lights": [
 "30"
 ],
@@ -2409,7 +2409,7 @@
 "any_on": false
 },
 "recycle": false,
-"class": "Dotvz",
+"class": "Patio",
 "action": {
 "on": false,
 "bri": 254,
@@ -2438,7 +2438,7 @@
 "any_on": false
 },
 "recycle": false,
-"class": "Dotvz",
+"class": "Patio",
 "action": {
 "on": false,
 "bri": 254,
@@ -2455,7 +2455,7 @@
 }
 },
 "91": {
-"name": "Jud Barn Floodlights",
+"name": "Old Barn Floodlights",
 "lights": [
 "17",
 "20"
@@ -2467,7 +2467,7 @@
 "any_on": false
 },
 "recycle": false,
-"class": "Dotvz",
+"class": "Patio",
 "action": {
 "on": false,
 "bri": 254,
@@ -2497,7 +2497,7 @@
 "any_on": false
 },
 "recycle": false,
-"class": "Dotvz",
+"class": "Patio",
 "action": {
 "on": false,
 "bri": 1,
@@ -2514,7 +2514,7 @@
 }
 },
 "93": {
-"name": "Jud Barn Floodlights",
+"name": "Old Barn Floodlights",
 "lights": [
 "20",
 "17"
@@ -3814,7 +3814,7 @@
 "version": 2
 },
 "aKAnOJtjoEi2PZs6": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "90",
 "lights": [
@@ -4678,7 +4678,7 @@
 "version": 2
 },
 "IxnIF1uuYKjcN9v5": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -4706,7 +4706,7 @@
 "version": 2
 },
 "6XchFk-VVrN2egBR": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -4762,7 +4762,7 @@
 "version": 2
 },
 "OfSBYK7WKPC8aUWv": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -4969,7 +4969,7 @@
 "version": 2
 },
 "J1XOO2zKUC-6v3OK": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -5005,7 +5005,7 @@
 "version": 2
 },
 "1LEFsDp3HQskNVet": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -5023,7 +5023,7 @@
 "version": 2
 },
 "-CTmYCFD8YssrNg9": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -5041,7 +5041,7 @@
 "version": 2
 },
 "UsxuobHAc1Sm3iuJ": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "84",
 "lights": [
@@ -5104,7 +5104,7 @@
 "version": 2
 },
 "2PivJYRe6VKWOBEx": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "89",
 "lights": [
@@ -5123,7 +5123,7 @@
 "version": 2
 },
 "WJzLPGR-jq9YHi4z": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "89",
 "lights": [
@@ -5142,7 +5142,7 @@
 "version": 2
 },
 "XDu7Fcuh9IrH9HfE": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "89",
 "lights": [
@@ -5208,7 +5208,7 @@
 "version": 2
 },
 "ff-Q3wbdkNjpvc55": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "91",
 "lights": [
@@ -5265,7 +5265,7 @@
 "version": 2
 },
 "h7oJp6pkZspcY76f": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "91",
 "lights": [
@@ -5312,7 +5312,7 @@
 "version": 2
 },
 "AA6IHAG5hUV2szvS": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -5331,7 +5331,7 @@
 "version": 2
 },
 "3hkYRdJIaGV1P423": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -5350,7 +5350,7 @@
 "version": 2
 },
 "ecXseeHhk6UcyWH7": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -5407,7 +5407,7 @@
 "version": 2
 },
 "TB7BjdxZhRBK3f9R": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "90",
 "lights": [
@@ -5856,7 +5856,7 @@
 "version": 2
 },
 "njDv2p9Otd1khkBd": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "91",
 "lights": [
@@ -7094,7 +7094,7 @@
 ]
 },
 "32": {
-"name": "XFDTG54:222AEF11:Jud Barn Off",
+"name": "XFDTG54:222AEF11:Old Barn Off",
 "owner": "key:469c2f40",
 "created": "2025-01-10T07:42:26",
 "lasttriggered": "2026-10-19T14:43:01",
@@ -13954,7 +13954,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Sam's Room Floodlight Sensor Zom",
+"name": "Sam's Room Floodlight Sensor Lux",
 "type": "ZLLLightLevel",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14016,7 +14016,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Floodlight Sensor",
+"name": "Old Barn Floodlight Sensor",
 "type": "ZLLPresence",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14050,7 +14050,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Floodlight Sensor Light",
+"name": "Old Barn Floodlight Sensor Light",
 "type": "ZLLLightLevel",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14080,7 +14080,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Floodlight Sensor Temp",
+"name": "Old Barn Floodlight Sensor Temp",
 "type": "ZLLTemperature",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14521,7 +14521,7 @@
 ],
 "pending": []
 },
-"name": "Nassenao Switch",
+"name": "Fountain Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14866,7 +14866,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Ccusc Barn Sensor",
+"name": "North Barn Sensor",
 "type": "ZLLPresence",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14900,7 +14900,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Ccusc Barn Sensor Light",
+"name": "North Barn Sensor Light",
 "type": "ZLLLightLevel",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -14930,7 +14930,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Ccusc Barn Sensor Temp",
+"name": "North Barn Sensor Temp",
 "type": "ZLLTemperature",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15016,7 +15016,7 @@
 ],
 "pending": []
 },
-"name": "Jud Barn Left Switch",
+"name": "Old Barn Left Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15069,7 +15069,7 @@
 ],
 "pending": []
 },
-"name": "Jud Barn Right Switch",
+"name": "Old Barn Right Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM001",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15119,7 +15119,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Sensor",
+"name": "Old Barn Sensor",
 "type": "ZLLPresence",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15153,7 +15153,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Sensor Light",
+"name": "Old Barn Sensor Light",
 "type": "ZLLLightLevel",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15183,7 +15183,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Jud Barn Sensor Temp",
+"name": "Old Barn Sensor Temp",
 "type": "ZLLTemperature",
 "modelid": "SML003",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15269,7 +15269,7 @@
 ],
 "pending": []
 },
-"name": "Jud Barn Floodlights Switch",
+"name": "Old Barn Floodlights Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -15545,8 +15545,8 @@
 ]
 },
 "20797": {
-"name": "Jud Barn Sensor",
-"description": "Resources of Jud Barn Sensor",
+"name": "Old Barn Sensor",
+"description": "Resources of Old Barn Sensor",
 "type": "Link",
 "classid": 10022,
 "owner": "key:469c2f40",
@@ -15631,8 +15631,8 @@
 ]
 },
 "42702": {
-"name": "Nassenao Switch",
-"description": "Resources of Nassenao Switch",
+"name": "Fountain Switch",
+"description": "Resources of Fountain Switch",
 "type": "Link",
 "classid": 10120,
 "owner": "key:469c2f40",
@@ -15805,8 +15805,8 @@
 ]
 },
 "45135": {
-"name": "Ccusc Barn Sensor",
-"description": "Resources of Ccusc Barn Sensor",
+"name": "North Barn Sensor",
+"description": "Resources of North Barn Sensor",
 "type": "Link",
 "classid": 10020,
 "owner": "key:469c2f40",
@@ -15828,8 +15828,8 @@
 ]
 },
 "43262": {
-"name": "Jud Barn Floodlights Switch",
-"description": "Resources of Jud Barn Floodlights Switch",
+"name": "Old Barn Floodlights Switch",
+"description": "Resources of Old Barn Floodlights Switch",
 "type": "Link",
 "classid": 10120,
 "owner": "key:469c2f40",
@@ -15850,8 +15850,8 @@
 ]
 },
 "63507": {
-"name": "Jud Barn Sensor",
-"description": "Resources of Jud Barn Sensor",
+"name": "Old Barn Sensor",
+"description": "Resources of Old Barn Sensor",
 "type": "Link",
 "classid": 10020,
 "owner": "key:469c2f40",
@@ -15873,8 +15873,8 @@
 ]
 },
 "45027": {
-"name": "Jud Barn Right Switch",
-"description": "Resources of Jud Barn Right Switch",
+"name": "Old Barn Right Switch",
+"description": "Resources of Old Barn Right Switch",
 "type": "Link",
 "classid": 10120,
 "owner": "key:469c2f40",

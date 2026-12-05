@@ -28,7 +28,7 @@ from hue_bridge_ui.writer.errors import WriteRefused
 from tests.compiler.test_install import R, r  # noqa: F401  (the RuleBridge + writer fixture)
 from tests.web.test_programmer import SECRET, _Cache, _pc, _text
 
-DIMMER, WALL, MOTION = "60", "61", "3"  # Middle Mid Closet Dimmer (RWL022), Living Room Ifk Lights (RDM004, no rules)
+DIMMER, WALL, MOTION = "60", "61", "3"  # Middle Mid Closet Dimmer (RWL022), Living Room Bar Lights (RDM004, no rules)
 ROTARY = "900"  # planted ZLLRelativeRotary (Middle has no dial)
 
 

@@ -8,7 +8,9 @@
  */
 (() => {
   "use strict";
-  const RO_TEXT = "Hue Bridge UI is set to read-only for this bridge, so nothing was sent.";  // byte-identical to RO_TEXT in hue_bridge_ui/web/app.py (a test compares them)
+  const RO_WORDS = "Hue Bridge UI is set to read-only for this bridge, so nothing was sent.";  // byte-identical to RO_TEXT in hue_bridge_ui/web/app.py (a test compares them)
+  const DEMO_TEXT = "Demo house: nothing is changed. Pair a bridge to control lights.";  // byte-identical to DEMO_TEXT in app.py
+  const RO_TEXT = document.body.dataset.demo ? DEMO_TEXT : RO_WORDS;  // what a refused control answers
   const PENDING_MS = 8000;
   const FX_LOCK = "An effect is driving this light. Stop the effect first (Effects · Running); nothing was sent.";
   const L = new Map(); // "BID/ID" -> {on, bri, rgb:[r,g,b]}
@@ -191,7 +193,9 @@
     if (card !== ctl) ctl.setAttribute("aria-current", "true");
   }
   function note(scope, text, kind) {
-    const n = scope.querySelector(":scope .wnote") || scope.querySelector(".wnote") || document.querySelector("#sceneform .wnote");
+    const sec = scope.closest && scope.closest(".section,.sb");  // a scene card answers under its grid
+    const n = scope.querySelector(":scope .wnote") || scope.querySelector(".wnote") || (sec && sec.querySelector(":scope > .wnote"))
+      || document.querySelector("#sceneform .wnote");
     if (!n) { if (text) toast(text); return null; }
     n.textContent = text; n.hidden = !text; n.className = "wnote" + (kind ? " " + kind : "");
     return n;
@@ -239,7 +243,10 @@
   }
   async function write(ctl, body, label, optimistic) {
     const scope = holder(ctl);
-    if (ctl.dataset.ro) { note(scope, RO_TEXT, "ro"); scope.classList.add("refused"); return; }
+    if (ctl.dataset.ro) {  // a refused slider goes back to where it was before the drag; nothing else repaints
+      if (ctl.dataset.was !== undefined) ctl.value = ctl.dataset.was;
+      note(scope, RO_TEXT, "ro"); scope.classList.add("refused"); return;
+    }
     if (ctl.dataset.lock) { note(scope, FX_LOCK, "ro"); scope.classList.add("refused"); paint(scope); return; }
     scope.classList.remove("refused");
     if (optimistic) optimistic();
@@ -399,6 +406,10 @@
     }
   }
   const undrag = r => { const bar = r.closest && r.closest(".lum,.ctbar"); if (bar) bar.classList.remove("drag"); };
+  // a refused (data-ro) slider's value before the finger or key moved it, so the refusal can put it back
+  for (const t of ["pointerdown", "focusin"]) document.addEventListener(t, ev => {
+    const r = ev.target; if (r && r.matches && r.matches("input[type=range][data-ro]")) r.dataset.was = r.value;
+  }, true);
   document.addEventListener("input", ev => {
     const r = ev.target;
     if (!r.matches("input[type=range][data-act]") || r.dataset.ro || r.dataset.lock) return; // refused on release
@@ -1184,6 +1195,7 @@
   document.addEventListener("click", async ev => {
     const btn = ev.target.closest("button[data-pin]"); if (!btn) return;
     ev.preventDefault();
+    if (btn.dataset.ro) { note(holder(btn), RO_TEXT, "ro"); return; }  // the demo house: no pin store to write
     if (btn.dataset.busy) return;  // one request at a time; the button keeps focus (no disabled flip)
     const want = btn.getAttribute("aria-pressed") !== "true", [b, g] = btn.dataset.pin.split("/");
     btn.dataset.busy = "1";

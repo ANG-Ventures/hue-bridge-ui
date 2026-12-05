@@ -229,7 +229,7 @@ def test_principal_only_from_caddy_header(served: Served) -> None:
     # valid secret, Caddy says ace, client forges X-Principal / X-Forwarded-User: app uses Caddy's
     r = served.get("/", principal="ace", **{"X-Principal": "mallory", "X-Forwarded-User": "mallory"})
     assert r.status_code == 200
-    assert "ace · read-only" in r.text and "mallory" not in r.text
+    assert "Demo house" in r.text and "mallory" not in r.text  # offline: the header says "Demo house", no principal
     # the client-supplied header alone (no Caddy header) authenticates nobody
     r2 = served.get("/", principal=None, **{"X-Principal": "ace", "X-Forwarded-User": "ace"})
     assert r2.status_code == 401

@@ -1500,7 +1500,7 @@
     "hardware_platform_type": "100b-11c"
    },
    "metadata": {
-    "name": "Fgiezus Switch",
+    "name": "Library Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -1722,7 +1722,7 @@
     "hardware_platform_type": "100b-119"
    },
    "metadata": {
-    "name": "Hcenu Fgiezus Dimmer",
+    "name": "Upper Library Dimmer",
     "archetype": "unknown_archetype"
    },
    "services": [
@@ -2253,7 +2253,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Fgiezus back left",
+    "name": "Library back left",
     "archetype": "sultan_bulb"
    },
    "identify": {},
@@ -2411,7 +2411,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Fgiezus back middle",
+    "name": "Library back middle",
     "archetype": "sultan_bulb"
    },
    "identify": {},
@@ -2584,7 +2584,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Fgiezus jatefjegu fejduv",
+    "name": "Library bookshelf ribbon",
     "archetype": "spot_bulb"
    },
    "identify": {},
@@ -2625,7 +2625,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Fgiezus back right",
+    "name": "Library back right",
     "archetype": "sultan_bulb"
    },
    "identify": {},
@@ -2797,7 +2797,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Fgiezus back doorway",
+    "name": "Library back doorway",
     "archetype": "sultan_bulb"
    },
    "identify": {},
@@ -5900,7 +5900,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fgiezus back right",
+    "name": "Library back right",
     "archetype": "sultan_bulb",
     "function": "mixed"
    },
@@ -7580,7 +7580,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fgiezus back doorway",
+    "name": "Library back doorway",
     "archetype": "sultan_bulb",
     "function": "mixed"
    },
@@ -7748,7 +7748,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fgiezus back middle",
+    "name": "Library back middle",
     "archetype": "sultan_bulb",
     "function": "mixed"
    },
@@ -8084,7 +8084,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fgiezus jatefjegu fejduv",
+    "name": "Library bookshelf ribbon",
     "archetype": "spot_bulb",
     "function": "mixed"
    },
@@ -8252,7 +8252,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fgiezus back left",
+    "name": "Library back left",
     "archetype": "sultan_bulb",
     "function": "mixed"
    },
@@ -9775,7 +9775,7 @@
     }
    ],
    "metadata": {
-    "name": "Fgiezus",
+    "name": "Library",
     "archetype": "lounge"
    },
    "type": "room"
@@ -10270,7 +10270,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB570^^"
    },
    "group": {
@@ -10620,7 +10620,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB520^^"
    },
    "group": {
@@ -11003,7 +11003,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB510^^"
    },
    "group": {
@@ -11068,7 +11068,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5F0^^"
    },
    "group": {
@@ -13973,7 +13973,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB550^^"
    },
    "group": {
@@ -14757,7 +14757,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5D0^^"
    },
    "group": {
@@ -14852,7 +14852,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5E0^^"
    },
    "group": {
@@ -16961,7 +16961,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB590^^"
    },
    "group": {
@@ -18011,7 +18011,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5D0^^"
    },
    "group": {
@@ -18250,7 +18250,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB580^^"
    },
    "group": {
@@ -18415,7 +18415,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB580^^"
    },
    "group": {
@@ -19063,7 +19063,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB510^^"
    },
    "group": {
@@ -19408,7 +19408,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5A0J^"
    },
    "group": {
@@ -19444,7 +19444,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5C0^^"
    },
    "group": {
@@ -20079,7 +20079,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5C0^^"
    },
    "group": {
@@ -20546,7 +20546,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB560^^"
    },
    "group": {
@@ -21236,7 +21236,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB590^^"
    },
    "group": {
@@ -21341,7 +21341,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB550^^"
    },
    "group": {
@@ -23882,7 +23882,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5E0^^"
    },
    "group": {
@@ -24928,7 +24928,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5A0J^"
    },
    "group": {
@@ -25277,7 +25277,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5E0^^"
    },
    "group": {
@@ -27617,7 +27617,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5D0^^"
    },
    "group": {
@@ -27968,7 +27968,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB580^^"
    },
    "group": {
@@ -28723,7 +28723,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB520^^"
    },
    "group": {
@@ -28860,7 +28860,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Vudb Kaifh",
+    "name": "Deep Ocean",
     "image": {
      "rid": "f44b43b1-b6d1-46e1-8c15-00d2b551b6fa",
      "rtype": "public_image"
@@ -29983,7 +29983,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB540^^"
    },
    "group": {
@@ -31162,7 +31162,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB510^^"
    },
    "group": {
@@ -31780,7 +31780,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5A0J^"
    },
    "group": {
@@ -31816,7 +31816,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5C0^^"
    },
    "group": {
@@ -31880,7 +31880,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB560^^"
    },
    "group": {
@@ -31965,7 +31965,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB520^^"
    },
    "group": {
@@ -32703,7 +32703,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB550^^"
    },
    "group": {
@@ -34498,7 +34498,7 @@
     }
    ],
    "metadata": {
-    "name": "Hcenu Fgiezus",
+    "name": "Upper Library",
     "archetype": "upstairs"
    },
    "type": "zone"

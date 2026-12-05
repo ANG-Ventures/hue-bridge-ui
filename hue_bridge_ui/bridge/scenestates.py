@@ -39,7 +39,7 @@ from hue_bridge_ui.bridge.client import BridgeError, PinError
 from hue_bridge_ui.core.scenestamp import scene_stamp
 
 __all__ = ["MISS_BACKOFF_MAX_S", "MISS_BACKOFF_S", "PALETTE_MISS", "SCENE_READS_PER_PASS", "Miss", "PaletteReader",
-           "SceneReader", "fill", "palette_of", "scene_stamp", "seed", "seed_palettes"]
+           "SceneReader", "fill", "palette_of", "scene_stamp", "seed", "seed_actions", "seed_palettes"]
 
 SCENE_READS_PER_PASS = 40
 MISS_BACKOFF_S = 300.0  # first wait after a scene's own read failed; doubles per failure
@@ -218,6 +218,50 @@ def seed(cache: ResourceCache, bridge_id: str, lightstates: Mapping[str, Any]) -
     for sid, body in cache.items(bridge_id, "scenes"):
         ls = _states({"lightstates": lightstates.get(sid)})
         if ls is not None:
+            cache.upsert(bridge_id, SCENE_STATES, sid, {"stamp": scene_stamp(body), "lightstates": ls})
+            n += 1
+    return n
+
+
+def _action_state(act: Mapping[str, Any]) -> dict[str, Any]:
+    """One v2 scene action as the v1 light-state a `GET /scenes/<id>` returns: `on`, `bri` (1..254), `xy` or `ct`."""
+    st: dict[str, Any] = {}
+    on = act.get("on")
+    if isinstance(on, Mapping) and isinstance(on.get("on"), bool):
+        st["on"] = on["on"]
+    b = _bri(act) if isinstance(act.get("dimming"), Mapping) else None
+    if b is not None:
+        st["bri"] = b
+    col = act.get("color")
+    xy = col.get("xy") if isinstance(col, Mapping) else None
+    ct = act.get("color_temperature")
+    mirek = ct.get("mirek") if isinstance(ct, Mapping) else None
+    if isinstance(xy, Mapping) and all(isinstance(xy.get(k), (int, float)) for k in ("x", "y")):
+        st["xy"] = [float(xy["x"]), float(xy["y"])]
+    elif isinstance(mirek, int) and not isinstance(mirek, bool):
+        st["ct"] = mirek
+    return st
+
+
+def seed_actions(cache: ResourceCache, bridge_id: str, v2: list[Any]) -> int:
+    """Offline mode: light-state rows from a tokenised v2 dump's scene `actions` (each target light mapped to its v1
+    id through the dump's `light` resources), for listed scenes that have no row yet (a light-states file wins)."""
+    lid = {r["id"]: ref[len("/lights/"):] for r in v2 if isinstance(r, dict) and r.get("type") == "light"
+           and isinstance(ref := r.get("id_v1"), str) and ref.startswith("/lights/")}
+    by_v1 = {sid: s for s in v2 if isinstance(s, dict) and s.get("type") == "scene" and (sid := _v1_id(s)) is not None}
+    have = {sid for sid, _ in cache.items(bridge_id, SCENE_STATES)}
+    n = 0
+    for sid, body in cache.items(bridge_id, "scenes"):
+        scene = by_v1.get(sid)
+        if sid in have or scene is None:
+            continue
+        ls: dict[str, Any] = {}
+        for a in scene.get("actions") or []:
+            tgt = a.get("target") if isinstance(a, Mapping) else None
+            light = lid.get(tgt.get("rid")) if isinstance(tgt, Mapping) else None
+            if light is not None and isinstance(a.get("action"), Mapping):
+                ls[light] = _action_state(a["action"])
+        if ls:
             cache.upsert(bridge_id, SCENE_STATES, sid, {"stamp": scene_stamp(body), "lightstates": ls})
             n += 1
     return n

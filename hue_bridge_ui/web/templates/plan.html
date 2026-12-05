@@ -5,7 +5,7 @@
 {% block body %}
 {%- set back = "/program/" ~ b.slug ~ "/" ~ d.id ~ ("?" ~ qs if qs else "") -%}
 <a class="back" href="{{ back }}">{{ ui.icon("back") }}{{ d.name }}</a>
-<div class="hgroup"><div><div class="caps">Preview · {{ KINDS[d.kind] }}{% if ro_bridge %} · <span class="ro-badge">read-only</span>{% endif %}</div>
+<div class="hgroup"><div><div class="caps">Preview · {{ KINDS[d.kind] }}{% if ro_bridge and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>What will be written</h2><div class="sub">{{ d.name }} → {{ target.name if target else "no room picked" }} · {{ b.name }}</div></div></div>
 <div class="summary"><span class="caps">In plain words</span>{{ summary }}</div>
 {%- if f.errors %}<ul class="errs section" role="alert">{% for e in f.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}

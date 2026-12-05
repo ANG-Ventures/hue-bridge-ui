@@ -159,10 +159,12 @@ class Runtime:
             ls_file = d / "v1_scene_lightstates.json"  # tokenised `{scene id: lightstates}`, when the dump has one
             if ls_file.is_file():
                 scenestates.seed(self.cache, bid, json.loads(ls_file.read_text(encoding="utf-8")))
-            v2_file = d / "v2_all.json"  # tokenised CLIP v2 dump: scene palettes, when the dump has one
+            v2_file = d / "v2_all.json"  # tokenised CLIP v2 dump: scene actions + palettes, when the dump has one
             if v2_file.is_file():
                 v2 = json.loads(v2_file.read_text(encoding="utf-8"))
-                scenestates.seed_palettes(self.cache, bid, v2.get("data", []) if isinstance(v2, dict) else v2)
+                v2 = v2.get("data", []) if isinstance(v2, dict) else v2
+                scenestates.seed_actions(self.cache, bid, v2)  # no bridge to read light-states from: the v2 actions
+                scenestates.seed_palettes(self.cache, bid, v2)
             self._our_tokens[bid] = frozenset(
                 tok for tok, e in (cfg.get("whitelist") or {}).items()
                 if isinstance(e, Mapping) and is_ours(str(e.get("name") or ""), "web", self.settings.live_env()))
@@ -520,7 +522,7 @@ def build_app(rt: Runtime) -> Any:
     return create_app(rt, secret=s.secret(), principals=s.principals, allowed_hosts=s.allowed_hosts,
                       pins=rt.prefs.pins, pin=rt.prefs.set, control=rt.control(), events=None if s.offline is not None else rt.events,
                       refresh=rt.refresh, programs=rt.programs(), effects=rt.effects_engine(),
-                      obligations=rt.obligations(), cleanup=rt.cleanup())
+                      obligations=rt.obligations(), cleanup=rt.cleanup(), offline=s.offline is not None)
 
 
 def bind_listener(rt: Runtime) -> Any:

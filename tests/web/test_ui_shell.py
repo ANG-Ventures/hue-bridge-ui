@@ -88,13 +88,15 @@ def test_offline_every_write_control_is_marked_read_only(served: Served, path: s
     controls = [c for c in _controls(html) if 'type="search"' not in c and 'type="hidden"' not in c
                 and 'class="undo"' not in c  # the toast's undo button posts only a receipt it was handed
                 and 'class="clr"' not in c  # home search's clear button only empties the search box
-                and 'data-more' not in c]  # a room light row's chevron only opens its drawer
+                and 'data-more' not in c  # a room light row's chevron only opens its drawer
+                and 'data-pin=' not in c]  # the demo house's pin button: data-ro, answers the demo note (below)
     assert controls, path
     writes = [c for c in controls if "data-act=" in c and 'data-act="save"' not in c]
     assert all('data-ro="1"' in c for c in writes), [c for c in writes if 'data-ro="1"' not in c][:3]
     assert all("data-act=" in c or " disabled" in c for c in controls), \
         [c for c in controls if "data-act=" not in c and " disabled" not in c][:3]
     assert re.search(r'data-act="toggle" data-k="', html) or path.startswith("/program"), path
+    assert all('data-ro="1"' in c for c in controls if 'data-pin=' in c)
     assert "<form" not in html.replace('<form class="searchrow" method="get"', "")  # only GET search forms
     assert 'method="post"' not in html.lower()
 
@@ -444,10 +446,12 @@ def test_design_routes_against_fakebridge(tmp_path: Path, live: Any) -> None:
 def test_read_only_words_are_one_sentence_naming_no_bridge(served: Served) -> None:
     """The read-only sentence is one string, byte-identical in static/app.js and the templates' global,
     and names no bridge (every configured bridge is writable by default; read-only is a setting)."""
-    from hue_bridge_ui.web.app import RO_TEXT
+    from hue_bridge_ui.web.app import DEMO_TEXT, RO_TEXT
     js = (Path(__file__).resolve().parents[2] / "hue_bridge_ui/web/static/app.js").read_text()
-    m = re.search(r'const RO_TEXT = "([^"]*)";', js)
+    m = re.search(r'const RO_WORDS = "([^"]*)";', js)
     assert m and m[1] == RO_TEXT
+    d = re.search(r'const DEMO_TEXT = "([^"]*)";', js)  # the offline demo house's refusal, same bytes both sides
+    assert d and d[1] == DEMO_TEXT and not any(n.lower() in DEMO_TEXT.lower() for n in ("read-only", "Middle"))
     assert "read-only for this bridge" in RO_TEXT and "nothing was sent" in RO_TEXT
     names = {b.name.split()[0] for b in build_house(served.rt).bridges} | {b.id for b in build_house(served.rt).bridges}
     assert names and not any(n.lower() in RO_TEXT.lower() for n in names), names

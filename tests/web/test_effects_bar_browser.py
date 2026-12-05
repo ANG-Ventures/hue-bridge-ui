@@ -261,7 +261,7 @@ def test_a_read_only_page_sends_no_stop(site: Site, page: Any) -> None:
 
 def test_a_light_page_says_stop_restores_every_light_of_the_effect(site: Site, page: Any) -> None:
     """On a single-light page the bar named that light while Stop acts on the whole op."""
-    page.goto(site.url + "/effects?tab=run&room=middle/85")  # Dotvz & Dgifulio: 27 + 16 stream
+    page.goto(site.url + "/effects?tab=run&room=middle/85")  # Patio & Entryway: 27 + 16 stream
     page.wait_for_load_state("networkidle")
     _start(page)
     lights = list(site.engine.op_list[-1]["lights"])

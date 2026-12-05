@@ -13,6 +13,7 @@
     <div class="sb">
       {%- if x.g %}<p><a class="newscene" href="/scenes/new?room={{ x.b.slug }}/{{ x.g.id }}">{{ ui.icon("plus") }}New scene in {{ x.g.name }}</a></p><br>{% endif %}
       <div class="scenegrid">{% for cd in cards %}{{ ui.scard(paint, cd, wr) }}{% endfor %}</div>
+      {{ ui.note() }}
     </div>
   </details>
   {%- else %}

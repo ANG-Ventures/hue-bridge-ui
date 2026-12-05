@@ -30,7 +30,7 @@ from hue_bridge_ui.model.automation import (Automation, Behavior, Button, Cycle,
                                      Rotary, SetGroup, StepGroup, TimeWindow, Toggle, Wait, from_json, to_json)
 from hue_bridge_ui.model.automation import FlagIs, GroupPower, SetFlag, Virtual
 from hue_bridge_ui.web import programs as prog
-from hue_bridge_ui.web.app import CSRF_HEADER, PRINCIPAL_HEADER, RO_TEXT, SECRET_HEADER, create_app
+from hue_bridge_ui.web.app import CSRF_HEADER, DEMO_TEXT, PRINCIPAL_HEADER, RO_TEXT, SECRET_HEADER, create_app
 from tests._fixtures import DEV_BRIDGE
 from tests.compiler.test_install import R, r  # noqa: F401  (the RuleBridge + writer fixture)
 from tests.web.test_web import Served, serve_offline
@@ -38,7 +38,7 @@ from tests.web.test_web import Served, serve_offline
 SECRET = "s" * 32
 DIMMER = "60"  # Middle "Mid Closet Dimmer" (RWL022)
 MOTION = "3"  # Middle "Laundry Room Sensor" (SML003; light level = 4)
-WALL2 = "22"  # Middle "Dotvz & Dgifulio Switch" (RDM004)
+WALL2 = "22"  # Middle "Patio & Entryway Switch" (RDM004)
 OFFLINE_BRIDGE = "EC5EEDFFFEAF55DC"  # Middle as served offline (no writer)
 OTHER_BRIDGE = "EC5EEDFFFEB09B94"  # a read-only bridge
 
@@ -724,11 +724,13 @@ def test_foreign_rules_on_the_device_are_shown_read_only(served: Served) -> None
 
 
 def test_other_bridges_say_read_only_until_acceptance(served: Served) -> None:
+    # `served` is the offline demo house: its refusal is DEMO_TEXT (a real read-only install's RO_TEXT:
+    # tests/web/test_demo_house.py)
     for p in ("/program/front/26", "/program/back/93"):  # plain words
         t = served.get(p).text
-        assert RO_TEXT in t and "Phase " + "3" not in t and "only the Middle bridge" not in t, p
+        assert DEMO_TEXT in t and RO_TEXT not in t and "Phase " + "3" not in t and "only the Middle bridge" not in t, p
     t = served.get("/automations?bridge=backyard").text  # automations.html, same words
-    assert RO_TEXT in t and "Phase " + "3" not in t
+    assert DEMO_TEXT in t and "Phase " + "3" not in t
 
 
 @pytest.mark.parametrize("path", ["/automations", "/automations?bridge=front", "/automations/middle/source",

@@ -184,10 +184,10 @@ def test_a_palette_only_white_scene_paints_its_palette_white() -> None:
 
 def test_palette_and_actions_combine_light_colours_first_then_new_palette_colours(
         house: tuple[TestClient, Runtime]) -> None:
-    """Front House "Hubmos Purples" (front/90): 16 lights at 15 colours plus an 8-entry palette. The strip keeps
+    """Front House "Hushed Purples" (front/90): 16 lights at 15 colours plus an 8-entry palette. The strip keeps
     the lights' bands (width by light count) and adds each palette colour no band already paints, one light wide."""
     _, rt = house
-    (s2,) = [s for s in _v2(FRONT) if s.get("type") == "scene" and s["metadata"]["name"] == "Hubmos Purples"
+    (s2,) = [s for s in _v2(FRONT) if s.get("type") == "scene" and s["metadata"]["name"] == "Hushed Purples"
              and len(s.get("actions", [])) == 16]
     sc = _scene(rt, s2["id_v1"].rsplit("/", 1)[1])
     assert sc.palette and sc.states is not None

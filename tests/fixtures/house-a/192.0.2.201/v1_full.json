@@ -202,7 +202,7 @@
 "lastinstall": "2026-07-17T21:44:31"
 },
 "type": "On/Off plug-in unit",
-"name": "Fin Light",
+"name": "Orb Light",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -240,7 +240,7 @@
 "lastinstall": "2026-07-17T21:44:24"
 },
 "type": "On/Off plug-in unit",
-"name": "Higejbito",
+"name": "Sculpture",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -456,7 +456,7 @@
 "lastinstall": "2026-07-17T21:44:51"
 },
 "type": "On/Off plug-in unit",
-"name": "Shelf Ifk",
+"name": "Shelf Bar",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -504,7 +504,7 @@
 "lastinstall": "2026-07-17T21:43:54"
 },
 "type": "Extended color light",
-"name": "Dotvz Light",
+"name": "Patio Light",
 "modelid": "LCB002",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color downlight",
@@ -644,10 +644,10 @@
 "lastinstall": "2026-07-17T21:43:30"
 },
 "type": "Extended color light",
-"name": "FY XL Taha 1",
+"name": "FY XL Fern 1",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -714,10 +714,10 @@
 "lastinstall": "2026-07-17T22:26:21"
 },
 "type": "Extended color light",
-"name": "FY XL Taha 2",
+"name": "FY XL Fern 2",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -784,10 +784,10 @@
 "lastinstall": "2026-07-17T21:46:43"
 },
 "type": "Extended color light",
-"name": "FY XL Taha 3",
+"name": "FY XL Fern 3",
 "modelid": "1746230V7",
 "manufacturername": "Signify Netherlands B.V.",
-"productname": "Hue Taha XL outdoor spot",
+"productname": "Hue Fern XL outdoor spot",
 "capabilities": {
 "certified": true,
 "control": {
@@ -844,7 +844,7 @@
 "lastinstall": "2026-07-18T21:56:20"
 },
 "type": "On/Off plug-in unit",
-"name": "Hall Niper Ogfuln",
+"name": "Hall Fairy Lights",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -1032,7 +1032,7 @@
 "lastinstall": "2026-07-17T21:43:58"
 },
 "type": "Extended color light",
-"name": "Dgifulio Segsign",
+"name": "Entryway Pendant",
 "modelid": "1744030V7",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue Econic outdoor wall",
@@ -1092,7 +1092,7 @@
 "lastinstall": "2026-07-17T21:44:58"
 },
 "type": "On/Off plug-in unit",
-"name": "Sam's Vuze Lamp",
+"name": "Sam's Desk Lamp",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -1130,7 +1130,7 @@
 "lastinstall": "2026-07-18T21:56:24"
 },
 "type": "On/Off plug-in unit",
-"name": "ZavaFioj - Wall Plug",
+"name": "Hexagons - Wall Plug",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -1168,7 +1168,7 @@
 "lastinstall": "2026-07-17T21:45:24"
 },
 "type": "On/Off plug-in unit",
-"name": "ZavaFioj - Door Plug",
+"name": "Hexagons - Door Plug",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -1314,7 +1314,7 @@
 "lastinstall": "2026-07-18T21:56:41"
 },
 "type": "On/Off plug-in unit",
-"name": "Kitchen Nuraa Lide Light",
+"name": "Kitchen Floor Glow Light",
 "modelid": "LOM010",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue smart plug",
@@ -1381,7 +1381,7 @@
 },
 "groups": {
 "81": {
-"name": "Living Room Ifk",
+"name": "Living Room Bar",
 "lights": [
 "34",
 "11",
@@ -1488,7 +1488,7 @@
 }
 },
 "85": {
-"name": "Dotvz & Dgifulio",
+"name": "Patio & Entryway",
 "lights": [
 "27",
 "16"
@@ -1671,7 +1671,7 @@
 }
 },
 "92": {
-"name": "Shelf Ifk",
+"name": "Shelf Bar",
 "lights": [
 "13",
 "32"
@@ -1700,7 +1700,7 @@
 }
 },
 "93": {
-"name": "Sam's Room Ifk & Signs",
+"name": "Sam's Room Bar & Signs",
 "lights": [
 "29",
 "30",
@@ -1724,7 +1724,7 @@
 }
 },
 "94": {
-"name": "Fgiezus Ifk",
+"name": "Library Bar",
 "lights": [
 "13",
 "32"
@@ -1755,7 +1755,7 @@
 }
 },
 "95": {
-"name": "Sam's Room Ifk",
+"name": "Sam's Room Bar",
 "lights": [
 "29",
 "30",
@@ -2471,7 +2471,7 @@
 "version": 2
 },
 "IopjKLOKgC09vggZ": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "91",
 "lights": [
@@ -2507,7 +2507,7 @@
 "version": 2
 },
 "XSae9XOO92nnY15b": {
-"name": "Zohoho pink",
+"name": "Sorbet pink",
 "type": "GroupScene",
 "group": "87",
 "lights": [
@@ -2884,7 +2884,7 @@
 "version": 2
 },
 "YONCRtbM9fGGCWxc": {
-"name": "Kapposineef",
+"name": "Celebration",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -2904,7 +2904,7 @@
 "version": 2
 },
 "czd2D8F-SghlSf4n": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "91",
 "lights": [
@@ -2978,7 +2978,7 @@
 "version": 2
 },
 "f9knZnJduVTmb5VV": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -3344,7 +3344,7 @@
 "version": 2
 },
 "av4cPfn41NjbYU93": {
-"name": "Nzuhohojg",
+"name": "Fireworks",
 "type": "GroupScene",
 "group": "83",
 "lights": [
@@ -3363,7 +3363,7 @@
 "version": 2
 },
 "gIscgFwDP8rlrCGh": {
-"name": "Kapposineef",
+"name": "Celebration",
 "type": "GroupScene",
 "group": "83",
 "lights": [
@@ -3382,7 +3382,7 @@
 "version": 2
 },
 "SOs2X9TKzDKtazFM": {
-"name": "Nzuhohojg",
+"name": "Fireworks",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -3402,7 +3402,7 @@
 "version": 2
 },
 "AOtJmDy-b4JEQlj9": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -3512,7 +3512,7 @@
 "version": 2
 },
 "xh1fOEm4D-UXVxMg": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -3584,7 +3584,7 @@
 "version": 2
 },
 "E-oJpqULKxHQn4fT": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "83",
 "lights": [
@@ -3640,7 +3640,7 @@
 "version": 2
 },
 "IMvCDTtkpsCLZEXk": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -7099,7 +7099,7 @@
 ]
 },
 "76": {
-"name": "XFDTG55:30B5BCCD:Dotvz Off",
+"name": "XFDTG55:30B5BCCD:Patio Off",
 "owner": "key:0face2cf",
 "created": "2025-02-15T07:20:00",
 "lasttriggered": "2026-10-19T14:43:00",
@@ -9225,7 +9225,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Dgifulio Sensor",
+"name": "Entryway Sensor",
 "type": "ZLLPresence",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -9417,7 +9417,7 @@
 "usertest": false,
 "pending": []
 },
-"name": "Dotvz Sensor",
+"name": "Patio Sensor",
 "type": "ZLLPresence",
 "modelid": "SML004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -9569,7 +9569,7 @@
 ],
 "pending": []
 },
-"name": "Dotvz & Dgifulio Switch",
+"name": "Patio & Entryway Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -10262,7 +10262,7 @@
 ],
 "pending": []
 },
-"name": "Living Room Ifk Lights",
+"name": "Living Room Bar Lights",
 "type": "ZLLSwitch",
 "modelid": "RDM004",
 "manufacturername": "Signify Netherlands B.V.",
@@ -10307,7 +10307,7 @@
 "reachable": true,
 "pending": []
 },
-"name": "Sam's Room Ifk Dimmer",
+"name": "Sam's Room Bar Dimmer",
 "type": "ZLLSwitch",
 "modelid": "RWL022",
 "manufacturername": "Signify Netherlands B.V.",
@@ -10445,7 +10445,7 @@
 "reachable": true,
 "pending": []
 },
-"name": "Fgiezus Ifk Dimmer",
+"name": "Library Bar Dimmer",
 "type": "ZLLSwitch",
 "modelid": "RWL022",
 "manufacturername": "Signify Netherlands B.V.",
@@ -10617,7 +10617,7 @@
 "reachable": true,
 "pending": []
 },
-"name": "Living Room Ifk Dimmer",
+"name": "Living Room Bar Dimmer",
 "type": "ZLLSwitch",
 "modelid": "RWL022",
 "manufacturername": "Signify Netherlands B.V.",
@@ -10800,8 +10800,8 @@
 ]
 },
 "21230": {
-"name": "Dgifulio Sensor",
-"description": "Resources of Dgifulio Sensor",
+"name": "Entryway Sensor",
+"description": "Resources of Entryway Sensor",
 "type": "Link",
 "classid": 10022,
 "owner": "key:0face2cf",
@@ -10910,8 +10910,8 @@
 ]
 },
 "14747": {
-"name": "Fgiezus Ifk Dimmer",
-"description": "Resources of Fgiezus Ifk Dimmer",
+"name": "Library Bar Dimmer",
+"description": "Resources of Library Bar Dimmer",
 "type": "Link",
 "classid": 10011,
 "owner": "key:0face2cf",
@@ -10927,8 +10927,8 @@
 ]
 },
 "15558": {
-"name": "Dotvz Sensor",
-"description": "Resources of Dotvz Sensor",
+"name": "Patio Sensor",
+"description": "Resources of Patio Sensor",
 "type": "Link",
 "classid": 10022,
 "owner": "key:0face2cf",
@@ -10950,8 +10950,8 @@
 ]
 },
 "2916": {
-"name": "Dotvz & Dgifulio Switch",
-"description": "Resources of Dotvz & Dgifulio Switch",
+"name": "Patio & Entryway Switch",
+"description": "Resources of Patio & Entryway Switch",
 "type": "Link",
 "classid": 10120,
 "owner": "key:0face2cf",
@@ -11015,8 +11015,8 @@
 ]
 },
 "14063": {
-"name": "Sam's Room Ifk Dimmer",
-"description": "Resources of Sam's Room Ifk Dimmer",
+"name": "Sam's Room Bar Dimmer",
+"description": "Resources of Sam's Room Bar Dimmer",
 "type": "Link",
 "classid": 10011,
 "owner": "key:0face2cf",
@@ -11068,8 +11068,8 @@
 ]
 },
 "7869": {
-"name": "Living Room Ifk Dimmer",
-"description": "Resources of Living Room Ifk Dimmer",
+"name": "Living Room Bar Dimmer",
+"description": "Resources of Living Room Bar Dimmer",
 "type": "Link",
 "classid": 10011,
 "owner": "key:0face2cf",

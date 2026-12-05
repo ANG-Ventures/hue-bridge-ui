@@ -190,6 +190,9 @@ def _refusal(status: int, code: str, reason: str, detail: str = "", **extra: Any
 # The one read-only sentence (a bridge outside writable_bridges): the templates get it as a global, static/app.js
 # carries the same bytes as its RO_TEXT (tests/web/test_ui_shell.py compares them). It names no bridge.
 RO_TEXT = "Hue Bridge UI is set to read-only for this bridge, so nothing was sent."
+# The offline demo house (`setup --offline`): no bridge behind it. Every refused control and every read-only note
+# answers this instead of RO_TEXT / RO_SETTINGS; static/app.js carries the same bytes as its DEMO_TEXT.
+DEMO_TEXT = "Demo house: nothing is changed. Pair a bridge to control lights."
 # shown beside a device setting a read-only bridge cannot take (the control is drawn disabled)
 RO_SETTINGS = "Hue Bridge UI is set to read-only for this bridge, so it cannot change these settings."
 SOURCE_MAX = 20000  # generic-editor source, characters
@@ -254,7 +257,7 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
                control: DirectControl | None = None, events: Broadcaster | None = None,
                refresh: Callable[..., None] | None = None, programs: ProgramControl | None = None,
                effects: EffectsEngine | None = None, obligations: ObligationControl | None = None,
-               cleanup: Door | None = None) -> FastAPI:
+               cleanup: Door | None = None, offline: bool = False) -> FastAPI:
     """`control=None` (read-only, offline): zero mutating routes. With a `DirectControl`, POST is
     accepted on `/api/write/*` only, behind the write guard: same-origin `Origin` header for an
     allowed host (https) AND the per-process CSRF token in `X-Hue-Bridge-UI-CSRF` (from `GET /api/csrf`).
@@ -267,6 +270,10 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
     `effects`: the effects engine seam (`hue_bridge_ui.web.effects.EffectsEngine`). Its routes
     exist only alongside `control` (the same write guard); without it the Effects page is read-only.
 
+    `offline`: serving a fixture dump (no bridge), the demo house: a scene card never says its colours are "not
+    read yet", as nothing will read them; pages say "Demo house" once (header) instead of "read-only", and every
+    refusal answers DEMO_TEXT. A real install with no writable bridge keeps the read-only words.
+
     `pin`: sets a Hue Bridge UI preference (`PinStore.set`), never a bridge. Its route exists only alongside
     `control` (the same write guard), and answers for any bridge, read-only ones included.
     """
@@ -278,8 +285,9 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
     env = Environment(loader=FileSystemLoader(str(_TEMPLATES)),
                       autoescape=select_autoescape(default=True, default_for_string=True))
     assets = _Assets()
-    env.globals.update(ago=ago, KINDS=KINDS, scene_cards=scene_cards, asset=assets.url, RO_TEXT=RO_TEXT,
-                       RO_SETTINGS=RO_SETTINGS)
+    env.globals.update(ago=ago, KINDS=KINDS, scene_cards=scene_cards, asset=assets.url,
+                       RO_TEXT=DEMO_TEXT if offline else RO_TEXT, RO_SETTINGS=DEMO_TEXT if offline else RO_SETTINGS,
+                       offline=offline, demo=offline)
     writable = control.writable() if control is not None else frozenset()
 
     @app.middleware("http")

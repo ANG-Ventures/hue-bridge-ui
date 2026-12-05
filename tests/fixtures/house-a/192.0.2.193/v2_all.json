@@ -247,7 +247,7 @@
    "status": "running",
    "last_error": "",
    "metadata": {
-    "name": "Jud Barn Left Switch"
+    "name": "Old Barn Left Switch"
    }
   },
   {
@@ -987,7 +987,7 @@
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "Hukl Segsign",
+    "name": "Gate Pendant",
     "archetype": "wall_lantern"
    },
    "identify": {},
@@ -1021,14 +1021,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 8",
+    "name": "XL Fern 8",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1069,7 +1069,7 @@
     "hardware_platform_type": "100b-122"
    },
    "metadata": {
-    "name": "Jud Barn Left Switch",
+    "name": "Old Barn Left Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -1112,14 +1112,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 4",
+    "name": "XL Fern 4",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1244,14 +1244,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 10",
+    "name": "XL Fern 10",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1292,7 +1292,7 @@
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "Cabin Segsign",
+    "name": "Cabin Pendant",
     "archetype": "wall_lantern"
    },
    "identify": {},
@@ -1408,14 +1408,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 6",
+    "name": "XL Fern 6",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1449,14 +1449,14 @@
    "product_data": {
     "model_id": "1741730V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha outdoor spotlight",
+    "product_name": "Hue Fern outdoor spotlight",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "Taha 1",
+    "name": "Fern 1",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1678,7 +1678,7 @@
     "hardware_platform_type": "100b-11b"
    },
    "metadata": {
-    "name": "Jud Barn Sensor",
+    "name": "Old Barn Sensor",
     "archetype": "unknown_archetype"
    },
    "identify": {},
@@ -1761,14 +1761,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 3",
+    "name": "XL Fern 3",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1843,14 +1843,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 5",
+    "name": "XL Fern 5",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1891,7 +1891,7 @@
     "hardware_platform_type": "100b-122"
    },
    "metadata": {
-    "name": "Nassenao Switch",
+    "name": "Fountain Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -1941,7 +1941,7 @@
     "hardware_platform_type": "100b-122"
    },
    "metadata": {
-    "name": "Jud Barn Floodlights Switch",
+    "name": "Old Barn Floodlights Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -2080,7 +2080,7 @@
     "hardware_platform_type": "100b-11b"
    },
    "metadata": {
-    "name": "Jud Barn Floodlight Sensor",
+    "name": "Old Barn Floodlight Sensor",
     "archetype": "unknown_archetype"
    },
    "identify": {},
@@ -2219,14 +2219,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 2",
+    "name": "XL Fern 2",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -2301,14 +2301,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 9",
+    "name": "XL Fern 9",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -2426,14 +2426,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 7",
+    "name": "XL Fern 7",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -2474,7 +2474,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Ccusc Barn Light",
+    "name": "North Barn Light",
     "archetype": "plug"
    },
    "identify": {},
@@ -2548,7 +2548,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Nassenao Light",
+    "name": "Fountain Light",
     "archetype": "single_spot"
    },
    "identify": {},
@@ -2755,14 +2755,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "XL Taha 1",
+    "name": "XL Fern 1",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -2894,7 +2894,7 @@
     "hardware_platform_type": "100b-11b"
    },
    "metadata": {
-    "name": "Ccusc Barn Sensor",
+    "name": "North Barn Sensor",
     "archetype": "unknown_archetype"
    },
    "identify": {},
@@ -2984,7 +2984,7 @@
     "hardware_platform_type": "100b-11c"
    },
    "metadata": {
-    "name": "Jud Barn Right Switch",
+    "name": "Old Barn Right Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -5022,7 +5022,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 8",
+    "name": "XL Fern 8",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -5190,7 +5190,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 2",
+    "name": "XL Fern 2",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -5526,7 +5526,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 3",
+    "name": "XL Fern 3",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -5694,7 +5694,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Cabin Segsign",
+    "name": "Cabin Pendant",
     "archetype": "wall_lantern",
     "function": "functional"
    },
@@ -6198,7 +6198,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Taha 1",
+    "name": "Fern 1",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -6534,7 +6534,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Hukl Segsign",
+    "name": "Gate Pendant",
     "archetype": "wall_lantern",
     "function": "functional"
    },
@@ -6870,7 +6870,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 4",
+    "name": "XL Fern 4",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -7710,7 +7710,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 7",
+    "name": "XL Fern 7",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -7878,7 +7878,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Ccusc Barn Light",
+    "name": "North Barn Light",
     "archetype": "plug",
     "function": "functional"
    },
@@ -8087,7 +8087,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 9",
+    "name": "XL Fern 9",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -8255,7 +8255,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 10",
+    "name": "XL Fern 10",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -8591,7 +8591,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 5 ",
+    "name": "XL Fern 5 ",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -9263,7 +9263,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 1",
+    "name": "XL Fern 1",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -9599,7 +9599,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Nassenao Light",
+    "name": "Fountain Light",
     "archetype": "single_spot",
     "function": "mixed"
    },
@@ -9767,7 +9767,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "XL Taha 6",
+    "name": "XL Fern 6",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -10644,7 +10644,7 @@
     }
    ],
    "metadata": {
-    "name": "Ccusc Barn",
+    "name": "North Barn",
     "archetype": "closet"
    },
    "type": "room"
@@ -10835,7 +10835,7 @@
     }
    ],
    "metadata": {
-    "name": "Jud Barn",
+    "name": "Old Barn",
     "archetype": "bedroom"
    },
    "type": "room"
@@ -11319,7 +11319,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB580^^"
    },
    "group": {
@@ -12898,7 +12898,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB580^^"
    },
    "group": {
@@ -13146,7 +13146,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB590^^"
    },
    "group": {
@@ -14636,7 +14636,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB590^^"
    },
    "group": {
@@ -14881,7 +14881,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB520^^"
    },
    "group": {
@@ -15126,7 +15126,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5B0^^"
    },
    "group": {
@@ -15371,7 +15371,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB520^^"
    },
    "group": {
@@ -15615,7 +15615,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5A0^^"
    },
    "group": {
@@ -18208,7 +18208,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB520^^"
    },
    "group": {
@@ -19038,7 +19038,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB540^^"
    },
    "group": {
@@ -20111,7 +20111,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB580^^"
    },
    "group": {
@@ -21780,7 +21780,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB560^^"
    },
    "group": {
@@ -22927,7 +22927,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5B0^^"
    },
    "group": {
@@ -23345,7 +23345,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5B0^^"
    },
    "group": {
@@ -26570,7 +26570,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB590^^"
    },
    "group": {
@@ -27159,7 +27159,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB560^^"
    },
    "group": {
@@ -27927,7 +27927,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB5A0^^"
    },
    "group": {
@@ -27992,7 +27992,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB560^^"
    },
    "group": {
@@ -29125,7 +29125,7 @@
     }
    ],
    "metadata": {
-    "name": "Jud Barn Floodlights",
+    "name": "Old Barn Floodlights",
     "archetype": "porch"
    },
    "type": "zone"
@@ -29308,7 +29308,7 @@
     }
    ],
    "metadata": {
-    "name": "Jud Barn Floodlights",
+    "name": "Old Barn Floodlights",
     "archetype": "front_door"
    },
    "type": "zone"
@@ -29329,7 +29329,7 @@
     }
    ],
    "metadata": {
-    "name": "Nassenao Light",
+    "name": "Fountain Light",
     "archetype": "balcony"
    },
    "type": "zone"

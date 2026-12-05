@@ -11,7 +11,7 @@
 <script src="{{ asset('app.js') }}" defer></script>
 <style>{{ paint_slot }}</style>
 </head>
-<body data-wr="{{ wr|join(' ') }}"{% if wr %} data-csrf-url="/api/csrf"{% endif %}{% if live_events %} data-events="1"{% endif %}>
+<body data-wr="{{ wr|join(' ') }}"{% if wr %} data-csrf-url="/api/csrf"{% endif %}{% if live_events %} data-events="1"{% endif %}{% if demo %} data-demo="1"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true">{% for gc in ambient|default([]) %}<i class="{{ paint.ambient(gc) }}"></i>{% endfor %}</div>
 <div class="app">
@@ -28,7 +28,7 @@
       {%- for b in house.bridges %}<i class="{{ b.rules_bar }}"></i>{% endfor -%}
       </span><span>{% if rules %}{{ rules[0] }}/{{ rules[1] }} rules{% else %}capacity{% endif %}</span></a>
     {%- if fx_on %}<a class="cap-pill fx-pill{{ ' live' if fx_n }}" href="/effects?tab=running" aria-label="{{ fx_n }} {{ 'effect' if fx_n == 1 else 'effects' }} running"{% if not fx_n %} hidden{% endif %}><span class="num" data-f="fxn">{{ fx_n }}</span><span>{{ 'effect' if fx_n == 1 else 'effects' }} running</span></a>{% endif %}
-    <p class="ro-note">{{ principal }} · {% if wr_names %}writes: {{ wr_names|join(", ") }}{% else %}read-only{% endif %}</p>
+    <p class="ro-note{{ ' demo' if demo }}">{% if demo %}Demo house{% else %}{{ principal }} · {% if wr_names %}writes: {{ wr_names|join(", ") }}{% else %}read-only{% endif %}{% endif %}</p>
   </header>
   <main id="main" tabindex="-1">
 {% block body %}{% endblock %}

@@ -1,3 +1,7 @@
+[![Hue Bridge UI: three screens of the demo house lit in their own colours. In the middle the Home page with its rooms and zones; on the left the Pendants room with its brightness and scenes; on the right the switch programmer for a wall switch.](assets/hero.png)](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)
+
+[Watch the 24-second tour](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)
+
 # Hue Bridge UI
 
 A self-hosted web UI for Philips Hue bridges. It shows your rooms, zones, lights and
@@ -103,8 +107,8 @@ docker compose run --rm hue-bridge-ui setup --offline /app/fixtures/house-a
 docker compose up -d
 ```
 
-and sign in as in step 4. Nothing is sent to any bridge in this mode and every
-page is read-only. Pairing a bridge later (step 2) ends the demo; then run
+and sign in as in step 4. The pages say "Demo house": nothing is sent to any bridge,
+and a control you tap says so in place. Pairing a bridge later (step 2) ends the demo; then run
 `docker compose restart hue-bridge-ui`.
 
 ## What it changes on your bridge

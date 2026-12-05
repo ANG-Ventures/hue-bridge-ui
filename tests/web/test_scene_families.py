@@ -1,12 +1,12 @@
 """A scene card paints its scene FAMILY's colours: every room's copy of one iConnectHue scene samples one gradient once
 per light, so a 3-light room's copy stores 3 of the scene's colours.
 
-Sam 2026-11-22 07:19, on /room/front/82 (Living Room, 3 lights): "hubmos purples and pink anosechi have more colors
-than those 3". His iConnectHue swatches: Hubmos Purples 7, Tuizo Reds 4.
+Sam 2026-11-22 07:19, on /room/front/82 (Living Room, 3 lights): "hushed purples and pink blossoms have more colors
+than those 3". His iConnectHue swatches: Hushed Purples 7, Ember Reds 4.
 
 Shapes are the real captured, tokenised ones in `tests/fixtures/house-a` (the same layout a GET-only read of
 all four bridges showed on 2026-11-22): every copy of one scene has the same name and the same 8-hex appdata prefix on
-every bridge (Hubmos Purples `E52C2E6E_AB5<room>...`, Pink Anosechi `E0B3E08F_...`, Tuizo Reds `CDBBF7FB_...`) and the
+every bridge (Hushed Purples `E52C2E6E_AB5<room>...`, Pink Blossoms `E0B3E08F_...`, Ember Reds `CDBBF7FB_...`) and the
 copies' colours lie on one line in xy. Bridges without a v1 light-state file get one derived from the same dump's v2
 actions (`test_scene_palettes.v1_lightstates`); nothing here is invented.
 """
@@ -78,9 +78,9 @@ def test_the_fixture_ties_copies_by_name_and_appdata_prefix_on_every_bridge() ->
     seen: dict[str, set[str]] = {}
     for ip in ("192.0.2.122", "192.0.2.193", "192.0.2.93", "192.0.2.201"):
         for s in _v1(ip)["scenes"].values():
-            if s["name"] in ("Hubmos Purples", "Pink Anosechi", "Tuizo Reds"):
+            if s["name"] in ("Hushed Purples", "Pink Blossoms", "Ember Reds"):
                 seen.setdefault(s["name"], set()).add(s["appdata"]["data"][:8])
-    assert seen == {"Hubmos Purples": {"E52C2E6E"}, "Pink Anosechi": {"E0B3E08F"}, "Tuizo Reds": {"CDBBF7FB"}}
+    assert seen == {"Hushed Purples": {"E52C2E6E"}, "Pink Blossoms": {"E0B3E08F"}, "Ember Reds": {"CDBBF7FB"}}
     relax = model.Scene(bid="b", id="s", name="Relax", type="GroupScene", group=None, lights=[], owner="",
                         locked=False, body={"appdata": {"version": 1, "data": "Rp8Hf_r87"}})
     assert relax.family_key is None
@@ -91,10 +91,10 @@ def test_living_room_mystic_purples_paints_the_families_8_colours_not_its_own_3(
     """Living Room's copy stores 3 lights at 3 colours (on main: 3 bands). The family's richest source is Front
     House's stored v2 palette of 8; the strip paints those 8 in palette order, the ticks under it the room's 3."""
     c, rt = house
-    sw, own, meta = _living_room(c)["Hubmos Purples"]
+    sw, own, meta = _living_room(c)["Hushed Purples"]
     assert _n(sw) == 8 and _n(own) == 3
     assert meta.startswith("3 lights")
-    scs = _scenes(rt, "Hubmos Purples")
+    scs = _scenes(rt, "Hushed Purples")
     pal = _in(scs, "Front House").palette
     assert pal is not None and len(pal) == 8
     fam = _in(scs, "Living Room").family
@@ -104,39 +104,39 @@ def test_living_room_mystic_purples_paints_the_families_8_colours_not_its_own_3(
 
 def test_home_chips_show_the_colours_they_recall_not_the_family(house: tuple[TestClient, Runtime]) -> None:
     """A home tile's chip recalls this room's copy and carries no own-colour ticks, so it paints the copy's own
-    stored colours: Living Room's Hubmos Purples chip shows 3, while its card shows 8."""
+    stored colours: Living Room's Hushed Purples chip shows 3, while its card shows 8."""
     c, rt = house
-    lr = _in(_scenes(rt, "Hubmos Purples"), "Living Room")
-    chips = re.findall(r'data-s="' + re.escape(lr.id) + r'"[^>]*aria-label="Recall Hubmos Purples[^"]*">'
+    lr = _in(_scenes(rt, "Hushed Purples"), "Living Room")
+    chips = re.findall(r'data-s="' + re.escape(lr.id) + r'"[^>]*aria-label="Recall Hushed Purples[^"]*">'
                        r'<span class="sdot ([^"]+)">', c.get("/").text)
     assert chips and all(_n(tok) == 3 for tok in chips), chips
-    assert _n(_living_room(c)["Hubmos Purples"][0]) == 8
+    assert _n(_living_room(c)["Hushed Purples"][0]) == 8
 
 
 def test_fiery_reds_comes_out_as_the_4_swatches_iconnecthue_shows(house: tuple[TestClient, Runtime]) -> None:
     """Mid Room's (and Sam's Bathroom's) stored palette of 4 is the family's richest: the 16-light Front House copy's
     colours merge to 3 along the gradient. 4 is what the app shows."""
     c, rt = house
-    sw, own, _ = _living_room(c)["Tuizo Reds"]
+    sw, own, _ = _living_room(c)["Ember Reds"]
     assert _n(sw) == 4 and _n(own) == 3
-    fam = _in(_scenes(rt, "Tuizo Reds"), "Living Room").family
-    mid = _in(_scenes(rt, "Tuizo Reds"), "Mid Room").palette
+    fam = _in(_scenes(rt, "Ember Reds"), "Living Room").family
+    mid = _in(_scenes(rt, "Ember Reds"), "Mid Room").palette
     assert fam is not None and mid is not None
     assert [bd.rgb for bd in fam] == [bd.rgb for bd in (model._palette_band(e) for e in mid) if bd is not None]
 
 
 def test_pink_elegance_with_no_rich_palette_takes_the_largest_copys_lights_merged(
         house: tuple[TestClient, Runtime]) -> None:
-    """Pink Anosechi stores a palette only in Pendants (2 colours): the per-light colours of the 16-light Front House
+    """Pink Blossoms stores a palette only in Pendants (2 colours): the per-light colours of the 16-light Front House
     copy win, ordered along the gradient and merged at `_FAMILY_XY`."""
     c, rt = house
-    scs = _scenes(rt, "Pink Anosechi")
+    scs = _scenes(rt, "Pink Blossoms")
     big = _in(scs, "Front House")
     pts = [(float(s["xy"][0]), float(s["xy"][1])) for s in big.states or () if "xy" in s]
     assert len(pts) == 16
     want = model._gradient_bands(pts)
     assert 3 < len(want) < 16
-    sw, own, _ = _living_room(c)["Pink Anosechi"]
+    sw, own, _ = _living_room(c)["Pink Blossoms"]
     assert _n(sw) == len(want) and _n(own) == 3
     fam = _in(scs, "Living Room").family
     assert fam is not None and [bd.rgb for bd in fam] == [bd.rgb for bd in want]
@@ -151,26 +151,26 @@ def test_gradient_bands_order_from_the_larger_x_end_and_merge_neighbours() -> No
 
 
 def test_a_copy_that_stores_at_least_as_many_colours_keeps_its_own_strip(house: tuple[TestClient, Runtime]) -> None:
-    """Front House's Tuizo Reds stores 16 colours; the family's 4 would hide 12 of them. It keeps its own, no ticks."""
+    """Front House's Ember Reds stores 16 colours; the family's 4 would hide 12 of them. It keeps its own, no ticks."""
     c, rt = house
-    fh = _in(_scenes(rt, "Tuizo Reds"), "Front House")
+    fh = _in(_scenes(rt, "Ember Reds"), "Front House")
     assert fh.family is None and fh.bands is not None and len(fh.bands) == 16
     page = c.get("/room/front/90").text
-    fiery = [m for m in CARD.finditer(page) if m.group(3) == "Tuizo Reds"]
+    fiery = [m for m in CARD.finditer(page) if m.group(3) == "Ember Reds"]
     assert fiery and all(m.group(2) is None for m in fiery)
 
 
 def test_a_family_spans_bridges(house: tuple[TestClient, Runtime]) -> None:
-    """Middle has one Hubmos Purples (Dotvz & Dgifulio, 2 lights): its family is the house's, Front's palette of 8."""
+    """Middle has one Hushed Purples (Patio & Entryway, 2 lights): its family is the house's, Front's palette of 8."""
     _, rt = house
-    (porch,) = [sc for sc in _scenes(rt, "Hubmos Purples") if sc.bid == "EC5EEDFFFEAF55DC"]
+    (porch,) = [sc for sc in _scenes(rt, "Hushed Purples") if sc.bid == "EC5EEDFFFEAF55DC"]
     assert porch.family is not None and len(porch.family) == 8
 
 
 def test_now_compares_the_rooms_own_stored_colours_never_the_family(house: tuple[TestClient, Runtime]) -> None:
     """Living Room's lights at exactly what ITS copy stores: Now. At a family colour the copy does not store: no Now."""
     _, rt = house
-    sc = _in(_scenes(rt, "Hubmos Purples"), "Living Room")
+    sc = _in(_scenes(rt, "Hushed Purples"), "Living Room")
     assert sc.family is not None and sc.states is not None
 
     def lit(xy_of: dict[str, list[float]]) -> model.Scene:
@@ -184,7 +184,7 @@ def test_now_compares_the_rooms_own_stored_colours_never_the_family(house: tuple
 
     own = {lt.id: list(st["xy"]) for lt, st in zip(sc.lights, sc.states or (), strict=True)}
     assert lit(own).now
-    fam_xy = [e["xy"] for e in _in(_scenes(rt, "Hubmos Purples"), "Front House").palette or () if "xy" in e]
+    fam_xy = [e["xy"] for e in _in(_scenes(rt, "Hushed Purples"), "Front House").palette or () if "xy" in e]
     stored = [tuple(v) for v in own.values()]
     other = next(xy for xy in fam_xy if all(abs(xy[0] - s[0]) + abs(xy[1] - s[1]) > 0.02 for s in stored))
     assert not lit({k: list(other) for k in own}).now
@@ -197,11 +197,12 @@ def test_hyphenated_titles_wrap_at_the_space_and_short_cards_do_not_stretch(hous
     assert '<div class="t">Rainbow Mix-\u2060Animation</div>' in page
     css = (Path(model.__file__).parent / "static" / "style.css").read_text()
     (grid,) = re.findall(r"\.scenegrid\{[^}]*\}", css)
-    assert "align-items:start" in grid
+    assert "columns:" in grid and "display:grid" not in grid  # cards flow down columns: none stretched to a row
+    assert re.search(r"\.scenegrid>\*\{[^}]*break-inside:avoid", css)
 
 
 def test_v2_dump_shapes_the_tests_rest_on() -> None:
-    """Front House's Hubmos Purples v2 palette holds 8 colours; Living Room's 3 (the card's live read)."""
+    """Front House's Hushed Purples v2 palette holds 8 colours; Living Room's 3 (the card's live read)."""
     rows = {(s["metadata"]["name"], len(s.get("actions", []))): s for s in _v2(FRONT) if s.get("type") == "scene"}
-    assert len(rows[("Hubmos Purples", 16)]["palette"]["color"]) == 8
-    assert len(rows[("Hubmos Purples", 3)]["palette"]["color"]) == 3
+    assert len(rows[("Hushed Purples", 16)]["palette"]["color"]) == 8
+    assert len(rows[("Hushed Purples", 3)]["palette"]["color"]) == 3

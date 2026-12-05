@@ -36,13 +36,13 @@ EXPECTED: dict[tuple[str, str], tuple[int, int] | str] = {
     ("192.0.2.122", "Kitchen and Living Room"): "refused:outside_light_writer:1:/lights/3",
     ("192.0.2.122", "Kai's Room Dimmer"): "refused:outside_light_writer:5:/lights/1",
     ("192.0.2.122", "Kai's Room Dimmer Wall"): "refused:outside_light_writer:4:/lights/1",
-    ("192.0.2.122", "Hcenu Fgiezus Dimmer"): "refused:outside_light_writer:1:/lights/23",
+    ("192.0.2.122", "Upper Library Dimmer"): "refused:outside_light_writer:1:/lights/23",
     ("192.0.2.193", "Backyard Dimmer"): "refused:outside_light_writer:4:/lights/2",
     ("192.0.2.193", "Cabin Dimmer"): "refused:outside_light_writer:4:/lights/25",
-    ("192.0.2.201", "Sam's Room Ifk Dimmer"): "refused:conflicting_write_overlap:70:/lights/3",
-    ("192.0.2.201", "Living Room Ifk Dimmer"): "refused:outside_light_writer:70:/lights/3",
+    ("192.0.2.201", "Sam's Room Bar Dimmer"): "refused:conflicting_write_overlap:70:/lights/3",
+    ("192.0.2.201", "Living Room Bar Dimmer"): "refused:outside_light_writer:70:/lights/3",
     ("192.0.2.201", "Mid Closet Dimmer"): "refused:outside_light_writer:62:/lights/24",
-    ("192.0.2.201", "Fgiezus Ifk Dimmer"): "refused:outside_light_writer:70:/lights/3",
+    ("192.0.2.201", "Library Bar Dimmer"): "refused:outside_light_writer:70:/lights/3",
     ("192.0.2.93", "Sam's Bathroom Tap Dial"): "refused:outside_rule:same_trigger:6",
     ("192.0.2.93", "Sam's Room Tap Dial"): "refused:empty",
     ("192.0.2.93", "Jody’s Bathroom Dimmer"): "refused:owner",
@@ -132,7 +132,7 @@ def test_capacity_short_names_slots_to_free() -> None:
 
 def test_owner_outside_the_set_refuses() -> None:
     v = baseline_view("192.0.2.201")
-    c = next(x for x in clusters(v) if x.name == "Fgiezus Ifk Dimmer")
+    c = next(x for x in clusters(v) if x.name == "Library Bar Dimmer")
     with pytest.raises(ImportUnsupported) as e:
         propose(v, c, frozenset({"canary"}))
     assert e.value.construct == "owner"

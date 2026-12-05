@@ -46,6 +46,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .cap-pill .bars i.h0{height:6px}.cap-pill .bars i.h1{height:6px}.cap-pill .bars i.h2{height:9px}.cap-pill .bars i.h3{height:11px}.cap-pill .bars i.h4{height:14px}
 .cap-pill span{font-size:12px;color:var(--ink-2)}
 .ro-note{display:none}
+/* the demo house says so on a phone too: its own line under the header (live installs keep it in the rail only) */
+@media (max-width:899px){.ro-note.demo{display:block;flex-basis:100%;font-size:12px;color:var(--ink-2)}}
 
 main{padding:0 18px 24px;position:relative;min-width:0;max-width:100vw}
 .hgroup{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
@@ -197,7 +199,8 @@ button.pinbtn:disabled{cursor:not-allowed}
 .ctbar.hue{background:linear-gradient(90deg,#ff5a4a,#ffb347,#f4e04d,#5ad67d,#3fc7c7,#4f8bff,#ff5fb8,#ff5a4a)}
 .ctbar .k{position:absolute;top:50%;width:4px;height:28px;margin:-14px 0 0 -2px;border-radius:2px;background:#0b0c11;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 .ctv{font-family:var(--display);font-size:12px;color:var(--ink-2);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
-.scenegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:10px;align-items:start}
+.scenegrid{columns:156px;column-gap:10px}
+.scenegrid>*{break-inside:avoid;margin-bottom:10px}
 /* scene card (DESIGN.md "Scene card"): stored colours as bands on top; name + meta on the opaque card; the whole
    card recalls, Edit is its own 44 px column so a thumb aimed at the card never lands on it */
 .scard{position:relative;overflow:hidden;border-radius:var(--r-s);min-height:104px;background:var(--slate-2);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:40px 1fr;isolation:isolate}

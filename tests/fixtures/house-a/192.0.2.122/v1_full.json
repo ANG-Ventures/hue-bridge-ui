@@ -1072,7 +1072,7 @@
 "lastinstall": "2026-07-17T21:59:26"
 },
 "type": "Extended color light",
-"name": "Fgiezus back left",
+"name": "Library back left",
 "modelid": "LCA003",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color lamp",
@@ -1142,7 +1142,7 @@
 "lastinstall": "2026-07-18T21:32:50"
 },
 "type": "Extended color light",
-"name": "Fgiezus back middle",
+"name": "Library back middle",
 "modelid": "LCA003",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color lamp",
@@ -1212,7 +1212,7 @@
 "lastinstall": "2026-07-17T21:56:58"
 },
 "type": "Extended color light",
-"name": "Fgiezus back doorway",
+"name": "Library back doorway",
 "modelid": "LCA003",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color lamp",
@@ -1282,7 +1282,7 @@
 "lastinstall": "2026-07-17T21:58:48"
 },
 "type": "Extended color light",
-"name": "Fgiezus back right",
+"name": "Library back right",
 "modelid": "LCA003",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color lamp",
@@ -1530,7 +1530,7 @@
 "lastinstall": "2026-07-17T22:01:33"
 },
 "type": "Extended color light",
-"name": "Fgiezus jatefjegu fejduv",
+"name": "Library bookshelf ribbon",
 "modelid": "LCG001",
 "manufacturername": "Signify Netherlands B.V.",
 "productname": "Hue color spot",
@@ -1850,7 +1850,7 @@
 }
 },
 "87": {
-"name": "Fgiezus",
+"name": "Library",
 "lights": [
 "37",
 "27",
@@ -1885,7 +1885,7 @@
 }
 },
 "88": {
-"name": "Hcenu Fgiezus",
+"name": "Upper Library",
 "lights": [
 "28",
 "23",
@@ -3382,7 +3382,7 @@
 "version": 2
 },
 "JG10nwlxhj9vJe8R": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "94",
 "lights": [
@@ -3401,7 +3401,7 @@
 "version": 2
 },
 "dQHl8aTLzDzG7XRq": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -3421,7 +3421,7 @@
 "version": 2
 },
 "ln5hJ-bfEQIUuR6i": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -3732,7 +3732,7 @@
 "version": 2
 },
 "WaFUBRa1P7ZHjFKL": {
-"name": "Vudb Kaifh",
+"name": "Deep Ocean",
 "type": "GroupScene",
 "group": "94",
 "lights": [
@@ -4830,7 +4830,7 @@
 "version": 2
 },
 "lXgX4szuEqM4csgk": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "90",
 "lights": [
@@ -4863,7 +4863,7 @@
 "version": 2
 },
 "IPO2AB-ZQf19QULR": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "90",
 "lights": [
@@ -4896,7 +4896,7 @@
 "version": 2
 },
 "e-gFJSYCQJQv7pIg": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "90",
 "lights": [
@@ -5000,7 +5000,7 @@
 "version": 2
 },
 "-ItJhorIxhngs0vS": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "95",
 "lights": [
@@ -5019,7 +5019,7 @@
 "version": 2
 },
 "dyU2eXtZSif2la4W": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "82",
 "lights": [
@@ -5083,7 +5083,7 @@
 "version": 2
 },
 "5PBG0TYrBfGtzjUV": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "87",
 "lights": [
@@ -5105,7 +5105,7 @@
 "version": 2
 },
 "hqCburUvobS58Mcv": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "92",
 "lights": [
@@ -5123,7 +5123,7 @@
 "version": 2
 },
 "GFVfULuij9jTAIhy": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "92",
 "lights": [
@@ -5141,7 +5141,7 @@
 "version": 2
 },
 "U2MoonDkKutsvT7m": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "89",
 "lights": [
@@ -5159,7 +5159,7 @@
 "version": 2
 },
 "JwJfMfYJTayVK3Uv": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -5386,7 +5386,7 @@
 "version": 2
 },
 "LW3P8Uucmo409U2m": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "93",
 "lights": [
@@ -5405,7 +5405,7 @@
 "version": 2
 },
 "MfE3dZrt5uzFWDlE": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "93",
 "lights": [
@@ -5424,7 +5424,7 @@
 "version": 2
 },
 "yuH4n2fA8X5dgNSe": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "93",
 "lights": [
@@ -5714,7 +5714,7 @@
 "version": 2
 },
 "PJRSH-npS6isrinE": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "81",
 "lights": [
@@ -5740,7 +5740,7 @@
 "version": 2
 },
 "K3AlrRQwJkwN2Mqj": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "81",
 "lights": [
@@ -5766,7 +5766,7 @@
 "version": 2
 },
 "kYOX6Y9KWOlGngLu": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "81",
 "lights": [
@@ -5864,7 +5864,7 @@
 "version": 2
 },
 "sHMYkCOn0qPoIBn2": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -5888,7 +5888,7 @@
 "version": 2
 },
 "wr6sVp3NryJKgj6C": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -5912,7 +5912,7 @@
 "version": 2
 },
 "9aFE0kwjZeVkCVkJ": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "88",
 "lights": [
@@ -6176,7 +6176,7 @@
 "version": 2
 },
 "SjTRvRAA-1Lc42uv": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -6197,7 +6197,7 @@
 "version": 2
 },
 "cItlNoDXgXzaugIV": {
-"name": "Hubmos Purples",
+"name": "Hushed Purples",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -6218,7 +6218,7 @@
 "version": 2
 },
 "Zc1Ah1voqUITcGKL": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "85",
 "lights": [
@@ -6435,7 +6435,7 @@
 "version": 2
 },
 "b2uhdPybzbaOqg6b": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "86",
 "lights": [
@@ -6454,7 +6454,7 @@
 "version": 2
 },
 "N-4y5-ozAL4tsipw": {
-"name": "Pink Anosechi",
+"name": "Pink Blossoms",
 "type": "GroupScene",
 "group": "94",
 "lights": [
@@ -6509,7 +6509,7 @@
 "version": 2
 },
 "IoSCohRYNGNTPM2t": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "92",
 "lights": [
@@ -6784,7 +6784,7 @@
 "version": 2
 },
 "coPAgftbczBghTRc": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "89",
 "lights": [
@@ -6880,7 +6880,7 @@
 "version": 2
 },
 "sTjUq8q0WYuVHX7Q": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "84",
 "lights": [
@@ -7154,7 +7154,7 @@
 "version": 2
 },
 "RVuelv9qsQtPPHDy": {
-"name": "Tuizo Reds",
+"name": "Ember Reds",
 "type": "GroupScene",
 "group": "94",
 "lights": [
@@ -17082,7 +17082,7 @@
 "reachable": true,
 "pending": []
 },
-"name": "Hcenu Fgiezus Dimmer",
+"name": "Upper Library Dimmer",
 "type": "ZLLSwitch",
 "modelid": "RWL022",
 "manufacturername": "Signify Netherlands B.V.",
@@ -17646,7 +17646,7 @@
 ],
 "pending": []
 },
-"name": "Fgiezus Switch",
+"name": "Library Switch",
 "type": "ZLLSwitch",
 "modelid": "RDM001",
 "manufacturername": "Signify Netherlands B.V.",
@@ -18872,8 +18872,8 @@
 ]
 },
 "19701": {
-"name": "Hcenu Fgiezus Dimmer",
-"description": "Resources of Hcenu Fgiezus Dimmer",
+"name": "Upper Library Dimmer",
+"description": "Resources of Upper Library Dimmer",
 "type": "Link",
 "classid": 10011,
 "owner": "key:193f0277",
@@ -19107,8 +19107,8 @@
 ]
 },
 "51": {
-"name": "Fgiezus Switch",
-"description": "Resources of Fgiezus Switch",
+"name": "Library Switch",
+"description": "Resources of Library Switch",
 "type": "Link",
 "classid": 10120,
 "owner": "key:193f0277",

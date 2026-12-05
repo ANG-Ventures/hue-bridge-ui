@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from hue_bridge_ui.web.app import RO_TEXT
+from hue_bridge_ui.web.app import DEMO_TEXT
 from tests.web.test_programmer import _text
 from tests.web.test_web import Served, serve_offline
 
@@ -97,4 +97,4 @@ def test_no_page_shows_a_phase_number(served: Served) -> None:
         t = _text(served.get(p).text)
         assert not re.search(r"\bPhase \d", t), p
     t = served.get("/automations?bridge=backyard").text
-    assert RO_TEXT in t and "only on the Middle bridge" not in t  # the one read-only sentence
+    assert DEMO_TEXT in t and "only on the Middle bridge" not in t  # offline: the one demo sentence

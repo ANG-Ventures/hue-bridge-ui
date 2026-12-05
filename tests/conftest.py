@@ -124,6 +124,40 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
         session.exitstatus = pytest.ExitCode.TESTS_FAILED
 
 
+# ---------------------------------------------------------------- browser tests must run in CI
+# The `*_browser.py` files skip where Playwright or its Chromium is missing. CI sets
+# HUE_BRIDGE_UI_REQUIRE_BROWSER=1, and there such a skip is a failure: a runner without a browser goes red,
+# never green with the browser tests quietly not run. Other skips in those files are left alone.
+
+def _no_browser_skip(nodeid: str, rep: pytest.TestReport | pytest.CollectReport) -> bool:
+    if os.environ.get("HUE_BRIDGE_UI_REQUIRE_BROWSER") != "1" or not rep.skipped or hasattr(rep, "wasxfail"):
+        return False
+    if not nodeid.split("::")[0].endswith("_browser.py"):
+        return False
+    reason = str(rep.longrepr[2] if isinstance(rep.longrepr, tuple) else rep.longrepr).lower()
+    return "playwright" in reason or "chromium" in reason
+
+
+def _fail_it(rep: pytest.TestReport | pytest.CollectReport) -> None:
+    reason = rep.longrepr[2] if isinstance(rep.longrepr, tuple) else rep.longrepr
+    rep.outcome = "failed"
+    rep.longrepr = f"HUE_BRIDGE_UI_REQUIRE_BROWSER=1: a browser test may not skip here ({reason})"
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_make_collect_report(collector: pytest.Collector) -> Iterator[None]:
+    rep = (yield).get_result()
+    if _no_browser_skip(rep.nodeid, rep):
+        _fail_it(rep)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> Iterator[None]:
+    rep = (yield).get_result()
+    if _no_browser_skip(item.nodeid, rep):
+        _fail_it(rep)
+
+
 def live_tag(fb: Any, cls: Any, rid: str) -> str | None:
     """The ownership tag the fake bridge's resource carries now: the `expect_tag` a test passes when it
     writes one of OUR resources (`Op.expect_tag` is required on modify/delete)."""

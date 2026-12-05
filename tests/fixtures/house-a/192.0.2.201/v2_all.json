@@ -1529,14 +1529,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "FY XL Taha 3",
+    "name": "FY XL Fern 3",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1570,14 +1570,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "FY XL Taha 2",
+    "name": "FY XL Fern 2",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -1618,7 +1618,7 @@
     "hardware_platform_type": "100b-122"
    },
    "metadata": {
-    "name": "Living Room Ifk Lights",
+    "name": "Living Room Bar Lights",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -1668,7 +1668,7 @@
     "hardware_platform_type": "100b-119"
    },
    "metadata": {
-    "name": "Fgiezus Ifk Dimmer",
+    "name": "Library Bar Dimmer",
     "archetype": "unknown_archetype"
    },
    "services": [
@@ -1716,7 +1716,7 @@
     "hardware_platform_type": "100b-119"
    },
    "metadata": {
-    "name": "Sam's Room Ifk Dimmer",
+    "name": "Sam's Room Bar Dimmer",
     "archetype": "unknown_archetype"
    },
    "services": [
@@ -1863,7 +1863,7 @@
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "Dgifulio Segsign",
+    "name": "Entryway Pendant",
     "archetype": "wall_lantern"
    },
    "identify": {},
@@ -1904,7 +1904,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Hall Niper Ogfuln",
+    "name": "Hall Fairy Lights",
     "archetype": "plug"
    },
    "identify": {},
@@ -1937,7 +1937,7 @@
     "hardware_platform_type": "100b-11b"
    },
    "metadata": {
-    "name": "Dgifulio Sensor",
+    "name": "Entryway Sensor",
     "archetype": "unknown_archetype"
    },
    "identify": {},
@@ -2109,7 +2109,7 @@
     "hardware_platform_type": "100b-122"
    },
    "metadata": {
-    "name": "Dotvz & Dgifulio Switch",
+    "name": "Patio & Entryway Switch",
     "archetype": "unknown_archetype"
    },
    "device_mode": {
@@ -2159,7 +2159,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Fin Light",
+    "name": "Orb Light",
     "archetype": "plug"
    },
    "identify": {},
@@ -2185,14 +2185,14 @@
    "product_data": {
     "model_id": "1746230V7",
     "manufacturer_name": "Signify Netherlands B.V.",
-    "product_name": "Hue Taha XL outdoor spot",
+    "product_name": "Hue Fern XL outdoor spot",
     "product_archetype": "ground_spot",
     "certified": true,
     "software_version": "1.163.1",
     "hardware_platform_type": "100b-11f"
    },
    "metadata": {
-    "name": "FY XL Taha 1",
+    "name": "FY XL Fern 1",
     "archetype": "ground_spot"
    },
    "identify": {},
@@ -2383,7 +2383,7 @@
     "hardware_platform_type": "100b-119"
    },
    "metadata": {
-    "name": "Living Room Ifk Dimmer",
+    "name": "Living Room Bar Dimmer",
     "archetype": "unknown_archetype"
    },
    "services": [
@@ -2612,7 +2612,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Higejbito",
+    "name": "Sculpture",
     "archetype": "plug"
    },
    "identify": {},
@@ -2727,7 +2727,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Sam's Vuze Lamp",
+    "name": "Sam's Desk Lamp",
     "archetype": "plug"
    },
    "identify": {},
@@ -2760,7 +2760,7 @@
     "hardware_platform_type": "100b-11b"
    },
    "metadata": {
-    "name": "Dotvz Sensor",
+    "name": "Patio Sensor",
     "archetype": "unknown_archetype"
    },
    "identify": {},
@@ -2858,7 +2858,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Kitchen Nuraa Lide Light",
+    "name": "Kitchen Floor Glow Light",
     "archetype": "plug"
    },
    "identify": {},
@@ -2891,7 +2891,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "ZavaFioj - Door Plug",
+    "name": "Hexagons - Door Plug",
     "archetype": "plug"
    },
    "identify": {},
@@ -2924,7 +2924,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "Shelf Ifk",
+    "name": "Shelf Bar",
     "archetype": "plug"
    },
    "identify": {},
@@ -2957,7 +2957,7 @@
     "hardware_platform_type": "100b-11a"
    },
    "metadata": {
-    "name": "ZavaFioj - Wall Plug",
+    "name": "Hexagons - Wall Plug",
     "archetype": "plug"
    },
    "identify": {},
@@ -3031,7 +3031,7 @@
     "hardware_platform_type": "100b-114"
    },
    "metadata": {
-    "name": "Dotvz Light",
+    "name": "Patio Light",
     "archetype": "flood_bulb"
    },
    "identify": {},
@@ -4982,7 +4982,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Sam's Vuze Lamp",
+    "name": "Sam's Desk Lamp",
     "archetype": "plug",
     "function": "functional"
    },
@@ -5023,7 +5023,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Higejbito",
+    "name": "Sculpture",
     "archetype": "plug",
     "function": "functional"
    },
@@ -5064,7 +5064,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Dotvz Light",
+    "name": "Patio Light",
     "archetype": "flood_bulb",
     "function": "mixed"
    },
@@ -5273,7 +5273,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Outside Garage Segsign",
+    "name": "Outside Garage Pendant",
     "archetype": "wall_lantern",
     "function": "functional"
    },
@@ -5609,7 +5609,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Fin Light",
+    "name": "Orb Light",
     "archetype": "plug",
     "function": "functional"
    },
@@ -5694,7 +5694,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Hallway Niper Ogfuln",
+    "name": "Hallway Fairy Lights",
     "archetype": "plug",
     "function": "functional"
    },
@@ -6071,7 +6071,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "FY XL Taha 3",
+    "name": "FY XL Fern 3",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -6239,7 +6239,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Shelf Ifk Lights",
+    "name": "Shelf Bar Lights",
     "archetype": "plug",
     "function": "functional"
    },
@@ -6280,7 +6280,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "ZavaFioj - Door Plug",
+    "name": "Hexagons - Door Plug",
     "archetype": "plug",
     "function": "functional"
    },
@@ -6321,7 +6321,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "FY XL Taha 1",
+    "name": "FY XL Fern 1",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -6910,7 +6910,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "Kitchen Nuraa Lide Light",
+    "name": "Kitchen Floor Glow Light",
     "archetype": "plug",
     "function": "functional"
    },
@@ -6995,7 +6995,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "FY XL Taha 2",
+    "name": "FY XL Fern 2",
     "archetype": "ground_spot",
     "function": "decorative"
    },
@@ -7292,7 +7292,7 @@
     "rtype": "device"
    },
    "metadata": {
-    "name": "ZavaFioj - Wall Plug",
+    "name": "Hexagons - Wall Plug",
     "archetype": "plug",
     "function": "functional"
    },
@@ -7776,7 +7776,7 @@
     }
    ],
    "metadata": {
-    "name": "Fgiezus Ifk",
+    "name": "Library Bar",
     "archetype": "living_room"
    },
    "type": "room"
@@ -7833,7 +7833,7 @@
     }
    ],
    "metadata": {
-    "name": "Living Room Ifk",
+    "name": "Living Room Bar",
     "archetype": "nursery"
    },
    "type": "room"
@@ -7887,7 +7887,7 @@
     }
    ],
    "metadata": {
-    "name": "Dotvz & Dgifulio",
+    "name": "Patio & Entryway",
     "archetype": "balcony"
    },
    "type": "room"
@@ -8065,7 +8065,7 @@
     }
    ],
    "metadata": {
-    "name": "Sam's Room Ifk & Signs",
+    "name": "Sam's Room Bar & Signs",
     "archetype": "studio"
    },
    "type": "room"
@@ -8117,7 +8117,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB550^^"
    },
    "group": {
@@ -9052,7 +9052,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Nzuhohojg",
+    "name": "Fireworks",
     "image": {
      "rid": "63d50cd6-5909-4f7b-8810-137d08f57c54",
      "rtype": "public_image"
@@ -9943,7 +9943,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB560^^"
    },
    "group": {
@@ -10333,7 +10333,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB530^^"
    },
    "group": {
@@ -10512,7 +10512,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Kapposineef",
+    "name": "Celebration",
     "image": {
      "rid": "a235fd77-25e7-450a-979a-42dbaee82a5d",
      "rtype": "public_image"
@@ -10713,7 +10713,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Kapposineef",
+    "name": "Celebration",
     "image": {
      "rid": "a235fd77-25e7-450a-979a-42dbaee82a5d",
      "rtype": "public_image"
@@ -11295,7 +11295,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB520^^"
    },
    "group": {
@@ -12126,7 +12126,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Pink Anosechi",
+    "name": "Pink Blossoms",
     "appdata": "E0B3E08F_AB5B0^^"
    },
    "group": {
@@ -12735,7 +12735,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Zohoho pink",
+    "name": "Sorbet pink",
     "image": {
      "rid": "b037f15f-f7e4-46ab-b624-45ba2886c127",
      "rtype": "public_image"
@@ -12982,7 +12982,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Tuizo Reds",
+    "name": "Ember Reds",
     "appdata": "CDBBF7FB_AB5B0^^"
    },
    "group": {
@@ -13133,7 +13133,7 @@
    },
    "recall": {},
    "metadata": {
-    "name": "Nzuhohojg",
+    "name": "Fireworks",
     "image": {
      "rid": "63d50cd6-5909-4f7b-8810-137d08f57c54",
      "rtype": "public_image"
@@ -13197,7 +13197,7 @@
    ],
    "recall": {},
    "metadata": {
-    "name": "Hubmos Purples",
+    "name": "Hushed Purples",
     "appdata": "E52C2E6E_AB550^^"
    },
    "group": {
@@ -14397,7 +14397,7 @@
     }
    ],
    "metadata": {
-    "name": "Shelf Ifk",
+    "name": "Shelf Bar",
     "archetype": "man_cave"
    },
    "type": "zone"
@@ -14426,7 +14426,7 @@
     }
    ],
    "metadata": {
-    "name": "Sam's Room Ifk",
+    "name": "Sam's Room Bar",
     "archetype": "studio"
    },
    "type": "zone"

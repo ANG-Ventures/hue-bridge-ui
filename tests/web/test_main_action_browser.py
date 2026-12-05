@@ -24,8 +24,8 @@ PREVIEW = "button[formaction$='/plan']"
 SAVE = "#sceneform [data-act=save]"
 PROGRAM = "a.cta[href^='/program/']"
 CASES = [
-    ("/program/middle/62", PREVIEW, "Preview the install"),  # Sam's Room Ifk Dimmer
-    ("/program/middle/9", PREVIEW, "Preview the install"),  # Dgifulio Sensor
+    ("/program/middle/62", PREVIEW, "Preview the install"),  # Sam's Room Bar Dimmer
+    ("/program/middle/9", PREVIEW, "Preview the install"),  # Entryway Sensor
     ("/scenes/new?room=front/81&mode=palette", SAVE, "Save to Kitchen and Living Room"),  # 9 lights
     ("/scenes/new?room=front/91&mode=palette", SAVE, "Save to Front & Middle Lodge"),  # 24 lights
     ("/devices/middle/dimmer/62", PROGRAM, "Program this dimmer switch"),
@@ -91,7 +91,7 @@ def test_long_summary_scrolls_in_the_bar_instead_of_being_cut(browser: Any) -> N
     """A summary longer than the bar's three lines stays readable (it scrolls), never clipped."""
     pg = browser("/program/middle/62", 390, 844)
     got = pg.evaluate("""() => { const t = document.querySelector('.actbar [data-f=summary]');
-      t.textContent = 'On: tap recalls Evening in Living Room Ifk. '.repeat(12);
+      t.textContent = 'On: tap recalls Evening in Living Room Bar. '.repeat(12);
       const end = t.scrollHeight - t.clientHeight; t.scrollTop = end;
       return {over: end, top: t.scrollTop, oy: getComputedStyle(t).overflowY, bar: document.querySelector('.actbar').getBoundingClientRect().height}; }""")
     assert got["over"] > 0 and got["oy"] == "auto" and got["top"] >= got["over"] - 1 and got["bar"] < 160, got
