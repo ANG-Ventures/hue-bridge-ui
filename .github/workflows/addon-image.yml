@@ -1,0 +1,92 @@
+name: Add-on images
+
+# Builds the Home Assistant add-on image (ha-addon/) for amd64 and aarch64 from the commit a published release
+# names (github.sha: the commit the tag pointed at when the release was published) and pushes
+# ghcr.io/ang-ventures/hue-bridge-ui-<arch>:<version>, the `image:` ha-addon/config.yaml names.
+# Each architecture builds on its own native runner: python-mbedtls has no aarch64 wheel and compiles from source,
+# which took 36 minutes under emulation; ubuntu-24.04-arm (GitHub's arm64 runner, free for public repositories)
+# compiles it natively, so no QEMU is involved.
+# The image is two builds: the Compose image (./Dockerfile), then ha-addon/Dockerfile on top of it.
+# A tag moved after publishing cannot change what is built: the job checks out github.sha, never the tag name, and
+# fails when the tag no longer points at that commit (a re-run after a moved tag fails the same way).
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: addon-images-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: image (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: The tag still names the release commit
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          # the commit the tag points at now (^{} peels an annotated tag; a lightweight tag has no peeled line)
+          tagged=$(git ls-remote origin "refs/tags/$TAG^{}" | cut -f1)
+          [[ -n $tagged ]] || tagged=$(git ls-remote origin "refs/tags/$TAG" | cut -f1)
+          echo "release commit=$GITHUB_SHA checked out=$head tag $TAG=$tagged"
+          [[ $head == "$GITHUB_SHA" && $tagged == "$GITHUB_SHA" ]] \
+            || { echo "::error::tag $TAG is not the commit this release was published at; nothing is built"; exit 1; }
+      - name: Version (tag = pyproject = ha-addon/config.yaml)
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          py=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)
+          addon=$(sed -n 's/^version: "\(.*\)"$/\1/p' ha-addon/config.yaml)
+          echo "tag=$TAG pyproject=$py config.yaml=$addon"
+          [[ -n $py && "${TAG#v}" == "$py" && "$addon" == "$py" ]] || { echo "::error::versions differ"; exit 1; }
+          echo "version=$py" >> "$GITHUB_OUTPUT"
+      - name: Build
+        env:
+          ARCH: ${{ matrix.arch }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SOURCE: https://github.com/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/hue-bridge-ui-$ARCH:$VERSION"
+          docker build --pull -t hue-bridge-ui:base .
+          docker build -t "$image" \
+            --build-arg BUILD_FROM=hue-bridge-ui:base \
+            --label "io.hass.type=addon" --label "io.hass.arch=$ARCH" --label "io.hass.version=$VERSION" \
+            --label "org.opencontainers.image.source=$SOURCE" --label "org.opencontainers.image.version=$VERSION" \
+            ha-addon
+          # the image starts and imports on this architecture
+          docker run --rm --entrypoint python "$image" -c "import platform, mbedtls.tls, hue_bridge_ui; print(platform.machine(), 'ok')"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker logout ghcr.io

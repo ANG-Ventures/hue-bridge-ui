@@ -4,14 +4,14 @@
 {% block body %}
 <section>
   <div class="hgroup"><div><h2>Programs</h2><div class="sub">What Hue Bridge UI has installed on {{ b.name }}, each with its receipt. Every device's own programmer is under Switches.</div></div>
-    <nav class="seg" aria-label="Bridge">{% for x in house.bridges %}<a href="/automations?bridge={{ x.slug }}" class="{{ 'on' if x.id == b.id }}">{{ x.cue }}</a>{% endfor %}</nav></div>
+    <nav class="seg" aria-label="Bridge">{% for x in house.bridges %}<a href="{{ base() }}/automations?bridge={{ x.slug }}" class="{{ 'on' if x.id == b.id }}">{{ x.cue }}</a>{% endfor %}</nav></div>
   {%- if not writable_prog %}<div class="soon" role="note"><i></i><div><b>{{ "No bridge" if demo else "Read-only" }}</b><span>{{ RO_TEXT }} {{ b.name }} shows what other apps run, never edited.</span></div></div>
   {%- elif gated %}<div class="soon" role="note"><i></i><div><b>Installing is switched off for now</b><span>Previews work; installs open after the automation-core hardening lands. Uninstall stays available.</span></div></div>{% endif %}
   <div class="section rlist">
-  {%- for r in installed %}<a class="ritem" href="/automations/{{ b.slug }}/receipt/{{ r.id }}"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }}</span></a>
+  {%- for r in installed %}<a class="ritem" href="{{ base() }}/automations/{{ b.slug }}/receipt/{{ r.id }}"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }}</span></a>
   {%- else %}<p class="hint">No program installed by Hue Bridge UI on {{ b.name }}.</p>{% endfor %}
   </div>
-  <div class="section"><a class="cta" href="/automations/{{ b.slug }}/source"><div><b>Generic editor</b><span>Write any automation the model can express as JSON, compile it against {{ b.name }} and preview the plan</span></div>{{ ui.icon("chev") }}</a></div>
-  <div class="section"><a class="cta" href="/switches"><div><b>Program a switch or sensor</b><span>Dimmers, wall modules, tap dials and motion sensors, drawn as the hardware</span></div>{{ ui.icon("chev") }}</a></div>
+  <div class="section"><a class="cta" href="{{ base() }}/automations/{{ b.slug }}/source"><div><b>Generic editor</b><span>Write any automation the model can express as JSON, compile it against {{ b.name }} and preview the plan</span></div>{{ ui.icon("chev") }}</a></div>
+  <div class="section"><a class="cta" href="{{ base() }}/switches"><div><b>Program a switch or sensor</b><span>Dimmers, wall modules, tap dials and motion sensors, drawn as the hardware</span></div>{{ ui.icon("chev") }}</a></div>
 </section>
 {% endblock %}

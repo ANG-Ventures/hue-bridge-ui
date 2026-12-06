@@ -29,6 +29,7 @@ from hue_bridge_ui.core.tag import tag_of
 from hue_bridge_ui.model.automation import (Automation, Behavior, Button, Cycle, DarkIs, GroupIs, Presence, RecallScene,
                                      Rotary, SetGroup, StepGroup, TimeWindow, Toggle, Wait, from_json, to_json)
 from hue_bridge_ui.model.automation import FlagIs, GroupPower, SetFlag, Virtual
+from hue_bridge_ui.model.automation import Dark, EnableSensor, Gesture, SetLight
 from hue_bridge_ui.web import programs as prog
 from hue_bridge_ui.web.app import CSRF_HEADER, DEMO_TEXT, PRINCIPAL_HEADER, RO_TEXT, SECRET_HEADER, create_app
 from tests._fixtures import DEV_BRIDGE
@@ -58,14 +59,17 @@ def _csrf(served: Served) -> str:
     return html.unescape(m.group(1))
 
 
-def _post_src(served: Served, text: str, bridge: str = "middle", csrf: str | None = None) -> Any:
-    """Submit the generic editor as the browser does: a same-origin form POST, source in the body."""
+def _post_src(served: Served, text: str, bridge: str = "middle", csrf: str | None = None,
+              headers: dict[str, str] | None = None) -> Any:
+    """Submit the generic editor as the browser does: a same-origin form POST, source in the body.
+    `headers` replaces the default request headers whole (to send another Origin / Sec-Fetch-Site)."""
     c = served.http
     url = f"http://ui.example/automations/{bridge}/source"
     tok = _csrf(served) if csrf is None else csrf
-    return c.post(url, content=urlencode({"csrf": tok, "src": text}), headers={
-        "host": "ui.example", SECRET_HEADER: served.secret, PRINCIPAL_HEADER: "ace", "origin": "https://ui.example",
-        "content-type": "application/x-www-form-urlencoded"})
+    if headers is None:
+        headers = {"host": "ui.example", SECRET_HEADER: served.secret, PRINCIPAL_HEADER: "ace",
+                   "origin": "https://ui.example", "content-type": "application/x-www-form-urlencoded"}
+    return c.post(url, content=urlencode({"csrf": tok, "src": text}), headers=headers)
 
 
 # =============================================================== pure: slots / form -> source / words
@@ -389,6 +393,35 @@ def test_editor_post_needs_the_form_csrf(served: Served) -> None:
         "host": "ui.example", SECRET_HEADER: served.secret, PRINCIPAL_HEADER: "ace", "origin": "https://ui.example",
         "content-type": "application/x-www-form-urlencoded"})
     assert r2.status_code == 413
+
+
+# Referrer-Policy no-referrer: a browser's NATIVE form POST (the editor's preview, the plan page's "open it in the
+# generic editor") carries `Origin: null`, even to its own origin. Measured in Chromium 148 behind the Caddy front
+# door: Origin null + Sec-Fetch-Site same-origin, refused 403 cross_origin before this row set.
+@pytest.mark.parametrize(("origin", "fetch_site", "status"), [
+    ("null", "same-origin", 200),               # the browser's own form: accepted
+    ("null", "same-site", 403),                 # another port / subdomain of this site: not this origin
+    ("null", "cross-site", 403),                # a foreign page's form (Caddy rewrites its Origin to null)
+    ("null", None, 403),                        # no Sec-Fetch-Site to vouch for the null
+    ("https://evil.example", "same-origin", 403),  # a real foreign Origin is never overridden
+    (None, None, 403),                          # neither header
+    (None, "same-origin", 403),                 # Sec-Fetch-Site alone does not stand in for a missing Origin
+])
+def test_editor_post_null_origin_needs_sec_fetch_site_same_origin(served: Served, origin: str | None,
+                                                                  fetch_site: str | None, status: int) -> None:
+    headers = {"host": "ui.example", SECRET_HEADER: served.secret, PRINCIPAL_HEADER: "ace",
+               "content-type": "application/x-www-form-urlencoded"}
+    if origin is not None:
+        headers["origin"] = origin
+    if fetch_site is not None:
+        headers["sec-fetch-site"] = fetch_site
+    good = json.dumps(to_json(_src()))
+    r = _post_src(served, good, headers=headers)
+    assert r.status_code == status, r.text
+    if status == 403:
+        assert r.json()["reason"] == "cross_origin"
+    else:
+        assert "Refused · CAPACITY" in _text(r.text)  # the preview ran (offline: no free counts, said in words)
 
 
 @pytest.mark.parametrize("path", ["/automations/middle/source", f"/program/middle/{DIMMER}",
@@ -755,6 +788,43 @@ def test_generic_editor_compiles_and_refuses_in_words(served: Served) -> None:
         .programs[0].actions[0],)),))))  # type: ignore[union-attr]
     t4 = _text(_post_src(served, sched).text)
     assert "Refused · SCHEDULE_OP" in t4 and "never authors schedules" in t4
+
+
+def test_previewing_the_editors_own_example_is_an_in_page_error(served: Served) -> None:
+    """The example's SENSOR_ID / GROUP_ID placeholders come back as the editor's in-page refusal, never a 500."""
+    from hue_bridge_ui.web.app import _EXAMPLE
+    resp = _post_src(served, json.dumps(_EXAMPLE, indent=1))
+    t = _text(resp.text)
+    assert resp.status_code == 200, t[:300]
+    assert "Refused · MISSING" in t and "program 1: bad decimal id 'SENSOR_ID'" in t and "rules to create" not in t
+
+
+_PH = "PLACEHOLDER_ID"
+
+
+@pytest.mark.parametrize("auto", [
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (SetGroup(_PH, on=True),)),)),  # the example's GROUP_ID
+    Automation("p", "P", (Behavior(Button(_PH, 1, Gesture.hold), (SetGroup("82", on=True),)),)),
+    Automation("p", "P", (Behavior(Rotary(_PH), (SetGroup("82", on=True),)),)),
+    Automation("p", "P", (Behavior(Presence(_PH), (SetGroup("82", on=True),)),)),
+    Automation("p", "P", (Behavior(Dark(_PH), (SetGroup("82", on=True),)),)),
+    Automation("p", "P", (Behavior(GroupPower(_PH), (SetGroup("82", on=True),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (SetGroup("82", on=True),), (GroupIs(_PH, True),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (SetGroup("82", on=True),)),), (DarkIs(_PH, True),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (RecallScene(_PH, "abcdefghijklmno"),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (RecallScene("82", _PH),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (SetLight(_PH, on=True),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (Toggle(_PH),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (StepGroup(_PH, bri_inc=10),)),)),
+    Automation("p", "P", (Behavior(Button(DIMMER, 1), (EnableSensor(_PH, True),)),)),
+], ids=["set_group", "button_hold", "rotary", "presence", "dark", "group_power", "group_is", "dark_is",
+        "recall_group", "recall_scene", "set_light", "toggle", "step_group", "enable_sensor"])
+def test_a_placeholder_id_anywhere_is_refused_in_page(served: Served, auto: Automation) -> None:
+    """Every id kind with an id no bridge has: the editor's refusal (200, the id named), never a 500."""
+    resp = _post_src(served, json.dumps(to_json(auto)))
+    t = _text(resp.text)
+    assert resp.status_code == 200, t[:300]
+    assert ("Refused · " in t or "Not a valid automation" in t) and _PH in t.split("Compile and preview", 1)[1], t
 
 
 @pytest.mark.parametrize("path", ["/program/middle/9999/plan", "/automations/nowhere/source",

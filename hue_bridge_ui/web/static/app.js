@@ -15,6 +15,9 @@
   const FX_LOCK = "An effect is driving this light. Stop the effect first (Effects · Running); nothing was sent.";
   const L = new Map(); // "BID/ID" -> {on, bri, rgb:[r,g,b]}
   let csrf = null;
+  // the path prefix the app is served under (add-on mode: Home Assistant's `/api/hassio_ingress/<token>`, else "");
+  // every URL this file builds is prefixed with it
+  const BASE = document.body.dataset.base || "";
 
   // ------------------------------------------------------------------ colour (same maths as hue_bridge_ui/web/colour.py)
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -159,7 +162,7 @@
   function listen() {
     if (!document.body.dataset.events || !document.querySelector("[data-ls]")) return; // offline: no stream
     let es;
-    try { es = new EventSource("/api/events"); } catch (e) { return; }
+    try { es = new EventSource(BASE + "/api/events"); } catch (e) { return; }
     es.addEventListener("lights", ev => { try { onFrames(JSON.parse(ev.data)); } catch (e) { /* a bad frame is dropped */ } });
     es.onerror = () => { document.body.classList.add("sse-down"); };
     es.onopen = () => { document.body.classList.remove("sse-down"); };
@@ -168,14 +171,14 @@
   // ------------------------------------------------------------------ writes
   async function token() {
     if (csrf) return csrf;
-    const r = await fetch("/api/csrf", { credentials: "same-origin" });
+    const r = await fetch(BASE + "/api/csrf", { credentials: "same-origin" });
     if (!r.ok) throw new Error("no write routes on this server");
     csrf = (await r.json()).csrf;
     return csrf;
   }
   async function post(path, body) {
     const t = await token();
-    const r = await fetch(path, { method: "POST", credentials: "same-origin",
+    const r = await fetch(BASE + path, { method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-Hue-Bridge-UI-CSRF": t }, body: JSON.stringify(body || {}) });
     let j = null; try { j = await r.json(); } catch (e) { j = null; }
     if (!r.ok) { const err = new Error((j && (j.reason || j.detail)) || `HTTP ${r.status}`); err.info = j; err.status = r.status; throw err; }
@@ -445,7 +448,7 @@
   });
 
   // ------------------------------------------------------------------ scene creator / editor
-  const editHref = id => `/scenes/${document.getElementById("sceneform").dataset.slug}/${id}/edit`;
+  const editHref = id => `${BASE}/scenes/${document.getElementById("sceneform").dataset.slug}/${id}/edit`;
   function sceneEditor(form) {
     const cards = [...form.querySelectorAll(".swt[data-draft]")];
     const drafts = cards.map(c => JSON.parse(c.dataset.draft));
@@ -649,7 +652,7 @@
           // the page stays and says so; the scene is gone, so nothing on it takes a write any more
           sheet.hidden = true; form.dataset.gone = "1";
           form.querySelectorAll("[data-act=save],[data-act=try],[data-act=dup],[data-act=delsheet]").forEach(b => { b.disabled = true; });
-          linkNote(form, `Deleted ${sf.dataset.name}.`, "ok", sf.dataset.back, sf.dataset.back === "/scenes" ? "Back to Scenes" : "Back to the room");
+          linkNote(form, `Deleted ${sf.dataset.name}.`, "ok", sf.dataset.back, sf.dataset.back === BASE + "/scenes" ? "Back to Scenes" : "Back to the room");
           toast(`Deleted ${sf.dataset.name}`);
           const back = form.querySelector(".wnote a"); if (back) back.focus();
         } catch (e) {
@@ -749,12 +752,12 @@
         const ackIds = ack && ack.checked ? ack.value.split(",").filter(Boolean) : [];
         const j = await post(`/api/write/program/${inf.dataset.b}/install`, { source: src, digest: inf.dataset.digest, ack_conflicts: ackIds });
         const rec = j.receipt;
-        linkNote(inf, "Installed.", "ok", `/automations/${inf.dataset.slug}/receipt/${rec.receipt_id}`, "See the receipt");
+        linkNote(inf, "Installed.", "ok", `${BASE}/automations/${inf.dataset.slug}/receipt/${rec.receipt_id}`, "See the receipt");
         record(rec, "Installed program");
         toast("Installed", async () => {
           try {
             await post(`/api/write/program/${rec.bridge_id}/uninstall/${rec.receipt_id}`);
-            linkNote(inf, "Undone: the program was uninstalled.", "ok", `/automations/${inf.dataset.slug}/receipt/${rec.receipt_id}`, "See the receipt");
+            linkNote(inf, "Undone: the program was uninstalled.", "ok", `${BASE}/automations/${inf.dataset.slug}/receipt/${rec.receipt_id}`, "See the receipt");
             installing = false; if (btn) btn.disabled = false;  // uninstalled: this plan can be installed again
             toast("Undone: program uninstalled");
           } catch (e) { toast(`Undo refused: ${(e.info && (e.info.detail || e.info.reason)) || e.message}`); }
@@ -769,7 +772,7 @@
       note(unf, "Uninstalling…", "wait");
       try {
         const j = await post(`/api/write/program/${unf.dataset.b}/uninstall/${unf.dataset.rid}`);
-        linkNote(unf, "Uninstalled.", "ok", `/automations/${unf.dataset.slug}/receipt/${j.receipt.receipt_id}`, "See the receipt");
+        linkNote(unf, "Uninstalled.", "ok", `${BASE}/automations/${unf.dataset.slug}/receipt/${j.receipt.receipt_id}`, "See the receipt");
         done(j.receipt, "Uninstalled program");
       } catch (e) { note(unf, progWhy(e), "bad"); }
     });
@@ -1051,7 +1054,7 @@
         const pr = document.createElement("span"); pr.className = "pr";
         const n = spec.steps.length;
         pr.appendChild(document.createTextNode(`${n} steps · ${Math.round(spec.dwell_s * 10) / 10} s each · uses ${n + 1} rules · `));
-        const a = document.createElement("a"); a.href = `/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`; a.textContent = "receipt";
+        const a = document.createElement("a"); a.href = `${BASE}/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`; a.textContent = "receipt";
         pr.appendChild(a); info.appendChild(pr); row.appendChild(info);
         const acts = document.createElement("div"); acts.className = "fxacts";
         for (const [fx, label, cls] of [["seqstart", "Start", "pbtn pri"], ["uninstall", "Uninstall", "pbtn danger"]]) {
@@ -1085,7 +1088,7 @@
           const row = seqRow(rec, name, spec);
           if (seqList) { seqList.prepend(row); wireRow(row); seqEmpty(); }
           steps.length = 0; draw();
-          linkNote(sb, `Installed ${name}.`, "ok", `/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`, "See the receipt");
+          linkNote(sb, `Installed ${name}.`, "ok", `${BASE}/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`, "See the receipt");
           toast("Installed sequence", async () => {
             try {
               await post(`/api/write/effects/sequence/${rec.bridge_id}/${rec.receipt_id}/uninstall`);
@@ -1124,7 +1127,7 @@
     const ask = async () => {
       if (row.dataset.op !== opId || !row.isConnected) return;  // stopped, undone or uninstalled here meanwhile
       try {
-        const r = await fetch(`/api/effects/sequences/${b}`, { credentials: "same-origin" });
+        const r = await fetch(`${BASE}/api/effects/sequences/${b}`, { credentials: "same-origin" });
         const j = r.ok ? await r.json() : null;
         const me = j && (j.sequences || []).find(q => q.receipt_id === row.dataset.rid);
         if (j) fxCount(j.fx_n);
@@ -1181,7 +1184,7 @@
           delete row.dataset.op;
           const mark = row.querySelector(":scope > div:first-child > .fxstate"); if (mark) mark.remove();
           row.querySelector(".fxacts").remove(); row.classList.add("gone");
-          linkNote(row, "Uninstalled.", "ok", `/automations/${b}/receipt/${rec.receipt_id}`, "See the receipt");
+          linkNote(row, "Uninstalled.", "ok", `${BASE}/automations/${b}/receipt/${rec.receipt_id}`, "See the receipt");
           toast("Uninstalled sequence");
           return;
         }
@@ -1241,11 +1244,66 @@
     run();
   }
 
+  // ------------------------------------------------------------------ pair a bridge (add-on mode, /pair)
+  // One background job on the server: the page posts the address, then polls /api/pair each second for the
+  // countdown and the result, shown in place. After a pairing the server restarts itself; /health answering with
+  // another started_at means the new process (with the bridge) is up, and only then the page loads Home.
+  function pairPage(f) {
+    const btn = f.querySelector("button[type=submit]"), input = f.querySelector("input[name=address]");
+    const n = f.querySelector(".wnote");
+    let boot = null, back = false;
+    const say = (text, kind) => { n.textContent = text; n.hidden = !text; n.className = "wnote" + (kind ? " " + kind : ""); };
+    const busy = on => { btn.disabled = on; input.disabled = on; };
+    async function comeBack() {
+      back = true;
+      try {
+        const r = await fetch(BASE + "/health", { credentials: "same-origin", cache: "no-store" });
+        if (r.ok) { const h = await r.json(); if (h.started_at && h.started_at !== boot) { location.assign(BASE + "/"); return; } }
+      } catch (e) { /* the server is restarting */ }
+      setTimeout(comeBack, 1000);
+    }
+    function show(s) {  // true while the job runs (keep polling)
+      if (boot === null) boot = s.started_at;
+      else if (s.started_at !== boot) { location.assign(BASE + "/"); return false; }  // restarted between two polls
+      const who = s.bridge || "the bridge";
+      if (s.state === "checking") { busy(true); say(`Looking for a bridge at ${s.address} ...`); return true; }
+      if (s.state === "waiting") { busy(true); say(`Press the round link button on ${who} now. ${s.left_s} s left.`, "ok"); return true; }
+      if (s.state === "restarting") {
+        busy(true); say(`${who} is paired. Hue Bridge UI is restarting; this page opens your house when it is back.`, "ok");
+        if (!back) comeBack();
+        return false;
+      }
+      busy(false);
+      if (s.state === "failed") say(s.message || "Pairing did not finish.", "bad");
+      return false;
+    }
+    async function poll() {
+      try {
+        const r = await fetch(BASE + "/api/pair", { credentials: "same-origin", cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        if (show(await r.json())) setTimeout(poll, 1000);
+      } catch (e) { if (!back) setTimeout(poll, 2000); }
+    }
+    f.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      busy(true); say("");
+      try {
+        if (show(await post("/api/write/pair", { address: input.value }))) setTimeout(poll, 1000);
+      } catch (e) {
+        busy(false);
+        say((e.info && e.info.detail) || `Not sent: ${e.message}`, "bad");
+        if (e.status === 409) poll();  // a pairing already runs: show it
+      }
+    });
+    poll();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     seed();
     tileSearch();
     listen();
     const f = document.getElementById("sceneform"); if (f) sceneEditor(f);
+    const pf = document.getElementById("pairform"); if (pf) pairPage(pf);
     window.__hue_bridge_ui = { L, onFrames, ready: true, receipts: JSON.parse(sessionStorage.getItem("hue_bridge_ui.receipts") || "[]"),
       revert: (b, id) => post(`/api/write/revert/${b}/${id}`) };
     addEventListener("pagehide", () => sessionStorage.setItem("hue_bridge_ui.receipts", JSON.stringify(window.__hue_bridge_ui.receipts.slice(-50))));

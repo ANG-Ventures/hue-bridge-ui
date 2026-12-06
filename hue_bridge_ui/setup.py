@@ -13,6 +13,9 @@
 3. Write, 0600 and atomically, only what is missing or changed: DIR/keys/<ID>.key and <ID>.clientkey, a random
    shared secret DIR/frontdoor.secret, a front-door password DIR/frontdoor.password (printed once, when made),
    and DIR/hue_bridge_ui.env (HUE_BRIDGE_UI_BRIDGES, HUE_BRIDGE_UI_KEYFILE_<ID>, HUE_BRIDGE_UI_CLIENTKEYFILE_<ID>, HUE_BRIDGE_UI_SECRET_FILE).
+   With HUE_BRIDGE_UI_HOME set (the add-on; it must name DIR) the same settings go to DIR/settings.json instead, the
+   file `serve` reads there, and hue_bridge_ui.env is neither read nor written. One settings file per install.
+   The add-on writes no frontdoor.secret and no frontdoor.password (Home Assistant is its door; nothing reads them).
    A key, client key or secret is never printed. A second run with nothing new writes nothing ("exists").
 
 EXEMPT MUTATOR (`hue_bridge_ui.exemptions`): the only bridge write is the pairing `POST /api`.
@@ -39,6 +42,7 @@ from typing import Any
 
 from hue_bridge_ui.appname import devicetype
 from hue_bridge_ui.bridge.client import DEFAULT_CA, bridge_ssl_context
+from hue_bridge_ui.config import SETTINGS_FILE, ConfigError, read_settings_file
 
 __all__ = ["DEVICETYPE", "Bridge", "SetupError", "main", "mdns_find", "public_config", "read_env", "run",
            "write_secret"]
@@ -113,8 +117,12 @@ def mdns_find(timeout: float = 3.0, addr: tuple[str, int] = MDNS) -> list[str]:
 
 
 def parse_target(v: str) -> tuple[str, int]:
+    """`HOST[:PORT]` as (host, port), 443 by default. SetupError for a port that is digits but not an ASCII number
+    from 1 to 65535: "²" passes str.isdigit() and int() then raises, and getaddrinfo wraps 99999 to another port."""
     host, sep, port = v.strip().rpartition(":")
     if sep and port.isdigit() and host and not host.endswith(":"):
+        if not (port.isascii() and 1 <= int(port) <= 65535):
+            raise SetupError(f"{v.strip()}: the port must be a number from 1 to 65535")
         return host.strip("[]"), int(port)
     return v.strip().strip("[]"), 443
 
@@ -222,13 +230,15 @@ def _bridges(v: str) -> dict[str, str]:
 
 
 def _write_env(data: Path, env: dict[str, str], bridges: dict[str, str], say: Callable[[str], None],
-               wrote: list[str]) -> None:
-    """DIR/hue_bridge_ui.env from `env` plus `bridges`, rewritten only when its text changes."""
+               wrote: list[str], addon: bool = False) -> None:
+    """DIR/hue_bridge_ui.env (Compose), or DIR/settings.json when `addon`, from `env` plus `bridges`, rewritten only
+    when its text changes. Never both."""
     if bridges:
         env["HUE_BRIDGE_UI_BRIDGES"] = ",".join(f"{b}@{a}" for b, a in bridges.items())
     order = [k for k in ("HUE_BRIDGE_UI_BRIDGES", "HUE_BRIDGE_UI_OFFLINE", "HUE_BRIDGE_UI_DB", "HUE_BRIDGE_UI_SECRET_FILE") if k in env]
-    text = _env_text({k: env[k] for k in order} | {k: v for k, v in sorted(env.items()) if k not in order})
-    envfile = data / "hue_bridge_ui.env"
+    ordered = {k: env[k] for k in order} | {k: v for k, v in sorted(env.items()) if k not in order}
+    text = json.dumps(ordered, indent=2) + "\n" if addon else _env_text(ordered)
+    envfile = data / (SETTINGS_FILE if addon else "hue_bridge_ui.env")
     if envfile.exists() and envfile.read_text(encoding="utf-8") == text:
         say(f"exists {envfile}")
     else:
@@ -237,15 +247,52 @@ def _write_env(data: Path, env: dict[str, str], bridges: dict[str, str], say: Ca
         say(f"wrote {envfile}")
 
 
+def _front_door(data: Path, env: dict[str, str], say: Callable[[str], None], wrote: list[str]) -> None:
+    """The Caddy front door's shared secret and sign-in password (Compose only), each made once."""
+    secret = data / "frontdoor.secret"
+    if secret.exists() and len(secret.read_bytes().strip()) >= 16:
+        say(f"exists {secret}")
+    else:
+        write_secret(secret, secrets.token_hex(32) + "\n")
+        wrote.append(str(secret))
+        say(f"wrote {secret} (the shared secret the front door sends)")
+    password = data / "frontdoor.password"
+    if password.exists() and password.read_text(encoding="utf-8").strip():
+        say(f"exists {password}")
+    else:
+        pw = secrets.token_urlsafe(12)
+        write_secret(password, pw + "\n")
+        wrote.append(str(password))
+        say(f"front-door sign-in: user owner, password {pw} (shown once; saved in {password})")
+    env["HUE_BRIDGE_UI_SECRET_FILE"] = str(secret)
+
+
 # ---------------------------------------------------------------- run
 def run(data: Path, targets: Sequence[str], *, ca: Path = DEFAULT_CA, wait_s: float = 30.0,
         say: Callable[[str], None] = print, ask: Callable[[str], str] | None = None,
         discover: Callable[[], list[str]] = mdns_find, sleep: Callable[[float], None] = time.sleep,
         offline: Path | None = None) -> int:
+    """Pair `targets` (or the bridges already set up) and write the install's one settings file.
+
+    HUE_BRIDGE_UI_HOME unset (Compose): read and write DIR/hue_bridge_ui.env only. Set (the add-on): read and write
+    DIR/settings.json only, keeping every key setup does not change (owner, the writable/effects fences, a hand edit);
+    it must name DIR, else refuse. No file is ever written from the other."""
     data = data.resolve()
     keys = data / "keys"
     hosts = list(targets)
-    env = read_env(data / "hue_bridge_ui.env")
+    home = os.environ.get("HUE_BRIDGE_UI_HOME")
+    addon = bool(home)
+    if home and Path(home).resolve() != data:
+        say(f"refused: HUE_BRIDGE_UI_HOME is {home} but the data directory is {data}; they must be the same folder")
+        return 2
+    if addon:
+        try:
+            env = read_settings_file({"HUE_BRIDGE_UI_HOME": str(data)})
+        except ConfigError as e:
+            say(f"refused: {e}; fix or remove it, then run setup again")
+            return 2
+    else:
+        env = read_env(data / "hue_bridge_ui.env")
     if offline is not None:
         if hosts:
             say("refused: --offline takes no bridge address")
@@ -276,12 +323,15 @@ def run(data: Path, targets: Sequence[str], *, ca: Path = DEFAULT_CA, wait_s: fl
     def refuse(why: str) -> int:
         say(f"refused: {why}")
         if paired:  # an earlier bridge did pair: name its key in hue_bridge_ui.env, or nothing would ever use it
-            _write_env(data, env, bridges, say, wrote)
+            _write_env(data, env, bridges, say, wrote, addon)
             say(f"kept {', '.join(paired)}; run setup again with the address of the bridge that failed")
         return 1
 
     for target in hosts:
-        host, port = parse_target(target)
+        try:
+            host, port = parse_target(target)
+        except SetupError as e:
+            return refuse(str(e))
         try:
             cfg = public_config(host, port)
         except (OSError, ValueError, SetupError) as e:
@@ -310,23 +360,11 @@ def run(data: Path, targets: Sequence[str], *, ca: Path = DEFAULT_CA, wait_s: fl
         env[f"HUE_BRIDGE_UI_KEYFILE_{br.bridge_id}"] = str(keyfile)
         if ckfile.exists():
             env[f"HUE_BRIDGE_UI_CLIENTKEYFILE_{br.bridge_id}"] = str(ckfile)
-    secret = data / "frontdoor.secret"
-    if secret.exists() and len(secret.read_bytes().strip()) >= 16:
-        say(f"exists {secret}")
+    if addon:  # Home Assistant is the door: no Caddy secret and no password, nothing reads them there
+        env.pop("HUE_BRIDGE_UI_SECRET_FILE", None)
     else:
-        write_secret(secret, secrets.token_hex(32) + "\n")
-        wrote.append(str(secret))
-        say(f"wrote {secret} (the shared secret the front door sends)")
-    password = data / "frontdoor.password"
-    if password.exists() and password.read_text(encoding="utf-8").strip():
-        say(f"exists {password}")
-    else:
-        pw = secrets.token_urlsafe(12)
-        write_secret(password, pw + "\n")
-        wrote.append(str(password))
-        say(f"front-door sign-in: user owner, password {pw} (shown once; saved in {password})")
-    env["HUE_BRIDGE_UI_SECRET_FILE"] = str(secret)
-    _write_env(data, env, bridges, say, wrote)
+        _front_door(data, env, say, wrote)
+    _write_env(data, env, bridges, say, wrote, addon)
     say(f"done: {len(wrote)} file(s) written" if wrote else "done: everything exists, nothing written")
     return 0
 

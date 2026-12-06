@@ -2,7 +2,7 @@
 {%- import "_ui.html" as ui -%}
 {% block title %}{{ d.name }} · {% endblock %}
 {% block body %}
-<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<a class="back" href="{{ base() }}/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
 <div class="stage">
   <div class="hw">{{ hardware(d, d.program_href) }}</div>
   <div>

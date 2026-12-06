@@ -1,0 +1,28 @@
+# Home Assistant add-on definition. Home Assistant reads this when a user adds
+# https://github.com/ANG-Ventures/hue-bridge-ui as an add-on repository (repository.yaml at the root).
+# `version` must equal pyproject.toml's version (tests/test_ha_addon.py checks it).
+name: Hue Bridge UI
+version: "0.2.0"
+slug: hue_bridge_ui
+description: A web UI for Philips Hue bridges, in the Home Assistant sidebar. An add-on, not an integration.
+url: https://github.com/ANG-Ventures/hue-bridge-ui
+arch:
+  - amd64
+  - aarch64
+# Ready-built images on GitHub's container registry (.github/workflows/addon-image.yml builds them on each
+# release); Home Assistant pulls `<image>:<version>` and never builds on the device.
+image: ghcr.io/ang-ventures/hue-bridge-ui-{arch}
+startup: application
+boot: auto
+init: false
+# Opens from the sidebar. Home Assistant signs the user in; the Supervisor proxies every request.
+ingress: true
+ingress_port: 8791
+ingress_stream: true
+panel_title: Hue Bridge UI
+panel_icon: mdi:lightbulb-group
+panel_admin: true
+# No `ports:` and no `host_network:`: the app is reachable only on Home Assistant's internal add-on network,
+# and it refuses any peer but the Supervisor. /data (settings, bridge keys) is always mapped and is in backups.
+options: {}
+schema: {}

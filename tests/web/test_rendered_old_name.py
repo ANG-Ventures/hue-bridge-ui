@@ -26,6 +26,8 @@ import pytest
 
 from tests._fixtures import DEV_BRIDGE
 from tests.compiler.test_install import R, r  # noqa: F401  (the RuleBridge + writer fixture)
+from tests.web.test_addon_mode import INGRESS as ADDON_INGRESS
+from tests.web.test_addon_mode import _client, _runtime
 from tests.web.test_programmer import DIMMER_FULL, FORMS, _plan_form
 from tests.web.test_programmer import _pc, _web  # noqa: F401  (the writable rig, as test_pins uses it)
 from tests.web.test_ui_shell import DESIGN_ROUTES
@@ -183,6 +185,13 @@ def test_every_page_template_renders_without_the_old_name(tmp_path: Path, r: R, 
         resp = c.get(path, headers=h)
         assert resp.status_code == 200, (path, resp.text[:300])
         bad += [f"{path}: {hit}" for hit in old_name_hits(resp.text, names)]
+
+    # the Pair page is add-on mode only (HUE_BRIDGE_UI_HOME): the demo house under ingress, as the add-on crawl runs it
+    with contextmanager(_runtime)(tmp_path, HUE_BRIDGE_UI_INGRESS="1", HUE_BRIDGE_UI_HOME=str(tmp_path / "addon")) as rt:
+        current[0] = "/pair"
+        resp = _client(rt).get("/pair", headers=ADDON_INGRESS)
+        assert resp.status_code == 200, resp.text[:300]
+        bad += [f"/pair: {hit}" for hit in old_name_hits(resp.text, names)]
 
     missing = page_templates() - set(rendered)
     assert not missing, f"page templates no route here renders: {sorted(missing)}"

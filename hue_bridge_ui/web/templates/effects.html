@@ -28,13 +28,13 @@
 {%- set qs = ("&" ~ q) if q else "" -%}
 <section class="fxpage">
   <div class="hgroup"><div><h2>Effects</h2><div class="sub">Candle and palette cycle run on Hue Bridge UI · sequences are stored on the bridge</div></div>
-    <nav class="seg" aria-label="Tab"><a href="/effects?tab=run{{ qs }}" class="{{ 'on' if tab == 'run' }}">Run</a><a href="/effects?tab=bridge{{ qs }}" class="{{ 'on' if tab == 'bridge' }}">Bridge-stored</a><a href="/effects?tab=running{{ qs }}" class="{{ 'on' if tab == 'running' }}">Running&nbsp;<b class="num" data-f="fxtab"{% if not fx_n %} hidden{% endif %}>{{ fx_n }}</b></a></nav></div>
+    <nav class="seg" aria-label="Tab"><a href="{{ base() }}/effects?tab=run{{ qs }}" class="{{ 'on' if tab == 'run' }}">Run</a><a href="{{ base() }}/effects?tab=bridge{{ qs }}" class="{{ 'on' if tab == 'bridge' }}">Bridge-stored</a><a href="{{ base() }}/effects?tab=running{{ qs }}" class="{{ 'on' if tab == 'running' }}">Running&nbsp;<b class="num" data-f="fxtab"{% if not fx_n %} hidden{% endif %}>{{ fx_n }}</b></a></nav></div>
   {%- if not fx_on %}
   <div class="soon" role="note"><i></i><div>{% if demo %}<b>Effects need a bridge</b><span>{{ RO_TEXT }} The pickers show what would run.</span>{% else %}<b>Effects are read-only here</b><span>This server has no effects engine or no writable bridge, so nothing can start. The pickers show what would run.</span>{% endif %}</div></div>
   {%- endif %}
 
   {%- if tab != "running" %}
-  {%- set chips %}<div class="refs fxrooms">{% for gg in house.groups if gg.type == "Room" and (tab == "bridge" or gg.lights|selectattr("streamable")|list) %}<a class="chip{{ ' chip-selected' if g and gg.key == g.key }}" href="/effects?tab={{ tab }}&room={{ gg.bridge.slug }}/{{ gg.id }}"{% if g and gg.key == g.key %} aria-current="true"{% endif %}>{{ gg.name }}<small>&nbsp;· {{ gg.bridge.cue }}</small></a>{% endfor %}</div>{% endset %}
+  {%- set chips %}<div class="refs fxrooms">{% for gg in house.groups if gg.type == "Room" and (tab == "bridge" or gg.lights|selectattr("streamable")|list) %}<a class="chip{{ ' chip-selected' if g and gg.key == g.key }}" href="{{ base() }}/effects?tab={{ tab }}&room={{ gg.bridge.slug }}/{{ gg.id }}"{% if g and gg.key == g.key %} aria-current="true"{% endif %}>{{ gg.name }}<small>&nbsp;· {{ gg.bridge.cue }}</small></a>{% endfor %}</div>{% endset %}
   {%- if g %}
   <details class="section first fxroompick"><summary><h3>Room <small>{{ g.name }} · {{ g.bridge.cue }}</small></h3><span class="pbtn">Change room</span></summary>
     {{ chips }}</details>
@@ -99,7 +99,7 @@
     <div class="rlist mine fxseqs">{% for sq in seqs %}
       <div class="ritem fxrow" data-rid="{{ sq.receipt_id }}" data-b="{{ b.id }}"{% if sq.op_id %} data-op="{{ sq.op_id }}"{% endif %}{% if not sq.loop %} data-once="{{ sq.steps * sq.dwell_s }}"{% endif %}{% if ro %} data-ro="1"{% endif %}>
         <div><span class="nm">{{ sq.name }}</span> {{ badge("bridge") }}
-          <span class="pr">{{ sq.steps }} steps · {{ sq.dwell_s|round(1) }} s each · uses {{ sq.rules }} rules · <a href="/automations/{{ b.slug }}/receipt/{{ sq.receipt_id }}">receipt</a></span>
+          <span class="pr">{{ sq.steps }} steps · {{ sq.dwell_s|round(1) }} s each · uses {{ sq.rules }} rules · <a href="{{ base() }}/automations/{{ b.slug }}/receipt/{{ sq.receipt_id }}">receipt</a></span>
           {% if sq.running %}<span class="fxstate tone-ok">running</span>{% endif %}</div>
         <div class="fxacts">{% if sq.running %}{% if sq.op_id %}<button type="button" class="pbtn pri" data-fx="stop">Stop &amp; restore</button>{% endif %}{% else %}<button type="button" class="pbtn pri" data-fx="seqstart">Start</button>{% endif %}<button type="button" class="pbtn danger" data-fx="uninstall">Uninstall</button></div>
         {{ ui.note() }}

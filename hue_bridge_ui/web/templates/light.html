@@ -5,7 +5,7 @@
 {#- Page contract: back, hero + live controls, rooms + scenes, settings card, device panel last;
     at >= 900 the right column holds rooms onwards. -#}
 {%- set gc = {"rgb": lt.rgb, "on": lt.on} -%}
-<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<a class="back" href="{{ base() }}/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
 <div class="roomgrid">
   <div>
     {%- set t = ui.tgt(wr, "light", lt.bid, lt.id, lt.key in fx_live) %}
@@ -32,9 +32,9 @@
     <div class="section"><h3>In scenes <small>{{ in_scenes|length }}</small></h3>
       {%- set cards = scene_cards(in_scenes) %}
       <div class="scenegrid">{% for cd in cards[:6] %}{{ ui.scard(paint, cd, wr, cue=True) }}{% else %}<div class="hint">No scene includes this {{ "plug" if lt.plug else "light" }}.</div>{% endfor %}</div>
-      {%- if cards|length > 6 %}<p class="hint">+{{ cards|length - 6 }} more in the <a href="/scenes?q={{ lt.name|urlencode }}">Scenes index</a></p>{% endif %}</div>
+      {%- if cards|length > 6 %}<p class="hint">+{{ cards|length - 6 }} more in the <a href="{{ base() }}/scenes?q={{ lt.name|urlencode }}">Scenes index</a></p>{% endif %}</div>
     {%- if not lt.plug %}
-    <div class="section"><h3>Effects</h3>{% if lt.streamable %}<a class="cta" href="/effects?tab=run&amp;light={{ b.slug }}/{{ lt.id }}"><div><b>Run an effect</b><span>candle or palette cycle, run by Hue Bridge UI; your light is put back when it stops</span></div>{{ ui.icon("chev") }}</a>{% else %}<p class="hint">{{ "An on/off plug" if lt.plug else "This light" }} cannot stream, so it cannot run a Hue Bridge UI effect.</p>{% endif %}</div>
+    <div class="section"><h3>Effects</h3>{% if lt.streamable %}<a class="cta" href="{{ base() }}/effects?tab=run&amp;light={{ b.slug }}/{{ lt.id }}"><div><b>Run an effect</b><span>candle or palette cycle, run by Hue Bridge UI; your light is put back when it stops</span></div>{{ ui.icon("chev") }}</a>{% else %}<p class="hint">{{ "An on/off plug" if lt.plug else "This light" }} cannot stream, so it cannot run a Hue Bridge UI effect.</p>{% endif %}</div>
     {%- endif %}
     {%- set ro = lt.bid not in wr %}
     {#- a read-only bridge gets no form at all, only the disabled controls and the reason -#}

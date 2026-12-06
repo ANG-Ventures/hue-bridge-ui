@@ -7,15 +7,15 @@
 {%- set editable = (not sc) or ours -%}
 {#- a NEW scene needs a usable slot on its bridge (`/capacity` "usable by Hue Bridge UI"); unread = not guarded here, the writer still checks -#}
 {%- set full = (not sc) and g and g.bridge.scene_slots == 0 -%}
-<a class="back" href="{{ g.href if g else '/scenes' }}">{{ ui.icon("back") }}{{ g.name if g else "Scenes" }}</a>
+<a class="back" href="{{ g.href if g else base() ~ '/scenes' }}">{{ ui.icon("back") }}{{ g.name if g else "Scenes" }}</a>
 <div class="hgroup"><div><div class="caps">{{ "Scene" if sc else "New scene" }}{% if g %} · {{ g.name }} · {{ g.bridge.name }}{% endif %}{% if sc and ours %} · made here{% elif sc %} · another app's{% endif %}{% if bid and ro and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>{{ sc.name if sc else "New scene" }}</h2>
   <div class="sub">{% if g or sc %}{{ lights|length }} lights{% else %}Pick a room to start from{% endif %}{% if sc and sc.locked %} · locked (used by a rule){% endif %}</div></div></div>
 {%- if not sc %}
 <nav class="srcseg" aria-label="Start from">
-  <a href="/scenes/new?room={{ room_q }}&amp;mode=current" class="{{ 'on' if mode == 'current' }}">Current state</a>
-  <a href="/scenes/new?room={{ room_q }}&amp;mode=palette" class="{{ 'on' if mode == 'palette' }}">Palette</a>
-  <a href="/scenes/new?room={{ room_q }}&amp;mode=gradient" class="{{ 'on' if mode == 'gradient' }}">Gradient</a>
+  <a href="{{ base() }}/scenes/new?room={{ room_q }}&amp;mode=current" class="{{ 'on' if mode == 'current' }}">Current state</a>
+  <a href="{{ base() }}/scenes/new?room={{ room_q }}&amp;mode=palette" class="{{ 'on' if mode == 'palette' }}">Palette</a>
+  <a href="{{ base() }}/scenes/new?room={{ room_q }}&amp;mode=gradient" class="{{ 'on' if mode == 'gradient' }}">Gradient</a>
 </nav>
 {%- endif %}
 {%- if lights %}
@@ -76,7 +76,7 @@
      {%- if sc %}<button type="button" class="pbtn" data-act="dup" data-k="scene" data-b="{{ sc.bid }}" data-id="{{ sc.id }}"{% if ro %} data-ro="1"{% endif %}>{{ "Duplicate" if ours else "Duplicate as mine" }}</button>{% endif %}
      {%- if sc and ours %}<button type="button" class="pbtn danger" data-act="delsheet"{% if ro %} data-ro="1"{% endif %}>Delete scene</button>{% endif %}
    </div>
-   {%- if full %}<p class="hint">{{ g.bridge.cue|capitalize }} has no scene slots Hue Bridge UI may use. Free one on <a href="/capacity">capacity</a>.</p>{% endif %}
+   {%- if full %}<p class="hint">{{ g.bridge.cue|capitalize }} has no scene slots Hue Bridge UI may use. Free one on <a href="{{ base() }}/capacity">capacity</a>.</p>{% endif %}
   </form>
  </div>
  <div>
@@ -90,11 +90,11 @@
  </div>
 </div>
 {%- elif not g %}
-<div class="section first"><h3>Pick a room</h3><div class="refs">{% for gg in house.groups if gg.type == "Room" %}<a class="chip" href="/scenes/new?room={{ gg.bridge.slug }}/{{ gg.id }}&amp;mode={{ mode }}">{{ gg.name }}</a>{% endfor %}</div></div>
+<div class="section first"><h3>Pick a room</h3><div class="refs">{% for gg in house.groups if gg.type == "Room" %}<a class="chip" href="{{ base() }}/scenes/new?room={{ gg.bridge.slug }}/{{ gg.id }}&amp;mode={{ mode }}">{{ gg.name }}</a>{% endfor %}</div></div>
 {%- endif %}
 {%- if sc and ours %}
 <div class="sheet" id="delsheet" role="dialog" aria-modal="true" aria-labelledby="delsheet-t" hidden>
-  <form class="sheetcard" data-b="{{ sc.bid }}" data-sid="{{ sc.id }}" data-name="{{ sc.name }}" data-back="{{ g.href if g else '/scenes' }}">
+  <form class="sheetcard" data-b="{{ sc.bid }}" data-sid="{{ sc.id }}" data-name="{{ sc.name }}" data-back="{{ g.href if g else base() ~ '/scenes' }}">
     <h3 id="delsheet-t">Delete {{ sc.name }}?</h3>
     <p class="hint">Delete can't be undone. Type the scene's name to delete it.</p>
     <label class="field"><span class="caps">Scene name</span><input type="text" name="confirm" autocomplete="off" aria-label="Type the scene name to confirm"></label>

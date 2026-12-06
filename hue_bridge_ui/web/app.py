@@ -30,7 +30,7 @@ from collections.abc import Awaitable, Callable, Mapping
 from collections.abc import Set as AbstractSet
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
-from urllib.parse import parse_qs, urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
@@ -52,6 +52,7 @@ from hue_bridge_ui.web import effects as fx
 from hue_bridge_ui.web import programs as prog
 from hue_bridge_ui.web.colour import group_colour
 from hue_bridge_ui.web.events import Broadcaster
+from hue_bridge_ui.web.ingress import INGRESS_PATH_RE, PREFIX, SUPERVISOR, u
 from hue_bridge_ui.web.model import (KINDS, PALETTE, Bridge, Device, Group, House, Paint, ago, build_house, owner_class,
                               scene_cards, scene_drafts)
 from hue_bridge_ui.web.programs import describe_rule
@@ -110,14 +111,16 @@ class _Assets:
             return hit[1], hit[2]
         data = (_STATIC / rel).read_bytes()
         if fonts:
-            data = _FONT_URL.sub(lambda m: self.url(f"fonts/{m.group(1)}") if m.group(1) in _FONTS else m.group(0),
-                                 data.decode("utf-8")).encode("utf-8")
+            # relative to /static/style.css, so it resolves under any path prefix (add-on mode) and the cached bytes
+            # never carry one request's prefix
+            data = _FONT_URL.sub(lambda m: f"fonts/{m.group(1)}?v={self.get(f'fonts/{m.group(1)}')[1]}"
+                                 if m.group(1) in _FONTS else m.group(0), data.decode("utf-8")).encode("utf-8")
         h = hashlib.sha256(data).hexdigest()[:16]
         self._memo[rel] = (key, data, h)
         return data, h
 
     def url(self, rel: str) -> str:
-        return f"/static/{rel}?v={self.get(rel)[1]}"
+        return u(f"/static/{rel}?v={self.get(rel)[1]}")
 
     def response(self, rel: str, media_type: str, v: str) -> Response:
         data, h = self.get(rel)
@@ -141,6 +144,19 @@ class StateView(Protocol):
     def health(self) -> dict[str, Any]: ...
 
     def state(self) -> dict[str, Any]: ...
+
+
+class PairingControl(Protocol):
+    """The add-on's pairing job (`hue_bridge_ui.pairing.PairingJob`; web/ does not import it)."""
+
+    def start(self, typed: str) -> tuple[int, dict[str, Any]]: ...
+
+    def status(self) -> dict[str, Any]: ...
+
+
+# first run (add-on, no bridge yet): the one page and what it needs; every other GET goes to "/"
+_FIRST_RUN_PATHS = frozenset({"/", "/health", "/api/pair", "/api/csrf", "/favicon.ico"})
+PAIR_POST = WRITE_PREFIX + "pair"
 
 
 class _NoReceipts:
@@ -257,7 +273,8 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
                control: DirectControl | None = None, events: Broadcaster | None = None,
                refresh: Callable[..., None] | None = None, programs: ProgramControl | None = None,
                effects: EffectsEngine | None = None, obligations: ObligationControl | None = None,
-               cleanup: Door | None = None, offline: bool = False) -> FastAPI:
+               cleanup: Door | None = None, offline: bool = False, ingress: str | None = None,
+               pairing: PairingControl | None = None, first_run: bool = False) -> FastAPI:
     """`control=None` (read-only, offline): zero mutating routes. With a `DirectControl`, POST is
     accepted on `/api/write/*` only, behind the write guard: same-origin `Origin` header for an
     allowed host (https) AND the per-process CSRF token in `X-Hue-Bridge-UI-CSRF` (from `GET /api/csrf`).
@@ -276,50 +293,115 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
 
     `pin`: sets a Hue Bridge UI preference (`PinStore.set`), never a bridge. Its route exists only alongside
     `control` (the same write guard), and answers for any bridge, read-only ones included.
+
+    `ingress`: add-on mode (`HUE_BRIDGE_UI_INGRESS=1`, Home Assistant ingress), the principal every admitted request is
+    served as (`HUE_BRIDGE_UI_OWNER`). Set, `secret`, `principals` and `allowed_hosts` are NOT read; a request is
+    admitted only when its TCP peer is the Supervisor (`SUPERVISOR`; uvicorn runs with proxy_headers=False), it
+    carries Core's `X-Ingress-Path` in the expected shape and the Supervisor's `X-Remote-User-Id`. Unset, those headers
+    are not read. The write guard is the same in both modes (same-origin against the request's own Host, CSRF). Every
+    address the app writes gets the prefix (`ingress.u`, the `base()` template global), a same-host Location too, and
+    every response allows same-origin framing only (HA shows the panel in an iframe on its own origin).
+
+    `pairing`: add-on mode only (it needs `ingress`), the Pair page (`GET /pair`, "Pair another bridge" on Devices),
+    `GET /api/pair` (the job's state) and `POST /api/write/pair` behind the same write guard, owner only. `first_run`:
+    no bridge yet, so "/" is the Pair page and every other page redirects there.
     """
     if len(secret) < 16:
         raise ValueError("shared secret must be at least 16 bytes")
+    if pairing is not None and ingress is None:
+        raise ValueError("pairing from the page is add-on mode only")
+    first_run = first_run and pairing is not None
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     csrf_token = secrets.token_urlsafe(32)
     origins = frozenset(f"https://{h}" for h in allowed_hosts)
     env = Environment(loader=FileSystemLoader(str(_TEMPLATES)),
                       autoescape=select_autoescape(default=True, default_for_string=True))
     assets = _Assets()
-    env.globals.update(ago=ago, KINDS=KINDS, scene_cards=scene_cards, asset=assets.url,
+    env.globals.update(ago=ago, KINDS=KINDS, scene_cards=scene_cards, asset=assets.url, base=PREFIX.get,
                        RO_TEXT=DEMO_TEXT if offline else RO_TEXT, RO_SETTINGS=DEMO_TEXT if offline else RO_SETTINGS,
-                       offline=offline, demo=offline)
+                       offline=offline, demo=offline, pair_on=pairing is not None)
     writable = control.writable() if control is not None else frozenset()
 
     @app.middleware("http")
     async def frontdoor(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        host = (request.headers.get("host") or "").rsplit(":", 1)[0].lower()
-        if host not in allowed_hosts:
-            return _secure(JSONResponse({"error": "bad host"}, status_code=400))
-        got = request.headers.get(SECRET_HEADER, "").encode()
-        if not got or not hmac.compare_digest(got, secret):
-            return _secure(JSONResponse({"error": "unauthenticated"}, status_code=401))
-        principal = request.headers.get(PRINCIPAL_HEADER, "")
-        if principal not in principals:
-            return _secure(JSONResponse({"error": "unauthenticated"}, status_code=401))
+        if ingress is None:
+            return await door(request, call_next)
+        # add-on mode: HA shows the panel in a same-origin iframe; refusals too, or the panel shows the browser's own
+        # error page instead of the refusal
+        resp = await door(request, call_next)
+        csp = resp.headers.get("content-security-policy", "")
+        resp.headers["Content-Security-Policy"] = csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
+        resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+        # HA is often plain http on the LAN, where Chromium sends no Sec-Fetch-Site: under no-referrer a native
+        # form POST would carry `Origin: null` with nothing to vouch for it. strict-origin keeps the real Origin on
+        # a same-origin POST and never puts the ingress path in a Referer
+        resp.headers["Referrer-Policy"] = "strict-origin"
+        return resp
+
+    async def door(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+        prefix = ""
+        if ingress is None:
+            host = (request.headers.get("host") or "").rsplit(":", 1)[0].lower()
+            if host not in allowed_hosts:
+                return _secure(JSONResponse({"error": "bad host"}, status_code=400))
+            got = request.headers.get(SECRET_HEADER, "").encode()
+            if not got or not hmac.compare_digest(got, secret):
+                return _secure(JSONResponse({"error": "unauthenticated"}, status_code=401))
+            principal = request.headers.get(PRINCIPAL_HEADER, "")
+            if principal not in principals:
+                return _secure(JSONResponse({"error": "unauthenticated"}, status_code=401))
+            mine = frozenset({f"https://{host}"}) & origins
+        else:
+            # the Caddy pair's shape: one fact only the trusted proxy can establish (the TCP peer IS the Supervisor)
+            # plus a principal only it sets (it drops a client's X-Remote-User-Id)
+            if (request.client.host if request.client else "") != SUPERVISOR:
+                return _secure(JSONResponse({"error": "not from the Home Assistant supervisor"}, status_code=403))
+            prefix = request.headers.get("x-ingress-path", "")
+            if not INGRESS_PATH_RE.fullmatch(prefix):  # it lands in HTML attributes and Location headers
+                return _secure(JSONResponse({"error": "bad ingress path"}, status_code=400))
+            if not request.headers.get("x-remote-user-id"):
+                return _secure(JSONResponse({"error": "unauthenticated"}, status_code=401))
+            principal = ingress
+            # no Host allowlist here: Core and the Supervisor pass the browser's Host (with its port) through, and
+            # HA may be served over http or https
+            hp = request.headers.get("host", "")
+            mine = frozenset({f"http://{hp}", f"https://{hp}"}) if hp else frozenset()
         if request.method not in ("GET", "HEAD"):
             # the one non-write POST: the generic editor's compile/preview, so pasted source travels in a
             # body, never a URL. It writes nothing; same-origin here, the form's CSRF in the route
             preview = request.method == "POST" and _SOURCE_POST.fullmatch(request.url.path) is not None
-            if not preview and (control is None or request.method != "POST"
-                                or not request.url.path.startswith(WRITE_PREFIX)):
+            pair = pairing is not None and request.method == "POST" and request.url.path == PAIR_POST
+            if not preview and not pair and (control is None or request.method != "POST"
+                                             or not request.url.path.startswith(WRITE_PREFIX)):
                 return _secure(JSONResponse({"error": "read-only"}, status_code=405))
             origin = request.headers.get("origin", "")
-            if origin not in origins or origin != f"https://{host}":
+            # Referrer-Policy no-referrer makes the browser send `Origin: null` on a native form POST, even to its
+            # own origin; then only the browser-set `Sec-Fetch-Site: same-origin` vouches for it (same-site is not)
+            same_null = origin == "null" and request.headers.get("sec-fetch-site", "") == "same-origin"
+            if not same_null and origin not in mine:
                 return _refusal(403, "OWNERSHIP", "cross_origin", origin or "<no Origin>")
             tok = request.headers.get(CSRF_HEADER, "").encode()
             if not preview and (not tok or not hmac.compare_digest(tok, csrf_token.encode())):
                 return _refusal(403, "OWNERSHIP", "csrf", "missing or wrong X-Hue-Bridge-UI-CSRF")
         request.state.principal = principal
+        if first_run and request.url.path not in _FIRST_RUN_PATHS and not request.url.path.startswith("/static/") \
+                and request.url.path != PAIR_POST:
+            return _secure(RedirectResponse(prefix + "/", status_code=303))  # no bridge yet: the Pair page only
+        reset = PREFIX.set(prefix)
         try:
-            return _secure(await call_next(request))
+            resp = _secure(await call_next(request))
         finally:
+            PREFIX.reset(reset)
             if request.method not in ("GET", "HEAD"):
                 forget_views()  # after a write the next page reads every bridge fresh (kept page views)
+        if prefix and (loc := resp.headers.get("location")):
+            # a redirect not built with u(): Starlette's trailing-slash redirect is ABSOLUTE (`http://<Host>/devices`)
+            # and would leave the panel; a same-host Location gets the prefix on its path
+            sp = urlsplit(loc)
+            if (not sp.netloc or sp.netloc == request.headers.get("host", "")) and sp.path.startswith("/") \
+                    and not sp.path.startswith(prefix + "/"):
+                resp.headers["location"] = urlunsplit(("", "", prefix + sp.path, sp.query, sp.fragment))
+        return resp
 
     def page(request: Request, name: str, house: House, nav: str, **ctx: Any) -> HTMLResponse:
         paint = Paint()
@@ -371,6 +453,8 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
     # ---------------------------------------------------------------- home / rooms
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request, f: str = "all") -> HTMLResponse:
+        if first_run:
+            return pair_page(request)
         house = build_house(view)
         flt = f if f in ("room", "zone", "all") else "all"
         groups = [g for g in house.groups if flt == "all" or g.type.lower() == flt]
@@ -389,6 +473,38 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
         devices = [d for d in b.devices if d.room is not None and d.room.key == g.key]
         return page(request, "room.html", house, "home", g=g, devices=devices,
                     is_pinned=any(p.key == g.key for p in _pinned(house)), ambient=[g.colour] if g.lit else [])
+
+    def pair_page(request: Request) -> HTMLResponse:
+        return page(request, "pair.html", build_house(view), "devices", first=first_run, bare=first_run)
+
+    if pairing is not None:
+        owner_principal = ingress
+
+        @app.get("/pair", response_class=HTMLResponse)
+        def pair(request: Request) -> HTMLResponse:
+            return pair_page(request)
+
+        @app.get("/api/pair")
+        def pair_status() -> JSONResponse:
+            return JSONResponse(pairing.status())
+
+        @app.post(PAIR_POST)
+        async def pair_start(request: Request) -> Response:
+            if request.state.principal != owner_principal:
+                return _refusal(403, "OWNERSHIP", "owner_only", "Only the owner pairs a bridge.")
+            try:
+                data = await request.json()
+            except ValueError:
+                data = None
+            if not isinstance(data, dict) or set(data) != {"address"} or not isinstance(data["address"], str):
+                return _refusal(400, "SHAPE", "body_keys", "expected {address}")
+            status, out = await run_in_threadpool(pairing.start, data["address"])  # one name lookup, then 202
+            return _secure(JSONResponse(out, status_code=status))
+
+        if control is None:  # else `_write_routes` serves it (one token per process either way)
+            @app.get("/api/csrf")
+            def pair_csrf() -> JSONResponse:
+                return JSONResponse({"csrf": csrf_token, "header": CSRF_HEADER})
 
     # ---------------------------------------------------------------- devices
     @app.get("/devices", response_class=HTMLResponse)
@@ -432,7 +548,7 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
         def toggle(slug: str) -> str:
             # the header closes or reopens only its own section; a search stays in the URL (#92 review)
             nxt = ",".join(s for s in slugs if s in opened ^ {slug})
-            return f"/devices?{urlencode({'q': query, 'open': nxt}) if words else 'open=' + nxt}#br-{slug}"
+            return u(f"/devices?{urlencode({'q': query, 'open': nxt}) if words else 'open=' + nxt}#br-{slug}")
 
         for x in sections:
             x.update(open=x["b"].slug in opened, href=toggle(x["b"].slug))
@@ -839,7 +955,7 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
         house = build_house(view)
         b = bridge_or_404(house, bridge_id)
         if bridge_id != b.slug:  # the id form (and any other spelling) lands on the slug page
-            return RedirectResponse(f"/bridge/{b.slug}", status_code=307)
+            return RedirectResponse(u(f"/bridge/{b.slug}"), status_code=307)
         return page(request, "bridge.html", house, "devices", b=b, live=b.capabilities is not None,
                     rows=capacity_rows(b.capabilities), counts=House([b]).counts())
 
@@ -883,7 +999,7 @@ def create_app(view: StateView, *, secret: bytes, principals: frozenset[str],
 
     @app.get("/favicon.ico")
     def favicon_ico() -> RedirectResponse:
-        return RedirectResponse("/static/favicon.svg", status_code=308)
+        return RedirectResponse(u("/static/favicon.svg"), status_code=308)
 
     @app.get("/static/fonts/{name}")
     def font(name: str, v: str = "") -> Response:

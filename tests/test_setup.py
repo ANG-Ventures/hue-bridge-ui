@@ -4,6 +4,7 @@ the machine: every bridge is `tests.fakebridge` on 127.0.0.1 and mDNS is answere
 
 from __future__ import annotations
 
+import json
 import os
 import socket
 import stat
@@ -33,6 +34,12 @@ def _dump(bid: str, name: str = "Test Bridge") -> dict[str, Any]:
     return {"config": {"name": name, "bridgeid": bid, "apiversion": "1.78.0", "swversion": "1978418030",
                        "modelid": "BSB002", "mac": "00:17:88:00:c0:de", "whitelist": {}},
             "lights": {}, "groups": {}}
+
+
+@pytest.fixture(autouse=True)
+def _compose(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every test starts as a Compose install (HUE_BRIDGE_UI_HOME unset); the add-on tests set it themselves."""
+    monkeypatch.delenv("HUE_BRIDGE_UI_HOME", raising=False)
 
 
 @pytest.fixture(scope="module")
@@ -211,6 +218,25 @@ def test_mdns_find_ignores_answers_for_other_services() -> None:
         srv.close()
 
 
+@pytest.mark.parametrize("address", ["192.168.0.20:\u00b2", "192.168.0.20:\u2460", "192.168.0.20:99999",
+                                     "192.168.0.20:0", "192.168.0.20:65536"])
+def test_setup_refuses_a_port_that_is_not_1_to_65535(tmp_path: Path, address: str,
+                                                      capsys: pytest.CaptureFixture[str]) -> None:
+    # "²" and "①" pass str.isdigit() and int() raises; getaddrinfo wraps 99999 to 34463 on Linux
+    rc = hue_bridge_ui_main(["setup", address, "--data", str(tmp_path), "--wait", "1"])
+    out = capsys.readouterr().out
+    assert rc == 1 and f"refused: {address}: the port must be a number from 1 to 65535" in out, out
+    assert not any(tmp_path.iterdir())
+
+
+def test_parse_target_keeps_a_valid_port_and_the_default() -> None:
+    assert setup.parse_target("192.168.0.20:1") == ("192.168.0.20", 1)
+    assert setup.parse_target("192.168.0.20:65535") == ("192.168.0.20", 65535)
+    assert setup.parse_target("[fd00::20]:8443") == ("fd00::20", 8443)
+    assert setup.parse_target("192.168.0.20") == ("192.168.0.20", 443)
+    assert setup.parse_target("fe80::1") == ("fe80::1", 443)
+
+
 def test_hue_bridge_ui_setup_subcommand_runs_setup(pki: PKI, tmp_path: Path) -> None:
     with bridge(pki, link_button=True) as (fb, target):
         rc = hue_bridge_ui_main(["setup", target, "--data", str(tmp_path), "--wait", "1", "--ca", str(pki.ca)])
@@ -289,3 +315,156 @@ def test_a_rerun_with_no_address_checks_the_bridges_already_set_up(pki: PKI, tmp
         assert len(fb.paired) == 1
     assert any("exists" in line and ".key" in line for line in out)
     assert any(line.startswith("front-door sign-in: user owner") for line in out)
+
+
+# ---------------------------------------------------------------- one settings file per install
+def test_compose_writes_only_the_env_file_byte_for_byte_as_before(pki: PKI, tmp_path: Path) -> None:
+    """HUE_BRIDGE_UI_HOME unset: no settings.json, and hue_bridge_ui.env has exactly the bytes setup always wrote.
+    A settings.json already in the folder is not read and not touched."""
+    data = tmp_path.resolve()
+    stray = data / "settings.json"
+    stray.write_text(json.dumps({"HUE_BRIDGE_UI_DB": "/data/other.db", "HUE_BRIDGE_UI_OWNER": "ace"}))
+    before = stray.read_bytes()
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, []) == 0
+    assert stray.read_bytes() == before
+    stray.unlink()
+    assert {p.name for p in data.iterdir() if p.is_file()} == {"hue_bridge_ui.env", "frontdoor.secret",
+                                                               "frontdoor.password"}
+    k = data / "keys"
+    assert (data / "hue_bridge_ui.env").read_text() == (
+        "# written by `hue_bridge_ui setup`; sourced by compose.example.yaml's entrypoint. No secrets in here.\n"
+        f"HUE_BRIDGE_UI_BRIDGES={BID}@{target}\n"
+        f"HUE_BRIDGE_UI_SECRET_FILE={data / 'frontdoor.secret'}\n"
+        f"HUE_BRIDGE_UI_CLIENTKEYFILE_{BID}={k / (BID + '.clientkey')}\n"
+        f"HUE_BRIDGE_UI_KEYFILE_{BID}={k / (BID + '.key')}\n")
+
+
+def _addon(data: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    monkeypatch.setenv("HUE_BRIDGE_UI_HOME", str(data))
+    return data / "settings.json"
+
+
+def test_addon_writes_only_settings_json_and_serve_reads_it(pki: PKI, tmp_path: Path,
+                                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    out: list[str] = []
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, out) == 0
+    assert not (data / "hue_bridge_ui.env").exists()
+    assert json.loads(sj.read_text()) == {
+        "HUE_BRIDGE_UI_BRIDGES": f"{BID}@{target}",
+        f"HUE_BRIDGE_UI_CLIENTKEYFILE_{BID}": str(data / "keys" / f"{BID}.clientkey"),
+        f"HUE_BRIDGE_UI_KEYFILE_{BID}": str(data / "keys" / f"{BID}.key")}
+    # Home Assistant is the add-on's door: no front-door secret and no password (nothing reads them there)
+    assert {p.name for p in data.rglob("*") if p.is_file()} == {"settings.json", f"{BID}.key", f"{BID}.clientkey"}
+    assert not any("password" in line or "secret" in line for line in out)
+    assert stat.S_IMODE(sj.stat().st_mode) == 0o600 and out[-1] == "done: 3 file(s) written"
+    assert [b.bridge_id for b in load({"HUE_BRIDGE_UI_HOME": str(data)}).bridges] == [BID]
+
+
+def test_addon_drops_a_front_door_secret_left_in_settings_json(pki: PKI, tmp_path: Path,
+                                                               monkeypatch: pytest.MonkeyPatch) -> None:
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    sj.write_text(json.dumps({"HUE_BRIDGE_UI_SECRET_FILE": str(data / "frontdoor.secret")}))
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, []) == 0
+    assert "HUE_BRIDGE_UI_SECRET_FILE" not in json.loads(sj.read_text())
+    assert not (data / "frontdoor.secret").exists() and not (data / "frontdoor.password").exists()
+
+
+def test_addon_offline_demo_writes_only_settings_json(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    assert setup.run(data, [], say=lambda s: None, discover=list, offline=Path("/fx")) == 0
+    assert not (data / "hue_bridge_ui.env").exists()
+    assert json.loads(sj.read_text())["HUE_BRIDGE_UI_OFFLINE"] == "/fx"
+
+
+def test_addon_rerun_keeps_a_bridge_address_edited_in_settings_json(pki: PKI, tmp_path: Path,
+                                                                    monkeypatch: pytest.MonkeyPatch) -> None:
+    """The bridge moved (DHCP) and the user fixed its address in settings.json; a re-run checks
+    the bridge at the new address and keeps it, and pairs nothing new."""
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    with bridge(pki, link_button=True) as (fb, target):
+        assert _run(data, target, pki, []) == 0
+        (key, _ck), = fb.paired.items()
+    moved = FakeBridge(dump=_dump(BID), key=key)
+    with serve(moved, pki.leaf_cert, pki.leaf_key) as port:
+        new = f"127.0.0.1:{port}"
+        sj.write_text(json.dumps(json.loads(sj.read_text()) | {"HUE_BRIDGE_UI_BRIDGES": f"{BID}@{new}"}))
+        assert setup.run(data, [], ca=pki.ca, say=lambda s: None, discover=list) == 0
+        assert not moved.paired
+    assert json.loads(sj.read_text())["HUE_BRIDGE_UI_BRIDGES"] == f"{BID}@{new}"
+    assert not (data / "hue_bridge_ui.env").exists()
+
+
+def test_addon_rerun_keeps_a_db_path_and_fences_edited_in_settings_json(pki: PKI, tmp_path: Path,
+                                                                       monkeypatch: pytest.MonkeyPatch) -> None:
+    """A DB path, owner and fences set by hand in settings.json survive a re-run that does not
+    touch them (setup never decides owner or the fences)."""
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    mine = {"HUE_BRIDGE_UI_DB": str(data / "house.db"), "HUE_BRIDGE_UI_OWNER": "ace",
+            "HUE_BRIDGE_UI_WRITABLE_BRIDGES": "none", "HUE_BRIDGE_UI_EFFECTS_BRIDGES": "none"}
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, []) == 0
+        sj.write_text(json.dumps(json.loads(sj.read_text()) | mine))
+        assert _run(data, target, pki, []) == 0
+    after = json.loads(sj.read_text())
+    assert {k: after.get(k) for k in mine} == mine and after["HUE_BRIDGE_UI_BRIDGES"] == f"{BID}@{target}"
+    assert not (data / "hue_bridge_ui.env").exists()
+
+
+def test_addon_ignores_an_env_file_in_the_data_folder(pki: PKI, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A hue_bridge_ui.env left in the folder is neither read nor rewritten on the add-on."""
+    data = tmp_path.resolve()
+    envfile = data / "hue_bridge_ui.env"
+    envfile.write_text("HUE_BRIDGE_UI_DB=/data/old.db\nHUE_BRIDGE_UI_BRIDGES=001788FFFE00BEEF@192.0.2.9\n")
+    before = envfile.read_bytes()
+    sj = _addon(data, monkeypatch)
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, []) == 0
+    assert envfile.read_bytes() == before
+    after = json.loads(sj.read_text())
+    assert after["HUE_BRIDGE_UI_BRIDGES"] == f"{BID}@{target}" and "HUE_BRIDGE_UI_DB" not in after
+
+
+def test_addon_home_naming_another_folder_than_data_refuses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    data, other = tmp_path / "data", tmp_path / "other"
+    monkeypatch.setenv("HUE_BRIDGE_UI_HOME", str(other))
+    out: list[str] = []
+    assert setup.run(data, [], say=out.append, discover=list, offline=Path("/fx")) == 2
+    assert out == [(f"refused: HUE_BRIDGE_UI_HOME is {other} but the data directory is {data.resolve()}; "
+                    "they must be the same folder")]
+    assert not data.exists() and not other.exists()
+
+
+def test_addon_malformed_settings_json_refuses_setup_and_is_left_alone(tmp_path: Path,
+                                                                       monkeypatch: pytest.MonkeyPatch) -> None:
+    data = tmp_path.resolve()
+    sj = _addon(data, monkeypatch)
+    sj.write_text('{"HUE_BRIDGE_UI_WRITABLE_BRIDGES": 1}')
+    before = _snapshot(data)
+    out: list[str] = []
+    assert setup.run(data, [], say=out.append, discover=list, offline=Path("/fx")) == 2
+    assert len(out) == 1 and out[0].startswith("refused: ") and "HUE_BRIDGE_UI_WRITABLE_BRIDGES" in out[0]
+    assert _snapshot(data) == before
+
+
+def test_upgrade_a_folder_from_todays_setup_is_unchanged_by_a_rerun(pki: PKI, tmp_path: Path) -> None:
+    """A Compose folder written by today's setup: a re-run (HOME unset) rewrites nothing and creates no settings.json;
+    the sourced env file loads the same settings as before."""
+    data = tmp_path / "data"
+    with bridge(pki, link_button=True) as (_fb, target):
+        assert _run(data, target, pki, []) == 0
+        old = _snapshot(data)
+        before = load(setup.read_env(data / "hue_bridge_ui.env"))
+        out: list[str] = []
+        assert _run(data, target, pki, out) == 0
+    assert _snapshot(data) == old and out[-1] == "done: everything exists, nothing written"
+    after = load(setup.read_env(data / "hue_bridge_ui.env"))
+    assert (after.bridges, after.db_path, after.secret_file) == (before.bridges, before.db_path, before.secret_file)

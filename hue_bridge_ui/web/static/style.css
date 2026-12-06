@@ -428,6 +428,11 @@ button.orb,.chip[data-act],.scard .recall{cursor:pointer}
 .swt .mini input{width:20px;height:20px;accent-color:var(--warm)}
 .field select{width:auto;min-width:140px;justify-self:start;appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%) right 18px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink-2) 50%) right 12px center/6px 6px no-repeat,var(--slate-2)}
 .field input[type=text]{max-width:420px}
+/* the Pair page (add-on mode): one column, input, button and the result in place, spaced as one group */
+.pairform{display:grid;gap:12px;justify-items:start;max-width:420px}
+.pairform .field,.pairform .field input{width:100%}
+.pairform .wnote{justify-self:stretch;overflow-wrap:anywhere}
+.pairform .sheetbtns{margin:0}
 .swt .nm{position:relative;z-index:1}
 .stops{display:flex;flex-wrap:wrap;gap:6px}
 .swt{position:relative}

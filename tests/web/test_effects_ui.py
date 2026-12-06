@@ -665,6 +665,15 @@ def test_cross_origin_and_csrf_refused(app: App, path: str) -> None:
     assert r.status_code == 403
     r = _post(app, path, json={}, headers={"host": "evil.example"})
     assert r.status_code == 400
+    # Origin null is accepted only with Sec-Fetch-Site: same-origin, and a write still needs the CSRF header
+    for site in ("cross-site", "same-site"):
+        r = _post(app, path, json={}, headers={"origin": "null", "sec-fetch-site": site})
+        assert r.status_code == 403 and r.json()["reason"] == "cross_origin", site
+    r = _post(app, path, json={}, headers={"origin": "null"})
+    assert r.status_code == 403 and r.json()["reason"] == "cross_origin"
+    r = _post(app, path, json={}, headers={"origin": "null", "sec-fetch-site": "same-origin",
+                                           "x-hue-bridge-ui-csrf": "wrong"})
+    assert r.status_code == 403 and r.json()["reason"] == "csrf"
     assert not app.engine.calls
 
 
@@ -712,7 +721,7 @@ def test_js_installed_sequence_shows_in_place_and_the_draft_empties() -> None:
     # is emptied for the next one instead of frozen; Undo uninstalls and removes that row
     seq = JS[JS.index('const seq = document.getElementById("fxseq")'):JS.index("const clearAll")]
     assert "seqList.prepend(row); wireRow(row);" in seq and "steps.length = 0; draw();" in seq
-    assert 'linkNote(sb, `Installed ${name}.`, "ok", `/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`, "See the receipt")' in seq
+    assert 'linkNote(sb, `Installed ${name}.`, "ok", `${BASE}/automations/${seq.dataset.b}/receipt/${rec.receipt_id}`, "See the receipt")' in seq
     undo = seq[seq.index('toast("Installed sequence"'):]
     assert "/uninstall`" in undo and "row.remove();" in undo
 

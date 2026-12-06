@@ -2,7 +2,7 @@
 {%- import "_ui.html" as ui -%}
 {% block title %}{{ b.name }} advanced · {% endblock %}
 {% block body %}
-<a class="back" href="/bridge/{{ b.slug }}">{{ ui.icon("back") }}{{ b.name }}</a>
+<a class="back" href="{{ base() }}/bridge/{{ b.slug }}">{{ ui.icon("back") }}{{ b.name }}</a>
 <section>
   <div class="hgroup"><div><h2>{{ b.name }} <small class="caps">advanced, read-only</small></h2><div class="sub">Who made each item: Hue Bridge UI, another app, or the house itself (lights, sensors and rooms every app shares). Hue Bridge UI changes only what it made.</div></div></div>
   {#- the ownership verdicts in words a house owner uses; the badge classes stay the verdicts -#}

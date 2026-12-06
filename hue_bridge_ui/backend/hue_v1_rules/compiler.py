@@ -31,7 +31,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -1159,7 +1160,21 @@ def concrete_ref_tags(bodies: Iterable[Mapping[str, Any]], view: BridgeView) -> 
     return out
 
 
+@contextmanager
+def _ids_at(where: str) -> Iterator[None]:
+    """A source id the bridge could never have (`SENSOR_ID`, `x1`) is a refusal that names where it is, not a crash."""
+    try:
+        yield
+    except AddressError as e:
+        raise CompileError(Reason.MISSING, f"{where}: {e}; use an id from this bridge") from None
+
+
 def compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
+    with _ids_at("source"):
+        return _compile_automation(source, view)
+
+
+def _compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
     c = _Ctx(source, view)
     for v in source.virtuals:
         c.memory[f"v_{v.name}"] = (f"virtual:{v.name}", v.flag, v.initial)
@@ -1168,15 +1183,18 @@ def compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
     gate: list[Cond] = []
     if source.gated:
         gate.append({"address": f"/sensors/{REF_PREFIX}gate/state/flag", "operator": "eq", "value": "true"})
-    common = [_restriction(c, r) for r in source.restrictions] + gate
+    with _ids_at("restrictions"):
+        common = [_restriction(c, r) for r in source.restrictions] + gate
     # hold synthesis first: the reset/arm rules belong to the button, not to one program
-    for p in source.programs:
-        t = p.trigger
-        if isinstance(t, Button) and t.gesture in (Gesture.hold, Gesture.long_release) and not _native_hold(c, t) \
-                and not _is_tap(c, t.sensor):
-            _hold_mem(c, t.sensor, t.button)
     for i, p in enumerate(source.programs):
-        _program(c, i, p, common, gate)
+        t = p.trigger
+        with _ids_at(f"program {i + 1} trigger"):
+            if isinstance(t, Button) and t.gesture in (Gesture.hold, Gesture.long_release) \
+                    and not _native_hold(c, t) and not _is_tap(c, t.sensor):
+                _hold_mem(c, t.sensor, t.button)
+    for i, p in enumerate(source.programs):
+        with _ids_at(f"program {i + 1}"):
+            _program(c, i, p, common, gate)
 
     ops: list[PlanOp] = []
     for sym, (role, flag, initial) in c.memory.items():

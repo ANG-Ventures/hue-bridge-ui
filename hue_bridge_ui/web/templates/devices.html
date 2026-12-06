@@ -4,8 +4,8 @@
 {% block body %}
 <section>
   <div class="hgroup"><div><h2>Devices</h2>{#- one line on a phone; the full breakdown is the line's title -#}
-  <div class="sub num devsum" title="{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer }} dimmers · {{ counts.wall }} wall modules · {{ counts.dial }} tap dials · {{ counts.motion }} motion sensors ({{ counts.motion_indoor }} indoor, {{ counts.motion_outdoor }} outdoor) · across {{ house.bridges|length }} bridges">{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer + counts.wall + counts.dial }} switches · {{ counts.motion }} sensors</div></div></div>
-  <form class="searchrow" method="get" action="/devices" role="search">{{ ui.icon("search") }}<input type="search" name="q" value="{{ q }}" placeholder="Search name, product, room" aria-label="Search devices on every bridge">{% if q %}<a class="clr" href="/devices" aria-label="Clear search">×</a>{% endif %}</form>
+  <div class="sub num devsum" title="{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer }} dimmers · {{ counts.wall }} wall modules · {{ counts.dial }} tap dials · {{ counts.motion }} motion sensors ({{ counts.motion_indoor }} indoor, {{ counts.motion_outdoor }} outdoor) · across {{ house.bridges|length }} bridges">{{ counts.lights }} lights · {{ counts.plugs }} plugs · {{ counts.dimmer + counts.wall + counts.dial }} switches · {{ counts.motion }} sensors</div></div>{% if pair_on %}<a class="pbtn" href="{{ base() }}/pair">Pair another bridge</a>{% endif %}</div>
+  <form class="searchrow" method="get" action="{{ base() }}/devices" role="search">{{ ui.icon("search") }}<input type="search" name="q" value="{{ q }}" placeholder="Search name, product, room" aria-label="Search devices on every bridge">{% if q %}<a class="clr" href="{{ base() }}/devices" aria-label="Clear search">×</a>{% endif %}</form>
   <div class="bridges">
   {%- for s in sections %}{% set b = s.b %}
     <section class="bridge{{ ' open' if s.open }}" id="br-{{ b.slug }}">
@@ -21,7 +21,7 @@
         {{ kind("Sensors", s.sensors, "dev", b) }}
         {{ kind("Plugs", s.plugs, "lamp", b) }}
         {%- if not s.total %}<p class="hint">Nothing on this bridge.</p>{% endif %}
-        <p class="hint"><a href="/bridge/{{ b.slug }}">{{ b.name }}: capacity, rules by owner, counts →</a></p>
+        <p class="hint"><a href="{{ base() }}/bridge/{{ b.slug }}">{{ b.name }}: capacity, rules by owner, counts →</a></p>
       </div>
       {%- endif %}
     </section>

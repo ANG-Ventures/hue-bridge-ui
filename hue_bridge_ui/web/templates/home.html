@@ -4,7 +4,7 @@
 {%- set n_on = house.lights|selectattr("on")|list|length -%}
 <section>
   <div class="hgroup"><div><h2>Home</h2><div class="sub num">{{ n_on }} of {{ house.lights|length }} lights on · {{ house.groups|selectattr("type", "equalto", "Room")|list|length }} rooms, {{ house.groups|selectattr("type", "equalto", "Zone")|list|length }} zones</div></div>
-    <nav class="seg" aria-label="Show"><a href="/?f=all" class="{{ 'on' if flt == 'all' }}">All</a><a href="/?f=room" class="{{ 'on' if flt == 'room' }}">Rooms</a><a href="/?f=zone" class="{{ 'on' if flt == 'zone' }}">Zones</a></nav></div>
+    <nav class="seg" aria-label="Show"><a href="{{ base() }}/?f=all" class="{{ 'on' if flt == 'all' }}">All</a><a href="{{ base() }}/?f=room" class="{{ 'on' if flt == 'room' }}">Rooms</a><a href="{{ base() }}/?f=zone" class="{{ 'on' if flt == 'zone' }}">Zones</a></nav></div>
 
   <div class="favs">
     <div class="favrow"><span class="caps">Pinned</span><div class="favstrip">

@@ -21,6 +21,7 @@ from hue_bridge_ui.capacity import capacity_rows
 from hue_bridge_ui.core.address import Class, Resource
 from hue_bridge_ui.core.scenestamp import scene_stamp
 from hue_bridge_ui.core.tag import tag_of
+from hue_bridge_ui.web.ingress import u
 from hue_bridge_ui.web.colour import (MATTE, RGB, GroupColour, ct_to_rgb, describe, group_colour, hue_to_xy, is_whiteish,
                                kelvin, light_rgb, mix, xy_to_rgb)
 
@@ -570,7 +571,7 @@ class Scene:
 
     @property
     def edit_href(self) -> str:
-        return f"/scenes/{self.slug}/{self.id}/edit"
+        return u(f"/scenes/{self.slug}/{self.id}/edit")
 
     @property
     def tagged(self) -> bool:
@@ -959,7 +960,7 @@ class Group:
 
     @property
     def href(self) -> str:
-        return f"/room/{self.bridge.slug}/{self.id}"
+        return u(f"/room/{self.bridge.slug}/{self.id}")
 
     @property
     def lit(self) -> list[Light]:
@@ -1066,11 +1067,11 @@ class Device:
 
     @property
     def href(self) -> str:
-        return f"/devices/{self.bridge.slug}/{self.kind}/{self.id}"
+        return u(f"/devices/{self.bridge.slug}/{self.kind}/{self.id}")
 
     @property
     def program_href(self) -> str:
-        return f"/program/{self.bridge.slug}/{self.id}"
+        return u(f"/program/{self.bridge.slug}/{self.id}")
 
 
 @dataclass

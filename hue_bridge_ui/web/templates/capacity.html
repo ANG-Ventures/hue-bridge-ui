@@ -11,7 +11,7 @@
       <p class="hint">{{ b.lights|length }} lights · rules by owner: {{ b.rule_owners["iConnectHue"] }} iConnectHue · {{ b.rule_owners["other app"] }} other app · {{ b.rule_owners["Hue Bridge UI"] }} Hue Bridge UI</p>
       {%- if not live %}<p class="hint"><span class="badge warn">not read</span> /capabilities was not read (offline or bridge unreachable); no numbers are invented.</p>{% endif %}
       {{ ui.meters(paint, rows) }}
-      <p class="hint"><a href="/bridge/{{ b.slug }}/advanced">Rules, sensors, schedules and resource links with ownership →</a></p>
+      <p class="hint"><a href="{{ base() }}/bridge/{{ b.slug }}/advanced">Rules, sensors, schedules and resource links with ownership →</a></p>
     </section>
   {%- endfor %}
   </div>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{%- import "_ui.html" as ui -%}
+{% block title %}Pair a bridge · {% endblock %}
+{% block body %}
+{%- if not first %}<a class="back" href="{{ base() }}/devices">{{ ui.icon("back") }}Devices</a>{% endif %}
+<section class="pair">
+  <div class="hgroup"><div><h2>{{ "Pair a bridge" if first else "Pair another bridge" }}</h2>
+    <div class="sub">Type the bridge's address, then press the round link button on top of the bridge when asked.</div></div></div>
+  <form class="pairform section" id="pairform">
+    <label class="field"><span class="caps">Bridge address</span><input type="text" name="address" required maxlength="253" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.20" aria-label="Bridge address"></label>
+    <div class="sheetbtns"><button type="submit" class="pbtn pri">Pair this bridge</button></div>
+    <p class="wnote" role="status" aria-live="polite" hidden></p>
+  </form>
+  <p class="hint">The address is in the Hue app: Settings, My Hue system, then the i beside the bridge. Hue Bridge UI restarts by itself once the bridge is paired.</p>
+</section>
+{% endblock %}

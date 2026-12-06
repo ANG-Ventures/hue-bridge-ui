@@ -5,13 +5,13 @@
 {%- set bq = ("&bridge=" ~ sel.slug) if sel else "" -%}
 <section>
   <div class="hgroup"><div><h2>Switches &amp; sensors</h2><div class="sub num">{{ counts.dimmer }} dimmers · {{ counts.wall }} wall modules · {{ counts.dial }} tap dials · {{ counts.motion }} motion sensors · open one to see its programmer</div></div>
-    <nav class="seg" aria-label="Kind"><a href="/switches{{ ('?bridge=' ~ sel.slug) if sel }}" class="{{ 'on' if not kind }}">All</a><a href="/switches?kind=dimmer{{ bq }}" class="{{ 'on' if kind == 'dimmer' }}">Dimmers</a><a href="/switches?kind=wall{{ bq }}" class="{{ 'on' if kind == 'wall' }}">Wall</a><a href="/switches?kind=dial{{ bq }}" class="{{ 'on' if kind == 'dial' }}">Dials</a><a href="/switches?kind=motion{{ bq }}" class="{{ 'on' if kind == 'motion' }}">Motion</a></nav></div>
+    <nav class="seg" aria-label="Kind"><a href="{{ base() }}/switches{{ ('?bridge=' ~ sel.slug) if sel }}" class="{{ 'on' if not kind }}">All</a><a href="{{ base() }}/switches?kind=dimmer{{ bq }}" class="{{ 'on' if kind == 'dimmer' }}">Dimmers</a><a href="{{ base() }}/switches?kind=wall{{ bq }}" class="{{ 'on' if kind == 'wall' }}">Wall</a><a href="{{ base() }}/switches?kind=dial{{ bq }}" class="{{ 'on' if kind == 'dial' }}">Dials</a><a href="{{ base() }}/switches?kind=motion{{ bq }}" class="{{ 'on' if kind == 'motion' }}">Motion</a></nav></div>
   {{ ui.bridge_chips(house, "/switches", sel.slug if sel else "", ("&kind=" ~ kind) if kind else "") }}
   <div class="acclist">
   {%- for d in accs %}
     <a class="acc" href="{{ d.program_href }}"><span class="dev">{{ ui.icon(d.kind) }}</span><span><span class="t">{{ d.name }}</span><span class="s">{{ ui.battery(paint, d) }} · {{ d.bridge.cue }}{% if d.kind == "motion" and d.presence %} · <span class="warm-t">motion now</span>{% endif %}{% if not d.reachable %} · <span class="bad-t">unreachable</span>{% endif %}</span></span></a>
   {%- else %}<p class="hint">No accessory of this kind on {{ "this bridge" if sel else "any bridge" }}.</p>{% endfor %}
   </div>
-  <div class="section"><a class="cta" href="/automations"><div><b>Installed programs and the generic editor</b><span>What Hue Bridge UI has installed per bridge, each with its receipt; any automation the model can express, as JSON</span></div>{{ ui.icon("chev") }}</a></div>
+  <div class="section"><a class="cta" href="{{ base() }}/automations"><div><b>Installed programs and the generic editor</b><span>What Hue Bridge UI has installed per bridge, each with its receipt; any automation the model can express, as JSON</span></div>{{ ui.icon("chev") }}</a></div>
 </section>
 {% endblock %}

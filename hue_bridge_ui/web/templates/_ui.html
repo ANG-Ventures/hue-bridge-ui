@@ -25,7 +25,7 @@
 {%- macro tgt(wr, kind, bid, id, lock=False) %} data-k="{{ kind }}" data-b="{{ bid }}" data-id="{{ id }}"{% if bid not in wr %} data-ro="1"{% endif %}{% if lock %} data-lock="1"{% endif %}{%- endmacro %}
 
 {#- a light an effect is driving says so, and its direct controls answer "stop the effect first" -#}
-{%- macro in_effect() -%}<a class="fxribbon" href="/effects?tab=running">In effect · stop the effect first</a>{%- endmacro %}
+{%- macro in_effect() -%}<a class="fxribbon" href="{{ base() }}/effects?tab=running">In effect · stop the effect first</a>{%- endmacro %}
 
 {%- macro orb(paint, gc, label, size="", t="") -%}
 <button type="button" class="orb {{ size }}{% if gc.on %} on {{ paint.c(gc.rgb) }}{% endif %}" data-act="toggle"{{ t }} aria-pressed="{{ 'true' if gc.on else 'false' }}" aria-label="{{ label }}">{{ icon("power") }}</button>
@@ -83,7 +83,7 @@
 {%- endmacro %}
 
 {%- macro lamp_row(paint, b, lt) -%}
-<a data-ls="{{ lt.ls_token }}" class="drow{% if lt.on and lt.reachable %} {{ paint.c(lt.rgb) }}{% else %} dark{% endif %}" href="/devices/{{ b.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}">
+<a data-ls="{{ lt.ls_token }}" class="drow{% if lt.on and lt.reachable %} {{ paint.c(lt.rgb) }}{% else %} dark{% endif %}" href="{{ base() }}/devices/{{ b.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}">
   {%- if lt.plug %}<span class="dev">{{ icon("plug") }}</span>{% else %}<span class="orb sm{% if lt.on %} on {{ paint.c(lt.rgb) }}{% endif %}">{{ icon("power") }}</span>{% endif -%}
   <span><span class="nm">{{ lt.name }}</span><span class="pr">{% if lt.rooms %}<em>{{ lt.rooms|map(attribute="name")|join(", ") }}</em>{% else %}in no room{% endif %} · {{ lt.product }}</span></span>
   <span class="st">{% if not lt.reachable %}<span class="bad-t">unreachable</span>{% elif not lt.on %}Off{% elif lt.plug %}<b>On</b>{% else %}<b>On</b> · {{ lt.pct }}%<br>{{ lt.colour_words }}{% endif %}</span>{{ icon("chev") }}</a>
@@ -91,7 +91,7 @@
 
 {#- one tap switches the open bridge (`?bridge=<slug>`); the selected chip is warm (DESIGN.md chip-selected) -#}
 {%- macro bridge_chips(house, path, selected, extra="") -%}
-<nav class="bchips" aria-label="Bridge">{% for b in house.bridges %}<a class="chip{{ ' chip-selected' if b.slug == selected }}" href="{{ path }}?bridge={{ b.slug }}{{ extra }}"{% if b.slug == selected %} aria-current="true"{% endif %}>{{ b.cue }}</a>{% endfor %}</nav>
+<nav class="bchips" aria-label="Bridge">{% for b in house.bridges %}<a class="chip{{ ' chip-selected' if b.slug == selected }}" href="{{ base() }}{{ path }}?bridge={{ b.slug }}{{ extra }}"{% if b.slug == selected %} aria-current="true"{% endif %}>{{ b.cue }}</a>{% endfor %}</nav>
 {%- endmacro %}
 
 {#- per-class capacity rows (`hue_bridge_ui.capacity.capacity_rows`): used / total, reserve floor, usable by Hue Bridge UI -#}

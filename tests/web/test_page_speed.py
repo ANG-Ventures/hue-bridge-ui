@@ -313,7 +313,8 @@ def test_static_urls_carry_a_hash_and_are_immutable_html_is_no_store(rig: Rig) -
         assert bare.headers["cache-control"] == "no-store" and bare.content == r.content
         assert rig.c.get(u.split("?")[0] + "?v=0000000000000000", headers=H).headers["cache-control"] == "no-store"
     css = rig.c.get(next(u for u in urls if "style.css" in u), headers=H).text
-    fonts = re.findall(r"url\((/static/fonts/[^)]+)\)", css)
+    # relative to /static/style.css, so they resolve under an add-on path prefix too
+    fonts = ["/static/" + f for f in re.findall(r"url\(([^)]+)\)", css)]
     assert len(fonts) == 5 and all(re.fullmatch(r"/static/fonts/[a-z0-9-]+\.woff2\?v=[0-9a-f]{16}", f) for f in fonts)
     for f in fonts:
         fr = rig.c.get(f, headers=H)

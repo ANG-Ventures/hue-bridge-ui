@@ -96,6 +96,9 @@ class Runtime:
         self._sched_stop = threading.Event()
         self._sched_thread: threading.Thread | None = None
         self._import_thread: threading.Thread | None = None
+        self.pairing: Any = None  # add-on mode: the page's pairing job (`pairing_job`)
+        self.restart_requested = False  # a bridge was paired: `main` re-execs into the live house
+        self._server: Any = None
 
     # ------------------------------------------------------------------ lifecycle
     def __enter__(self) -> Runtime:
@@ -135,6 +138,22 @@ class Runtime:
             c.close()
         self.prefs.close()
         self.cache.close()
+
+    def request_restart(self) -> None:
+        """After a pairing: stop serving, then `main` re-execs the same command (the live house with the new bridge)."""
+        self.restart_requested = True
+        if self._server is not None:
+            self._server.should_exit = True
+
+    def pairing_job(self) -> Any:
+        """The Pair page's job, add-on mode only (HUE_BRIDGE_UI_INGRESS=1 with HUE_BRIDGE_UI_HOME): None elsewhere."""
+        from hue_bridge_ui.config import addon
+        if self.pairing is None and addon(self.settings.env):
+            from hue_bridge_ui.pairing import PairingJob
+            self.pairing = PairingJob(Path(self.settings.env["HUE_BRIDGE_UI_HOME"]),
+                                      ca=self.settings.ca_path or DEFAULT_CA, restart=self.request_restart,
+                                      boot=self.started_at)
+        return self.pairing
 
     # ------------------------------------------------------------------ alerts
     def alert(self, kind: str, bridge_id: str, detail: str) -> None:
@@ -498,6 +517,7 @@ class Runtime:
         mode = "offline" if self.settings.offline is not None else "live"
         effects_open = {bid: len(v2.store.open_ops(bid)) for bid, (v2, _) in self.effects.items()}
         return {"ok": ok and bool(bridges), "mode": mode, "uptime_s": round(now - self.started_at, 1),
+                "started_at": self.started_at,
                 "bridges": bridges, "recent_alerts": alerts, "effects_open": effects_open}
 
     def state(self) -> dict[str, Any]:
@@ -519,10 +539,15 @@ def build_app(rt: Runtime) -> Any:
     from hue_bridge_ui.web.app import create_app
 
     s = rt.settings
-    return create_app(rt, secret=s.secret(), principals=s.principals, allowed_hosts=s.allowed_hosts,
+    # add-on mode has no Caddy and reads no secret file: the door is the Supervisor peer check, and `secret` is an
+    # unused random value create_app never compares against
+    secret = os.urandom(32) if s.ingress else s.secret()
+    return create_app(rt, secret=secret, principals=s.principals, allowed_hosts=s.allowed_hosts,
+                      ingress=owner(s.env) if s.ingress else None,
                       pins=rt.prefs.pins, pin=rt.prefs.set, control=rt.control(), events=None if s.offline is not None else rt.events,
                       refresh=rt.refresh, programs=rt.programs(), effects=rt.effects_engine(),
-                      obligations=rt.obligations(), cleanup=rt.cleanup(), offline=s.offline is not None)
+                      obligations=rt.obligations(), cleanup=rt.cleanup(), offline=s.offline is not None,
+                      pairing=rt.pairing_job(), first_run=not s.bridges and s.offline is None)
 
 
 def bind_listener(rt: Runtime) -> Any:
@@ -565,6 +590,7 @@ def serve(rt: Runtime) -> None:
     config = uvicorn.Config(app, fd=s.fileno(), log_level="info", proxy_headers=False,
                             server_header=False, date_header=False, timeout_graceful_shutdown=3)
     server = uvicorn.Server(config)
+    rt._server = server  # a finished pairing stops it (`request_restart`)
     try:
         server.run()
     finally:
@@ -606,6 +632,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.cmd == "pin":
         return _pin(args.op, args.ref)
     _logging()
+    env0 = dict(os.environ)  # before `load` folds settings.json in: a re-exec must read the file afresh
+    rt: Runtime | None = None
     try:
         settings = load(offline=args.offline)
         with Runtime(settings) as rt:
@@ -620,12 +648,31 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (ApiVersionError, ConfigError) as e:
         log.critical("refusing to start: %s", e)
         return 2
+    if rt is not None and rt.restart_requested:
+        _reexec(argv, env0)
     return 0
+
+
+def _reexec(argv: Sequence[str], env: Mapping[str, str]) -> None:
+    """Replace this process with the same `serve` (the add-on's pairing). Re-exec, not exit-and-loop: the app stays
+    the process the Supervisor's SIGTERM reaches (run.sh `exec`s it), keeps run.sh's dropped privileges, and its
+    sockets do not survive the exec (Python opens them non-inheritable)."""
+    log.warning("bridge paired: restarting into the live house")
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.execve(sys.executable, [sys.executable, "-m", "hue_bridge_ui", *argv], dict(env))
 
 
 def _pin(op: str, ref: str) -> int:
     from hue_bridge_ui.config import Settings as _S
-    db = Path(os.environ.get("HUE_BRIDGE_UI_DB") or _S.db_path)
+    from hue_bridge_ui.config import read_settings_file
+    try:  # the DB `serve` uses: the environment's when set, else settings.json's (HUE_BRIDGE_UI_HOME), else the default
+        filed = read_settings_file(os.environ)
+    except ConfigError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    name = "HUE_BRIDGE_UI_DB"
+    db = Path((os.environ[name] if name in os.environ else filed.get(name)) or _S.db_path)
     store = PinStore(db)
     try:
         if op == "ls":

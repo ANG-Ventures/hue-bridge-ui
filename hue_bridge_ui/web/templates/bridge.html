@@ -2,7 +2,7 @@
 {%- import "_ui.html" as ui -%}
 {% block title %}{{ b.name }} · {% endblock %}
 {% block body %}
-<a class="back" href="/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
+<a class="back" href="{{ base() }}/devices?bridge={{ b.slug }}">{{ ui.icon("back") }}Devices</a>
 <section>
   <div class="hgroup"><div><h2>{{ b.name }}</h2><div class="sub num">{% if b.ip %}<b>{{ b.ip }}</b> · {% endif %}API {{ b.apiversion or "?" }} · {{ b.cue }}{% if not b.reachable %} · <span class="bad-t">unreachable</span>{% endif %}</div></div></div>
   <div class="bpage">
@@ -31,10 +31,10 @@
         </dl>
       </div>
       <div class="section links">
-        <a class="cta" href="/devices?bridge={{ b.slug }}"><div><b>Devices</b><span>Lights, switches, sensors and plugs on {{ b.name }}</span></div>{{ ui.icon("chev") }}</a>
-        <a class="cta" href="/switches?bridge={{ b.slug }}"><div><b>Switches &amp; sensors</b><span>Open one to see its programmer</span></div>{{ ui.icon("chev") }}</a>
-        <a class="cta" href="/scenes"><div><b>Scenes</b><span>Every scene, grouped by room</span></div>{{ ui.icon("chev") }}</a>
-        <a class="cta" href="/bridge/{{ b.slug }}/advanced"><div><b>Advanced</b><span>Rules, sensors, schedules and resource links with ownership</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="{{ base() }}/devices?bridge={{ b.slug }}"><div><b>Devices</b><span>Lights, switches, sensors and plugs on {{ b.name }}</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="{{ base() }}/switches?bridge={{ b.slug }}"><div><b>Switches &amp; sensors</b><span>Open one to see its programmer</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="{{ base() }}/scenes"><div><b>Scenes</b><span>Every scene, grouped by room</span></div>{{ ui.icon("chev") }}</a>
+        <a class="cta" href="{{ base() }}/bridge/{{ b.slug }}/advanced"><div><b>Advanced</b><span>Rules, sensors, schedules and resource links with ownership</span></div>{{ ui.icon("chev") }}</a>
       </div>
     </div>
   </div>

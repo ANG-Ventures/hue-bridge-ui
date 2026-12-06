@@ -3,15 +3,15 @@
 {% block title %}Scenes · {% endblock %}
 {% block body %}
 <section>
-  <div class="hgroup"><div><h2>Scenes</h2><div class="sub num">{{ house.scenes|length }} scenes across {{ house.bridges|length }} bridges{% if focus %} · showing {{ focus.name }} · <a href="/scenes">all rooms</a>{% endif %}</div></div></div>
-  <form class="searchrow" method="get" action="/scenes" role="search">{{ ui.icon("search") }}{% if focus %}<input type="hidden" name="room" value="{{ focus.bridge.slug }}/{{ focus.id }}">{% endif %}<input type="search" name="q" value="{{ q }}" placeholder="Search scenes by name or room" aria-label="Search scenes">{% if q %}<a class="clr" href="/scenes{% if focus %}?room={{ focus.bridge.slug }}/{{ focus.id }}{% endif %}" aria-label="Clear search">×</a>{% endif %}</form>
+  <div class="hgroup"><div><h2>Scenes</h2><div class="sub num">{{ house.scenes|length }} scenes across {{ house.bridges|length }} bridges{% if focus %} · showing {{ focus.name }} · <a href="{{ base() }}/scenes">all rooms</a>{% endif %}</div></div></div>
+  <form class="searchrow" method="get" action="{{ base() }}/scenes" role="search">{{ ui.icon("search") }}{% if focus %}<input type="hidden" name="room" value="{{ focus.bridge.slug }}/{{ focus.id }}">{% endif %}<input type="search" name="q" value="{{ q }}" placeholder="Search scenes by name or room" aria-label="Search scenes">{% if q %}<a class="clr" href="{{ base() }}/scenes{% if focus %}?room={{ focus.bridge.slug }}/{{ focus.id }}{% endif %}" aria-label="Clear search">×</a>{% endif %}</form>
   {%- for x in groups %}
   <details class="sgroup"{{ " open" if open_all }}>
     <summary class="sh"><span class="t">{{ x.title }}<small>{{ x.scenes|length }}{% if x.g %} · {{ x.g.type|lower }} · {{ x.b.cue }}{% endif %}</small></span>
       {%- set cards = scene_cards(x.scenes) %}
       <span class="pv">{% for cd in cards[:5] %}<i class="{{ paint.bands(cd.bands) }}"></i>{% endfor %}</span>{{ ui.icon("down") }}</summary>
     <div class="sb">
-      {%- if x.g %}<p><a class="newscene" href="/scenes/new?room={{ x.b.slug }}/{{ x.g.id }}">{{ ui.icon("plus") }}New scene in {{ x.g.name }}</a></p><br>{% endif %}
+      {%- if x.g %}<p><a class="newscene" href="{{ base() }}/scenes/new?room={{ x.b.slug }}/{{ x.g.id }}">{{ ui.icon("plus") }}New scene in {{ x.g.name }}</a></p><br>{% endif %}
       <div class="scenegrid">{% for cd in cards %}{{ ui.scard(paint, cd, wr) }}{% endfor %}</div>
       {{ ui.note() }}
     </div>

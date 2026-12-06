@@ -102,8 +102,8 @@ run cycle "$C" "    path, wild = _find_cycle(ours, view)" "    path, wild = None
 run address "" "" "" "$T2"
 run address "$C" "    for v in check_targets(res, ctx):" "    for v in []:  # MUTANT: address validation dropped" "$T2"
 run purity "" "" "" "$T3"
-run purity "$C" "def compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
-    c = _Ctx(source, view)" "def compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
+run purity "$C" "def _compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
+    c = _Ctx(source, view)" "def _compile_automation(source: Automation, view: BridgeView) -> CompiledPlan:
     import socket as _s; _s.create_connection(('192.0.2.201', 443), timeout=0.5).close()  # MUTANT: compile calls the bridge
     c = _Ctx(source, view)" "$T3"
 T5="tests/compiler/test_model_detached_json.py::test_light_and_group_with_the_same_id_keep_their_edge"

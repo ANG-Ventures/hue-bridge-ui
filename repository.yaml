@@ -1,0 +1,6 @@
+# Home Assistant add-on repository. In Home Assistant: Settings, Apps, Install app (older versions: Add-ons,
+# Add-on store), the three-dot menu, Repositories, then add https://github.com/ANG-Ventures/hue-bridge-ui.
+# The add-on itself is ha-addon/.
+name: Hue Bridge UI
+url: https://github.com/ANG-Ventures/hue-bridge-ui
+maintainer: Hue Bridge UI

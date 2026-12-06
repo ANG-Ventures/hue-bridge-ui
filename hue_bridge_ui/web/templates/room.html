@@ -3,7 +3,7 @@
 {% block title %}{{ g.name }} · {% endblock %}
 {% block body %}
 {%- set gc = g.colour -%}
-<a class="back" href="/">{{ ui.icon("back") }}Home</a>
+<a class="back" href="{{ base() }}/">{{ ui.icon("back") }}Home</a>
 <div class="roomgrid">
   <div>
     {%- set g_lock = g.lights|selectattr("key", "in", fx_live)|list|length > 0 %}
@@ -24,7 +24,7 @@
         <button type="button" class="pinbtn{{ ' on' if is_pinned }}" disabled aria-pressed="{{ 'true' if is_pinned else 'false' }}" title="This server takes no changes; pins are set with `python -m hue_bridge_ui pin`">{{ ui.icon("pin") }}{{ "Pinned on Home" if is_pinned else "Pin to Home" }}</button>
         {%- endif %}
         {%- if g.lights|selectattr("streamable")|list %}
-        <a class="pinbtn" href="/effects?tab=run&amp;room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("fx") }}Run an effect here</a>
+        <a class="pinbtn" href="{{ base() }}/effects?tab=run&amp;room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("fx") }}Run an effect here</a>
         {%- else %}
         <button type="button" class="pinbtn" disabled aria-describedby="nofx">{{ ui.icon("fx") }}Run an effect here</button><span class="hint nofx" id="nofx">No light in this {{ g.type|lower }} can stream an effect.</span>
         {%- endif %}
@@ -49,7 +49,7 @@
             <div class="dname">{{ lt.name }}</div>
             {%- if lt.has_ct %}{{ ui.ctbar(paint, lt, lt_t) }}{% endif %}
             {%- if lt.has_colour %}{{ ui.huebar(paint, lt, lt_t, dot=True) }}{% endif %}
-            <a class="dlink" href="/devices/{{ g.bridge.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}" aria-label="Open this {{ 'plug' if lt.plug else 'light' }}: {{ lt.name }}"><span>{{ lt.product }}</span><span class="go">Open this {{ 'plug' if lt.plug else 'light' }}{{ ui.icon("chev") }}</span></a>
+            <a class="dlink" href="{{ base() }}/devices/{{ g.bridge.slug }}/{{ 'plug' if lt.plug else 'light' }}/{{ lt.id }}" aria-label="Open this {{ 'plug' if lt.plug else 'light' }}: {{ lt.name }}"><span>{{ lt.product }}</span><span class="go">Open this {{ 'plug' if lt.plug else 'light' }}{{ ui.icon("chev") }}</span></a>
           </div>
         </div>
       {%- endfor %}
@@ -58,13 +58,13 @@
   </div>
   <div>
     {%- set cards = scene_cards(g.scenes) %}
-    <div class="section first"><h3><span class="lab">Scenes<small>{{ cards|length }}</small></span><a class="newscene" href="/scenes/new?room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("plus") }}New scene</a></h3>
+    <div class="section first"><h3><span class="lab">Scenes<small>{{ cards|length }}</small></span><a class="newscene" href="{{ base() }}/scenes/new?room={{ g.bridge.slug }}/{{ g.id }}">{{ ui.icon("plus") }}New scene</a></h3>
       <div class="scenegrid">{% for cd in cards %}{{ ui.scard(paint, cd, wr) }}{% else %}<div class="hint">No scenes are attached to this group on its bridge.</div>{% endfor %}</div>
       {{ ui.note() }}</div>
     <div class="section"><h3>Switches &amp; sensors <small>{{ devices|length }} in this {{ g.type|lower }}</small></h3>
       <div class="drows">{% for d in devices %}{{ ui.device_row(d) }}{% endfor %}</div>
       {%- if not devices %}
-      <a class="cta" href="/switches"><div><b>Program an accessory</b><span>No switch or sensor acts on this {{ g.type|lower }}; pick any in the programmer and point it here.</span></div>{{ ui.icon("chev") }}</a>
+      <a class="cta" href="{{ base() }}/switches"><div><b>Program an accessory</b><span>No switch or sensor acts on this {{ g.type|lower }}; pick any in the programmer and point it here.</span></div>{{ ui.icon("chev") }}</a>
       {%- else %}{% set nb = devices|selectattr("room_by_name")|list|length %}<p class="hint">Matched from what each accessory's enabled rules turn on{% if nb %}; {{ nb }} matched by name (no enabled rule aims at a room){% endif %}.</p>{% endif %}
     </div>
   </div>

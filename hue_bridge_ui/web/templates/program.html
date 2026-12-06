@@ -2,13 +2,13 @@
 {%- import "_ui.html" as ui -%}
 {% block title %}Program {{ d.name }} · {% endblock %}
 {% block body %}
-<a class="back" href="/switches?kind={{ d.kind }}">{{ ui.icon("back") }}Switches</a>
+<a class="back" href="{{ base() }}/switches?kind={{ d.kind }}">{{ ui.icon("back") }}Switches</a>
 <div class="hgroup"><div><div class="caps">Programmer · {{ KINDS[d.kind] }}{% if ro_bridge and not demo %} · <span class="ro-badge">read-only</span>{% endif %}</div>
   <h2>{{ d.name }}</h2><div class="sub">{{ d.product }} · {{ b.name }}{% if d.battery is not none %} · {{ d.battery }}% battery{% endif %} · last event {{ ago(d.lastupdated) }}</div></div></div>
 {{ prog_notes(ro_bridge, gated) }}
 <div class="stage">
   <div class="hw">{{ hardware(d) }}</div>
-  <form class="progform" id="progform" method="get" action="/program/{{ b.slug }}/{{ d.id }}">
+  <form class="progform" id="progform" method="get" action="{{ base() }}/program/{{ b.slug }}/{{ d.id }}">
     <div class="bind target"><div class="lab">Target<small>room or zone</small></div>
       <label class="field"><span class="srm">Room or zone on {{ b.name }}</span>
         <select name="g">{% if not target %}<option value="">Pick a room or zone</option>{% endif %}
@@ -22,7 +22,7 @@
         is in the window at every size; a change re-renders the summary (app.js submits the form) -#}
     <div class="actbar progbar" role="region" aria-label="Preview this program">
       <div class="actbar-what"><span class="caps">In plain words</span><span class="t" data-f="summary">{{ summary }}</span></div>
-      <button type="submit" class="pbtn pri" formaction="/program/{{ b.slug }}/{{ d.id }}/plan">Preview the install</button>
+      <button type="submit" class="pbtn pri" formaction="{{ base() }}/program/{{ b.slug }}/{{ d.id }}/plan">Preview the install</button>
     </div>
     <p class="hint"><button type="submit" class="linkbtn">Update summary</button></p>
   </form>
@@ -128,7 +128,7 @@
 {%- macro device_rules(existing, mine, b) -%}
 <section class="section">
   <div class="hgroup"><div><h3>What runs on this device today</h3><div class="sub">{{ existing|length }} rule{{ "" if existing|length == 1 else "s" }} on {{ b.name }} react to it. Rules another app made are shown, never edited.</div></div></div>
-  {%- if mine %}<div class="rlist mine">{% for r in mine %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }} · <a href="/automations/{{ b.slug }}/receipt/{{ r.id }}">receipt and uninstall</a></span></div>{% endfor %}</div>{% endif %}
+  {%- if mine %}<div class="rlist mine">{% for r in mine %}<div class="ritem"><span class="badge own-ours">Hue Bridge UI</span><span class="nm">{{ r.name }} · {{ r.n }} resources</span><span class="pr">installed {{ r.at }} by {{ r.who }} · receipt {{ r.short }} · <a href="{{ base() }}/automations/{{ b.slug }}/receipt/{{ r.id }}">receipt and uninstall</a></span></div>{% endfor %}</div>{% endif %}
   {%- if existing %}<div class="rlist">{% for r in existing %}<div class="ritem{{ ' off' if r.status == 'disabled' }}"><span class="badge {{ r.cls }}">{{ r.who }}</span><span class="nm">{{ r.name }}{% if r.status == "disabled" %} · disabled{% endif %}{% if r.cls == "own-foreign" %} · read-only{% endif %}</span><span class="pr">{{ r.words }}</span></div>{% endfor %}</div>
   {%- else %}<p class="hint">No rule on {{ b.name }} reacts to this device.</p>{% endif %}
 </section>
