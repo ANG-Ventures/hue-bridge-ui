@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- README rewritten for a first-time reader, both installs up front: Home Assistant add-on and Docker Compose.
+- When pairing times out, the message names the bridge instead of showing its id.
+- On a wide screen the status line in the side rail wraps instead of cutting off the last bridge's name.
+
 ## 0.2.0
 
 - Hue Bridge UI is now also a Home Assistant add-on. Add this repository in Home Assistant's add-on store

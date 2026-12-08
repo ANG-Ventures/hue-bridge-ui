@@ -657,10 +657,11 @@ button.orb:not(:disabled):active,.pal:active{filter:brightness(.85);transform:sc
   .roomgrid:has(.lights)>div:first-child>.section{grid-column:1;grid-row:2;margin-top:0}
   .roomgrid:has(.lights) .section.first{margin-top:0}
 }
-/* in the rail the two pills sit together at the bottom; the status line stays on one line */
+/* in the rail the two pills sit together at the bottom; the status line wraps rather than cut a bridge name (four
+   bridges did not fit one line, 2026-12-06) */
 @media (min-width:900px){
   .cap-pill+.cap-pill{margin-top:-18px}
-  .ro-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;margin-inline:-8px}
+  .ro-note{overflow-wrap:anywhere;font-size:11px;margin-inline:-8px}
 }
 
 /* the page's action on screen, plain words, a smaller drawing on a phone */

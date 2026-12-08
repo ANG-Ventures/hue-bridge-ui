@@ -181,9 +181,20 @@ def test_button_not_pressed_answers_in_the_page_and_writes_nothing(data: Path, p
         assert _pair(c, target).status_code == 202
         assert _wait(c, "waiting")["left_s"] <= 1
         s = _wait(c, "failed")
-        assert s["message"] == f"{BID}: the link button was not pressed within 1 s.", s
+        # by the name the countdown used (four-bridge house, 2026-12-06: the id alone did not say which bridge)
+        assert s["message"] == f"Bridge {BID[-4:]}: the link button was not pressed within 1 s.", s
         assert restarts == [] and not fb.paired
     assert _snapshot(data) == {}
+
+
+def test_a_bridge_with_no_name_is_named_by_its_id_when_the_button_is_not_pressed(data: Path, pki: PKI) -> None:
+    with bridge(pki) as (fb, target), app(data, pki, wait_s=1.0) as (c, _rt, _r):
+        del fb.dump["config"]["name"]
+        assert _pair(c, target).status_code == 202
+        w = _wait(c, "waiting")
+        assert "bridge" not in w and w["bridge_id"] == BID, w  # the countdown says "the bridge", never "?"
+        s = _wait(c, "failed")
+        assert s["message"] == f"{BID}: the link button was not pressed within 1 s.", s
 
 
 def test_a_second_job_while_one_runs_is_refused(data: Path, pki: PKI) -> None:

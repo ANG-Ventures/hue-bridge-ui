@@ -2,7 +2,7 @@
 # https://github.com/ANG-Ventures/hue-bridge-ui as an add-on repository (repository.yaml at the root).
 # `version` must equal pyproject.toml's version (tests/test_ha_addon.py checks it).
 name: Hue Bridge UI
-version: "0.2.0"
+version: "0.2.1"
 slug: hue_bridge_ui
 description: A web UI for Philips Hue bridges, in the Home Assistant sidebar. An add-on, not an integration.
 url: https://github.com/ANG-Ventures/hue-bridge-ui

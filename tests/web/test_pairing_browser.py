@@ -19,6 +19,7 @@ pw = pytest.importorskip("playwright.sync_api")
 
 import uvicorn  # noqa: E402
 from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
+from starlette.responses import PlainTextResponse  # noqa: E402
 
 from hue_bridge_ui.config import load  # noqa: E402
 from hue_bridge_ui.pairing import PairingJob  # noqa: E402
@@ -44,7 +45,12 @@ def site(tmp_path: Path, pki: PKI, monkeypatch: pytest.MonkeyPatch) -> Iterator[
     with Runtime(load(_env(data, pki))) as rt:
         rt.start_live(threads=False)
 
+        # `rt.health_502["arm"]`: how many /health polls after the restart get Home Assistant's ingress 502 (the
+        # add-on's port is closed while the process re-execs)
+        rt.health_502 = {"arm": 0, "left": 0, "served": 0}  # type: ignore[attr-defined]
+
         def restart() -> None:  # what the re-exec looks like from the page: /health answers from a new process
+            rt.health_502["left"] = rt.health_502["arm"]  # type: ignore[attr-defined]
             rt.started_at += 1000.0
 
         rt.pairing = PairingJob(data, ca=pki.ca, restart=restart, boot=rt.started_at, wait_s=2.0,
@@ -60,6 +66,11 @@ def site(tmp_path: Path, pki: PKI, monkeypatch: pytest.MonkeyPatch) -> Iterator[
                 scope["client"] = (SUPERVISOR, 50000)
                 h = [(k, v) for k, v in scope["headers"] if k not in (b"x-ingress-path", b"x-remote-user-id")]
                 scope["headers"] = h + [(b"x-ingress-path", PREFIX.encode()), (b"x-remote-user-id", b"u1")]
+                down = rt.health_502  # type: ignore[attr-defined]
+                if scope["path"] == "/health" and down["left"] > 0:
+                    down["left"] -= 1
+                    down["served"] += 1
+                    return PlainTextResponse("502: Bad Gateway", status_code=502)
                 return await call_next(request)
 
         port = _port()
@@ -161,7 +172,9 @@ def test_a_button_never_pressed_answers_in_place(site: tuple[str, Runtime], brow
         pg.fill("#pairform input[name=address]", f"127.0.0.1:{port}")
         pg.click("#pairform button[type=submit]")
         pg.wait_for_selector("#pairform .wnote.bad", timeout=15000)
-        assert "link button was not pressed" in pg.locator("#pairform .wnote").inner_text()
+        # named as the countdown named it, not by the bridge id (four-bridge house, 2026-12-06)
+        assert pg.locator("#pairform .wnote").inner_text() == \
+            f"Bridge {BID[-4:]}: the link button was not pressed within 2 s."
         assert not pg.locator("#pairform button").is_disabled() and _on_screen(pg, "#pairform .wnote")
         assert not fb.paired and not (Path(rt.settings.env["HUE_BRIDGE_UI_HOME"]) / "settings.json").exists()
         assert pg.errors == []
@@ -178,3 +191,21 @@ def test_a_public_address_is_refused_in_place(site: tuple[str, Runtime], browser
     pg.wait_for_selector("#pairform .wnote.bad")
     assert "not on your local network" in pg.locator("#pairform .wnote").inner_text()
     assert pg.errors == []
+
+
+def test_the_page_waits_through_ingress_502s_while_the_server_restarts(site: tuple[str, Runtime], browser: Any,
+                                                                      pki: PKI) -> None:
+    # Home Assistant's ingress answers 502 while the add-on re-execs after a pairing: the page keeps polling
+    # /health and still opens Home once the new process answers
+    url, rt = site
+    rt.health_502["arm"] = 3  # type: ignore[attr-defined]
+    fb = FakeBridge(dump=_dump(BID, "Paired Room"), key="x", press_link_after=1)
+    with serve(fb, pki.leaf_cert, pki.leaf_key) as port:
+        pg = _open(browser, url, 1280, 800)
+        pg.evaluate("window.__before_restart = 1")
+        pg.fill("#pairform input[name=address]", f"127.0.0.1:{port}")
+        pg.click("#pairform button[type=submit]")
+        _until(pg, "window.__before_restart === undefined", timeout=20.0)
+        assert rt.health_502["served"] == 3 and rt.health_502["left"] == 0  # type: ignore[attr-defined]
+        assert pg.url.rstrip("/") == url
+        assert pg.errors == []

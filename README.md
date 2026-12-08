@@ -4,49 +4,141 @@
 
 # Hue Bridge UI
 
-A self-hosted web UI for Philips Hue bridges. It shows your rooms, zones, lights and
-devices, lets you control lights and edit scenes, and programs switches and motion
-sensors by compiling what you set up into rules that run on the bridge itself, so
-they keep working when Hue Bridge UI is not running. Effects are included as an
-experimental feature.
+A self-hosted web UI for Philips Hue bridges.
 
-**Status: alpha.** It has been used every day on one house with four bridges, all on
-the same firmware. It has not been run against other firmware, other bridge models
-or a bridge shared with many other automation apps. Expect rough edges.
+- Rooms and zones from all your bridges on one Home page.
+- Control lights, rooms and zones; create and edit scenes. Effects are included as an experimental feature.
+- Program switches and motion sensors. What you set up is compiled into rules that run on the bridge itself,
+  so they keep working when Hue Bridge UI is not running.
+- Before you press Install it shows everything it will create on the bridge, and Undo removes it again.
+- Local only: it talks to the bridge on your network. No Hue account and no internet access are needed.
 
-## What you need
+**Status: alpha.** It is used every day on one house with four bridges, all on the same firmware, and has not
+been run against other firmware, other bridge models or a bridge shared with many other automation apps.
+Expect rough edges.
 
-- A Hue bridge v2 (the square one), reached over its local API v1.
-- A machine on the same network with Docker and Docker Compose.
-- About ten minutes.
+You need a Hue bridge v2 (the square one), reached over its local API v1.
 
-## First run
+## Install
 
-Run these in a checkout of this repository, on the machine that will run Hue Bridge UI.
-The examples use `192.168.0.50` for the bridge and `192.168.0.20` for this machine;
-use yours.
+There are two ways to run it. Pick one.
 
-**1. Point Compose at the example and build.** Put these two lines in a file named
-`.env` in the checkout (create it, or add them if it exists). `HUE_BRIDGE_UI_HOST` is the
-address (or a name that resolves to it) you will open in the browser:
+### A. Home Assistant add-on
 
-```
-COMPOSE_FILE=compose.example.yaml
-HUE_BRIDGE_UI_HOST=192.168.0.20
-```
+For Home Assistant OS or Home Assistant Supervised. It runs inside Home Assistant (no separate machine) and
+opens from the sidebar. Ready-built images for Intel/AMD 64-bit (amd64) and 64-bit ARM (aarch64).
 
-then run `docker compose build`.
+1. In Home Assistant open **Settings**, **Apps**, **Install app** (the **App store**). Older versions call these
+   **Add-ons** and **Add-on store**.
+2. Open the three-dot menu, **Repositories**, and add `https://github.com/ANG-Ventures/hue-bridge-ui`.
+3. Find **Hue Bridge UI** in the store, open it and press **Install**.
+4. Press **Start**, turn on **Show in sidebar**, and open **Hue Bridge UI** from the sidebar.
 
-**2. Pair with the bridge.** Find its IP address in the Hue app (Settings, My Hue
-system, the bridge, the `i` button) or on your router, then run:
+On first open it asks for your bridge's address (in the Hue app: **Settings**, **My Hue system**, then the **i**
+beside the bridge); press **Pair this bridge**, then the round link button on top of the bridge within 30
+seconds. To add a second bridge, open **Devices** and press **Pair another bridge**.
+
+It is an add-on, not an integration: it creates no entities. If you want Hue lights as Home Assistant
+entities, use Home Assistant's own Philips Hue integration; the two can run side by side. Network, data and
+proxy notes are in [ha-addon/DOCS.md](ha-addon/DOCS.md).
+
+### B. Docker Compose
+
+For any machine on the same network as the bridge with Docker and Docker Compose; no Home Assistant needed
+(this is also the way for Home Assistant run as a plain container, which has no add-on store). About ten
+minutes. The examples use `192.168.0.50` for the bridge and `192.168.0.20` for this machine; use yours.
+Run everything in a checkout of this repository.
+
+1. **Configure and build.** Put these two lines in a file named `.env` in the checkout (create it, or add them
+   if it exists). `HUE_BRIDGE_UI_HOST` is the address (or a name that resolves to it) you will open in the
+   browser:
+
+   ```
+   COMPOSE_FILE=compose.example.yaml
+   HUE_BRIDGE_UI_HOST=192.168.0.20
+   ```
+
+   then run `docker compose build`.
+
+2. **Pair with the bridge.** Find its IP address in the Hue app (Settings, My Hue system, the bridge, the `i`
+   button) or on your router, then run the line below and press the round link button on top of the bridge
+   when it says so (it waits 30 seconds):
+
+   ```sh
+   docker compose run --rm hue-bridge-ui setup 192.168.0.50
+   ```
+
+   It writes the bridge key, a shared secret for the front door and a password into the `hue-bridge-ui-data`
+   volume, and prints the password once.
+
+3. **Start it.**
+
+   ```sh
+   docker compose up -d
+   docker compose logs -f hue-bridge-ui     # wait for "Uvicorn running", then Ctrl-C
+   ```
+
+4. **Open `https://192.168.0.20`** (your `HUE_BRIDGE_UI_HOST`) and sign in as `owner` with the password from
+   step 2. The browser warns about the certificate the first time, because Caddy made its own; accept it (or
+   see [Front door and certificate](#front-door-and-certificate)).
+
+More for this install: [Docker Compose details](#docker-compose-details) (another bridge, lost password, other
+port, running without Docker).
+
+## Try it without a bridge
+
+The image carries an invented demo house. Do step 1 of the Docker Compose install, then:
 
 ```sh
-docker compose run --rm hue-bridge-ui setup 192.168.0.50
+docker compose run --rm hue-bridge-ui setup --offline /app/fixtures/house-a
+docker compose up -d
 ```
 
-When it says so, press the round link button on top of the bridge; it waits 30
-seconds. It writes the bridge key, a shared secret for the front door and a
-password into the `hue-bridge-ui-data` volume, and prints the password once:
+and sign in as in step 4. The pages say "Demo house": nothing is sent to any bridge, and a control you tap says
+so in place. Pairing a bridge later (step 2) ends the demo; then run `docker compose restart hue-bridge-ui`.
+
+## What it changes on your bridge
+
+**With nothing else configured, every bridge listed in `HUE_BRIDGE_UI_BRIDGES` is writable.** To make Hue
+Bridge UI read-only, set `HUE_BRIDGE_UI_WRITABLE_BRIDGES: "none"`. To allow writes on some bridges only, list
+their ids: `HUE_BRIDGE_UI_WRITABLE_BRIDGES: "001788FFFE123456"`. The top of every page says which bridges it
+may write to, or "read-only".
+
+When writes are on, Hue Bridge UI can:
+
+- turn lights, rooms and zones on and off, set brightness and colour, recall scenes, and blink a light to find
+  it;
+- create, edit, duplicate and delete scenes (deleting asks you to type the name);
+- change device settings: light names, what a light does after a power cut, motion sensitivity and light-level
+  thresholds, wall-module mode, sensor names;
+- install and remove switch and motion-sensor programs. A program becomes rules, links, helper sensors and
+  schedules on the bridge; the page shows the full list of what it will create before you press Install.
+
+Apart from light state and the device settings you change on purpose, it only changes or deletes things it
+created itself, which it marks with its own tag. Rules, scenes and sensors made by the Hue app or other apps are
+shown but left alone. It keeps a few free slots on every bridge (5 rules, 2 schedules, 5 sensors, 2 links, 5
+scenes), so the bridge never fills up because of Hue Bridge UI and your other apps can still save; the Capacity
+page shows how full each bridge is.
+
+**Undo.** After most changes a toast offers Undo for about 9 seconds: light, room and zone changes, saving or
+duplicating a scene, device settings and program installs (Undo removes the program). Trying a scene on the
+real lights offers Discard, which puts the lights back; if some cannot be put back, it names them. There is no
+Undo for deleting a scene, or for blinking a light.
+
+## Experimental: effects and sequences
+
+Effects stream colours to a room through the bridge's entertainment API, from the machine Hue Bridge UI runs
+on; sequences chain effects. Both are experimental. They need the bridge's client key, which setup saves and
+names in `HUE_BRIDGE_UI_CLIENTKEYFILE_<ID>`. They run on every writable bridge unless
+`HUE_BRIDGE_UI_EFFECTS_BRIDGES` lists fewer. The bridge receives the stream over UDP port 2100, so the container
+must be able to reach the bridge on that port.
+
+Effects such as candle and palette cycle change the light quickly and repeatedly, which can affect people with
+photosensitive epilepsy. No effect runs until someone starts it.
+
+## Docker Compose details
+
+**Setup output.** Step 2 prints something like this:
 
 ```
 found Hue Bridge (001788FFFE123456) at 192.168.0.50, API version 1.78.0
@@ -58,24 +150,7 @@ wrote /data/hue_bridge_ui.env
 done: 5 file(s) written
 ```
 
-Running it again is safe: it keeps a key the bridge still accepts and writes
-nothing that already exists. No Hue account and no internet access are needed.
-
-**3. Start it.**
-
-```sh
-docker compose up -d
-docker compose logs -f hue-bridge-ui     # wait for "Uvicorn running", then Ctrl-C
-```
-
-**4. Open `https://192.168.0.20`** (your `HUE_BRIDGE_UI_HOST`) and sign in as `owner` with the
-password from step 2. The browser warns about the certificate the first time,
-because Caddy made its own; accept it, or install Caddy's root certificate on your
-devices (`docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .`).
-
-Only Caddy is reachable from the network, on port 443 of this machine; Hue Bridge UI
-itself publishes no port. To use another port, add `HUE_BRIDGE_UI_PORT=8443` to `.env`, run
-`docker compose up -d` again and open `https://192.168.0.20:8443`.
+Running it again is safe: it keeps a key the bridge still accepts and writes nothing that already exists.
 
 **Another bridge:** run step 2 with its address, then `docker compose restart hue-bridge-ui`.
 
@@ -83,83 +158,33 @@ itself publishes no port. To use another port, add `HUE_BRIDGE_UI_PORT=8443` to 
 To make a new one: `docker compose run --rm --entrypoint rm hue-bridge-ui /data/frontdoor.password`,
 then `docker compose run --rm hue-bridge-ui setup` and `docker compose restart caddy`.
 
-**Without Docker:** install the versions the image uses, then the package:
+### Front door and certificate
+
+Only Caddy is reachable from the network, on port 443 of this machine; Hue Bridge UI itself publishes no port.
+To use another port, add `HUE_BRIDGE_UI_PORT=8443` to `.env`, run `docker compose up -d` again and open
+`https://192.168.0.20:8443`. To stop the certificate warning, install Caddy's root certificate on your devices
+(`docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .`).
+
+### Without Docker
+
+Install the versions the image uses, then the package:
 `pip install --require-hashes -r requirements.lock && pip install --no-deps .`
-(see [Dependency versions](#dependency-versions)). `python -m hue_bridge_ui setup --data DIR [IP]` writes the same files
-under `DIR`; with no address it looks for bridges on the network (mDNS) first.
-`DIR/hue_bridge_ui.env` then holds the settings `python -m hue_bridge_ui serve` needs, and you
-put your own front door in front of it (`deploy/public/Caddyfile` is the one the
-example uses).
+(see [Dependency versions](#dependency-versions)). `python -m hue_bridge_ui setup --data DIR [IP]` writes the
+same files under `DIR`; with no address it looks for bridges on the network (mDNS) first.
+`DIR/hue_bridge_ui.env` then holds the settings `python -m hue_bridge_ui serve` needs, and you put your own
+front door in front of it (`deploy/public/Caddyfile` is the one the example uses).
 
-**By hand,** if you cannot run setup: `curl -sk https://192.168.0.50/api/0/config`
-shows `bridgeid`; press the link button and within 30 seconds run
+**By hand,** if you cannot run setup: `curl -sk https://192.168.0.50/api/0/config` shows `bridgeid`; press the
+link button and within 30 seconds run
 `curl -sk -X POST https://192.168.0.50/api -d '{"devicetype":"hue_bridge_ui#web","generateclientkey":true}'`;
-the `username` in the answer is the key and `clientkey` the client key. Store each in
-a file readable only by Hue Bridge UI and set the settings below.
-
-## Try it without a bridge
-
-The image carries an invented demo house, so you can look around first. Do step 1
-above, then:
-
-```sh
-docker compose run --rm hue-bridge-ui setup --offline /app/fixtures/house-a
-docker compose up -d
-```
-
-and sign in as in step 4. The pages say "Demo house": nothing is sent to any bridge,
-and a control you tap says so in place. Pairing a bridge later (step 2) ends the demo; then run
-`docker compose restart hue-bridge-ui`.
-
-## What it changes on your bridge
-
-**With nothing else configured, every bridge listed in `HUE_BRIDGE_UI_BRIDGES` is
-writable.** To make Hue Bridge UI read-only, set `HUE_BRIDGE_UI_WRITABLE_BRIDGES: "none"`. To allow
-writes on some bridges only, list their ids: `HUE_BRIDGE_UI_WRITABLE_BRIDGES:
-"001788FFFE123456"`. The top of every page says which bridges it may write to, or
-"read-only".
-
-When writes are on, Hue Bridge UI can:
-
-- turn lights, rooms and zones on and off, set brightness and colour, recall scenes,
-  and blink a light to find it;
-- create, edit, duplicate and delete scenes (deleting asks you to type the name);
-- change device settings: light names, what a light does after a power cut, motion
-  sensitivity and light-level thresholds, wall-module mode, sensor names;
-- install and remove switch and motion-sensor programs. A program becomes rules,
-  links, helper sensors and schedules on the bridge; the page shows the full list
-  of what it will create before you press Install.
-
-Apart from light state and the device settings you change on purpose, it only
-changes or deletes things it created itself, which it marks with its own tag. Rules,
-scenes and sensors made by the Hue app or other apps are shown but left alone. It also keeps a few free slots on every bridge (5 rules, 2 schedules, 5
-sensors, 2 links, 5 scenes), so the bridge never fills up because of Hue Bridge UI and
-your other apps can still save; the Capacity page shows how full each bridge is.
-
-**Undo.** After most changes a toast offers Undo for about 9 seconds: light, room
-and zone changes, saving or duplicating a scene, device settings and program
-installs (Undo removes the program). Trying a scene on the real lights offers
-Discard, which puts the lights back; if some cannot be put back, it names them.
-There is no Undo for deleting a scene, or for blinking a light.
-
-## Experimental: effects and sequences
-
-Effects stream colours to a room through the bridge's entertainment API, from the
-machine Hue Bridge UI runs on; sequences chain effects. Both are experimental. They need
-the bridge's client key, which setup saves and names in `HUE_BRIDGE_UI_CLIENTKEYFILE_<ID>`. They run on every writable bridge unless `HUE_BRIDGE_UI_EFFECTS_BRIDGES`
-lists fewer. The bridge receives the stream over UDP port 2100, so the container
-must be able to reach the bridge on that port.
-
-Effects such as candle and palette cycle change the light quickly and repeatedly,
-which can affect people with photosensitive epilepsy. No effect runs until someone
-starts it.
+the `username` in the answer is the key and `clientkey` the client key. Store each in a file readable only by
+Hue Bridge UI and set the settings below.
 
 ## Settings
 
-Everything is set with environment variables. Setup writes the bridge, key and
-secret settings into `/data/hue_bridge_ui.env`; put any other under `environment:` of the
-`hue-bridge-ui` service in `compose.example.yaml` and run `docker compose up -d`. These are
-the ones meant for you:
+Everything is set with environment variables. Setup writes the bridge, key and secret settings into
+`/data/hue_bridge_ui.env`; put any other under `environment:` of the `hue-bridge-ui` service in
+`compose.example.yaml` and run `docker compose up -d`. These are the ones meant for you:
 
 | setting | default | what it does |
 |---|---|---|
@@ -184,9 +209,8 @@ the ones meant for you:
 
 The image sets `HUE_BRIDGE_UI_LISTEN`, `HUE_BRIDGE_UI_CONTAINER` and `HUE_BRIDGE_UI_DB` itself.
 
-To get the second key for timed programs, press the link button and within 30
-seconds run (it saves the new key in the volume and leaves the others alone; if
-pairing fails it writes nothing):
+**Second key for timed programs.** Press the link button and within 30 seconds run (it saves the new key in the
+volume and leaves the others alone; if pairing fails it writes nothing):
 
 ```sh
 BRIDGE_ID=001788FFFE123456      # this bridge's id (setup printed it)
@@ -196,34 +220,32 @@ curl -sk -X POST https://192.168.0.50/api -d '{"devicetype":"hue_bridge_ui#sched
       'umask 077; f=/data/keys/$BRIDGE_ID.sched.key; read -r k && [ -n "$k" ] && printf "%s\n" "$k" > $f.new && mv $f.new $f'
 ```
 
-then add `HUE_BRIDGE_UI_SCHED_KEYFILES_<ID>: /data/keys/<ID>.sched.key` under `environment:` and
-run `docker compose up -d`.
+then add `HUE_BRIDGE_UI_SCHED_KEYFILES_<ID>: /data/keys/<ID>.sched.key` under `environment:` and run
+`docker compose up -d`.
 
 ## Security
 
-Hue Bridge UI trusts the front door to sign people in. It refuses a request without the
-shared secret or without a known user name, and a request for a name it was not told
-to serve. Anyone who can sign in can do everything the writable bridges allow. See
-[SECURITY.md](SECURITY.md) for the trust model and how to report a vulnerability.
+Hue Bridge UI trusts the front door to sign people in. It refuses a request without the shared secret or without
+a known user name, and a request for a name it was not told to serve. Anyone who can sign in can do everything
+the writable bridges allow. See [SECURITY.md](SECURITY.md) for the trust model and how to report a
+vulnerability.
 
 ## Dependency versions
 
-`requirements.lock` fixes every Python package the app needs, direct and indirect, to
-one version with its hashes; the image installs exactly that (`pip install
---require-hashes`), so a new release of a dependency cannot change what a build
-contains. `pyproject.toml` keeps open ranges, plus an upper bound where a known newer
+`requirements.lock` fixes every Python package the app needs, direct and indirect, to one version with its
+hashes; the image installs exactly that (`pip install --require-hashes`), so a new release of a dependency
+cannot change what a build contains. `pyproject.toml` keeps open ranges, plus an upper bound where a known newer
 release breaks the app, so a plain `pip install .` still works but is not locked.
 
-To regenerate the lock after changing the dependencies in `pyproject.toml` (it keeps
-every version it can and moves only what the change needs):
+To regenerate the lock after changing the dependencies in `pyproject.toml` (it keeps every version it can and
+moves only what the change needs):
 
 ```sh
 uv pip compile pyproject.toml --universal --python-version 3.12 --generate-hashes -o requirements.lock
 ```
 
-Add `--upgrade` to move everything to the newest allowed versions, or
-`--upgrade-package NAME` for one. Then build the image and open a page before
-committing the new lock.
+Add `--upgrade` to move everything to the newest allowed versions, or `--upgrade-package NAME` for one. Then
+build the image and open a page before committing the new lock.
 
 ## Not affiliated
 

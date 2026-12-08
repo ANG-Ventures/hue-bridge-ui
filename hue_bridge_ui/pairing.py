@@ -124,12 +124,18 @@ class PairingJob:
     def _say(self, line: str) -> None:
         with self._lock:
             if m := _FOUND.match(line):
-                self._s.update(bridge=m[1], bridge_id=m[2])
+                self._s.update(bridge_id=m[2])
+                if m[1] != "?":  # setup says "?" when the bridge's config carries no name
+                    self._s["bridge"] = m[1]
             elif line.startswith("press the round link button"):
                 self._s["state"] = "waiting"
                 self._deadline = self.clock() + self.wait_s
             elif line.startswith("refused: "):
-                self._s["message"] = _CLI_HINT.sub("", line[len("refused: "):]).rstrip(".; ") + "."
+                msg = _CLI_HINT.sub("", line[len("refused: "):]).rstrip(".; ") + "."
+                bid, name = self._s.get("bridge_id"), self._s.get("bridge")
+                if bid and name and msg.startswith(f"{bid}:"):  # the page names the bridge as its countdown did
+                    msg = name + msg[len(bid):]
+                self._s["message"] = msg
             elif line.startswith("exists ") and "still accepts it" in line:
                 self._s["message"] = "This bridge was already paired."
 

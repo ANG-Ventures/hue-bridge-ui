@@ -316,3 +316,28 @@ def test_effects_pill_hidden_at_zero_and_shown_in_place_by_a_start(site: Site, b
     assert pill.count() == 1 and pill.bounding_box() is None
     _header_fits(pg, w)
     assert pg.evaluate("window.__noReload") == 1  # the same document throughout
+
+
+@pytest.fixture
+def four_writable(monkeypatch: pytest.MonkeyPatch) -> None:
+    """every fixture bridge writable (FakeControl writes Middle only); requested before `browser` builds the site"""
+    from tests._fixtures import BACK, BACKYARD, FRONT
+    from tests.web.test_effects_ui import FakeControl
+
+    monkeypatch.setattr(FakeControl, "writable", lambda self: frozenset({FRONT, BACK, MIDDLE, BACKYARD}))
+
+
+def test_the_rail_status_line_shows_every_writable_bridge_at_1280(four_writable: None, browser: Any) -> None:
+    # four-bridge house, 2026-12-06: "ace · writes: front, back, middle, b…" cut the last bridge in the 220 px rail.
+    # The line wraps instead; below 900 px it stays hidden (the phone layout is unchanged).
+    pg = browser("/", 1280, 800)
+    note = pg.locator("header.top p.ro-note")
+    assert note.is_visible()
+    text = note.inner_text()
+    names = text.split("writes: ", 1)[1].split(", ")
+    assert len(names) == 4 and all(names), text
+    assert pg.evaluate("(e => e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight)"
+                       "(document.querySelector('header.top p.ro-note'))"), text
+    _header_fits(pg, 1280)
+    phone = browser("/", 390, 844)
+    assert phone.locator("header.top p.ro-note").is_hidden()
