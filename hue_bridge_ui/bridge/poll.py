@@ -88,6 +88,12 @@ class Poller:
         self._stop = threading.Event()
         self._resync = threading.Event()
         self._thread: threading.Thread | None = None
+        # the bridge has not started yet (unreachable at start, e.g. it got a new address): `run` retries
+        # `retry_startup` every interval, and `on_up(bridge_id)` runs once it has started; a late ApiVersionError goes
+        # to `on_refused(bridge_id, error)` (the runtime's boot-time refusal path)
+        self.pending = False
+        self.on_up: Callable[[str], None] | None = None
+        self.on_refused: Callable[[str, ApiVersionError], None] | None = None
 
     def startup(self) -> None:
         """Full read -> apiversion check -> rebuild every class. Raises ApiVersionError."""
@@ -99,6 +105,35 @@ class Poller:
         m.reachable = True
         m.last_poll_at = m.last_poll_ok_at = self.clock()
         self._read_caps()
+
+    def retry_startup(self) -> bool:
+        """Whitelist + `startup` for a pending bridge. False (recorded as a failed poll: unreachable, alerted as at
+        runtime) when it cannot be read; raises ApiVersionError like `startup`."""
+        try:
+            self.reader.refresh_whitelist()
+            self.startup()
+        except BridgeError as e:
+            self._failed(e)
+            return False
+        self.pending = False
+        m = self.cache.meta[self.bridge_id]
+        m.poll_failures, m.last_error = 0, ""
+        self.cache.save_meta(self.bridge_id)
+        if self.on_up is not None:
+            self.on_up(self.bridge_id)
+        return True
+
+    def _failed(self, e: BridgeError) -> None:
+        m = self.cache.meta.setdefault(self.bridge_id, BridgeMeta(self.bridge_id))
+        m.ip = self.reader.ip
+        m.poll_failures += 1
+        m.reachable = False
+        m.last_error = str(e)
+        self.cache.save_meta(self.bridge_id)
+        if m.poll_failures == POLL_FAIL_ALERT_AFTER:
+            self.alert("poll_failing", self.bridge_id, f"{m.poll_failures} consecutive failures")
+        if m.poll_failures == 1:
+            self.alert("bridge_unreachable", self.bridge_id, str(e))
 
     def _read_caps(self) -> None:
         try:
@@ -129,14 +164,7 @@ class Poller:
             self.cache.rebuild(self.bridge_id, dump, classes=classes)
             self._read_caps()
         except BridgeError as e:
-            m.poll_failures += 1
-            m.reachable = False
-            m.last_error = str(e)
-            self.cache.save_meta(self.bridge_id)
-            if m.poll_failures == POLL_FAIL_ALERT_AFTER:
-                self.alert("poll_failing", self.bridge_id, f"{m.poll_failures} consecutive failures")
-            if m.poll_failures == 1:
-                self.alert("bridge_unreachable", self.bridge_id, str(e))
+            self._failed(e)
             return False
         m.poll_failures = 0
         m.reachable = True
@@ -159,11 +187,27 @@ class Poller:
                                 self.clock)
 
     def run(self) -> None:
-        self.scene_pass()
+        if not self.pending:
+            self.scene_pass()
         while not self._stop.is_set():
             # a resync request wakes the loop early
             self._resync.wait(self.interval)
             if self._stop.is_set():
                 break
+            if self.pending:
+                self._resync.clear()
+                try:
+                    if self.retry_startup():
+                        self.scene_pass()
+                except ApiVersionError as e:  # as at start: this bridge serves nothing
+                    if self.on_refused is not None:
+                        self.on_refused(self.bridge_id, e)
+                    else:
+                        m = self.cache.meta.setdefault(self.bridge_id, BridgeMeta(self.bridge_id))
+                        m.reachable, m.last_error = False, "refused(apiversion)"
+                        self.cache.save_meta(self.bridge_id)
+                        self.alert("refused_apiversion", self.bridge_id, str(e))
+                    break
+                continue
             if self.poll_once():
                 self.scene_pass()

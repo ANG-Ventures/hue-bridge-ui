@@ -28,6 +28,11 @@ Hue system**, then the **i** beside the bridge), press **Pair this bridge**, the
 top of the bridge within 30 seconds. Hue Bridge UI restarts by itself and opens on your house. To add a second
 bridge, open **Devices** and press **Pair another bridge**. Only an address on your own network is accepted.
 
+## A bridge got a new address
+
+Open **Devices**, **Pair another bridge**, and type the new address. The bridge keeps its pairing (no button
+press) and Hue Bridge UI restarts on it. Until then it shows that bridge as unreachable and serves the others.
+
 ## Network and data
 
 - The add-on publishes no port and does not use the host network. It is reachable only through Home

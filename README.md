@@ -154,6 +154,9 @@ Running it again is safe: it keeps a key the bridge still accepts and writes not
 
 **Another bridge:** run step 2 with its address, then `docker compose restart hue-bridge-ui`.
 
+**A bridge got a new address:** run step 2 with the new address (the bridge keeps its pairing, no button
+press), then `docker compose restart hue-bridge-ui`. Until then the app shows that bridge as unreachable.
+
 **Lost the password:** `docker compose run --rm --entrypoint cat hue-bridge-ui /data/frontdoor.password`.
 To make a new one: `docker compose run --rm --entrypoint rm hue-bridge-ui /data/frontdoor.password`,
 then `docker compose run --rm hue-bridge-ui setup` and `docker compose restart caddy`.

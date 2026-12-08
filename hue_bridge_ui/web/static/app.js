@@ -1269,7 +1269,7 @@
       if (s.state === "checking") { busy(true); say(`Looking for a bridge at ${s.address} ...`); return true; }
       if (s.state === "waiting") { busy(true); say(`Press the round link button on ${who} now. ${s.left_s} s left.`, "ok"); return true; }
       if (s.state === "restarting") {
-        busy(true); say(`${who} is paired. Hue Bridge UI is restarting; this page opens your house when it is back.`, "ok");
+        busy(true); say(`${s.moved ? `${who} now uses ${s.moved} and keeps its pairing` : `${who} is paired`}. Hue Bridge UI is restarting; this page opens your house when it is back.`, "ok");
         if (!back) comeBack();
         return false;
       }

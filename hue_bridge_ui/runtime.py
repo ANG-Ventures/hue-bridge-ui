@@ -92,6 +92,7 @@ class Runtime:
         self._effects_control: Any = None
         self._sequence_service: Any = None
         self.refused: dict[str, str] = {}  # bridge id -> why it serves nothing (`apiversion`)
+        self.writers_deferred: set[str] = set()  # writable bridges unreachable at start: no writer yet
         self._closed = False
         self._sched_stop = threading.Event()
         self._sched_thread: threading.Thread | None = None
@@ -201,37 +202,74 @@ class Runtime:
     def start_live(self, *, threads: bool = True) -> None:
         self.cache.load_persisted()
         salt = self.settings.salt()
+        writable = self._writable_ids()
         for spec in self.settings.bridges:
             host, _, port = spec.ip.partition(":")
+            # connect=False: the first read is `retry_startup`'s, so a bridge that cannot be reached (it got a new
+            # address) is shown unreachable and retried by its poller, and the other bridges start
             client = ReadOnlyBridgeClient(host, spec.bridge_id,
                                           keyfile_from_env(spec.bridge_id, self.settings.env),
                                           ca_path=self.ca_for(spec), port=int(port or 443), salt=salt,
-                                          alert=self.alert)
+                                          alert=self.alert, connect=False)
             pin, exact = pin_for(spec.kind, self.settings.api_pin)
             poller = Poller(client, self.cache, pin=pin, interval=self.settings.poll_s, alert=self.alert,
                             exact=exact)
             try:
-                poller.startup()
+                poller.pending = not poller.retry_startup()
             except ApiVersionError as e:
                 # per bridge: this one serves nothing, the others start
-                self.refused[spec.bridge_id] = "apiversion"
-                self.cache.forget(spec.bridge_id)
-                m = self.cache.meta.setdefault(spec.bridge_id, BridgeMeta(spec.bridge_id))
-                m.reachable, m.last_error = False, "refused(apiversion)"
-                self.alert("refused_apiversion", spec.bridge_id, str(e))
+                self._refuse(spec.bridge_id, e)
                 client.close()
                 continue
+            if poller.pending and spec.bridge_id in writable:
+                # decided here, before any poll thread runs: `open_writers` skips it, `_bridge_up` restarts
+                self.writers_deferred.add(spec.bridge_id)
             self.clients[spec.bridge_id] = client
             self._our_tokens[spec.bridge_id] = frozenset({client.our_token})
             self.pollers[spec.bridge_id] = poller
-            if self.settings.sse:
+            if self.settings.sse and not poller.pending:
                 self.sse[spec.bridge_id] = SSEConsumer(client, self.on_event, self._on_resync,
                                                        alert=self.alert)
         if threads:
+            for s in list(self.sse.values()):
+                s.start()
+        # only now: a recovery (`_bridge_up`) never runs while the initial event streams are being created or started
+        for p in self.pollers.values():
+            p.on_up, p.on_refused = self._bridge_up, self._refuse
+        if threads:
             for p in self.pollers.values():
                 p.start()
-            for s in self.sse.values():
-                s.start()
+
+    def _writable_ids(self) -> frozenset[str]:
+        """`HUE_BRIDGE_UI_WRITABLE_BRIDGES` resolved; a malformed value is `open_writers`' refusal, so empty here."""
+        from hue_bridge_ui.writer.allowlist import writable_ids
+        try:
+            return writable_ids(self.settings.env, [s.bridge_id for s in self.settings.bridges])
+        except ValueError:
+            return frozenset()
+
+    def _refuse(self, bridge_id: str, e: ApiVersionError) -> None:
+        """An incompatible API version, at start or on a pending bridge's late retry: it serves nothing."""
+        self.refused[bridge_id] = "apiversion"
+        self.cache.forget(bridge_id)
+        m = self.cache.meta.setdefault(bridge_id, BridgeMeta(bridge_id))
+        m.reachable, m.last_error = False, "refused(apiversion)"
+        self.cache.save_meta(bridge_id)
+        self.alert("refused_apiversion", bridge_id, str(e))
+
+    def _bridge_up(self, bridge_id: str) -> None:
+        """A bridge unreachable at start answered (its poller's `retry_startup`). A writable bridge with no writer
+        (`open_writers` skipped it): restart into the live house, as a pairing does, so its writer opens with crash
+        recovery like the others. A read-only bridge only gets its event stream."""
+        if self._closed:
+            return
+        if bridge_id in self._writable_ids() and bridge_id not in self.writers:
+            log.warning("%s answers now; restarting to open its writer", bridge_id)
+            self.request_restart()
+        elif self.settings.sse and bridge_id not in self.sse:
+            s = self.sse[bridge_id] = SSEConsumer(self.clients[bridge_id], self.on_event, self._on_resync,
+                                                  alert=self.alert)
+            s.start()
 
     def on_event(self, bridge_id: str, event: Mapping[str, Any]) -> int:
         """Fold one CLIP v2 event into the cache, then fan the touched lights out to browsers
@@ -270,6 +308,9 @@ class Runtime:
         jroot = self.settings.journal_dir
         for spec in self.settings.bridges:
             if spec.bridge_id not in allow.writable or spec.bridge_id in self.refused:
+                continue
+            if spec.bridge_id in self.writers_deferred:  # unreachable at start: no crash recovery against it now
+                log.warning("writes on %s wait until it answers", spec.bridge_id)  # (`_bridge_up` restarts)
                 continue
             ca = self.ca_for(spec)
             host, _, port = spec.ip.partition(":")
@@ -591,6 +632,8 @@ def serve(rt: Runtime) -> None:
                             server_header=False, date_header=False, timeout_graceful_shutdown=3)
     server = uvicorn.Server(config)
     rt._server = server  # a finished pairing stops it (`request_restart`)
+    if rt.restart_requested:  # asked for before the server existed (a bridge answered during start-up)
+        server.should_exit = True
     try:
         server.run()
     finally:

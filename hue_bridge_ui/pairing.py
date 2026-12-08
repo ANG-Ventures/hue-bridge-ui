@@ -31,6 +31,7 @@ __all__ = ["AddressError", "PairingJob", "lan_address", "resolve_lan"]
 # Home Assistant's internal add-on network (the Supervisor, Core, every add-on): never a bridge
 _HASSIO_NET = ipaddress.ip_network("172.30.32.0/23")
 _FOUND = re.compile(r"^found (.*) \(([0-9A-F]{16})\) at ")
+_MOVED = re.compile(r"^moved [0-9A-F]{16} from \S+ to (\S+); ")
 _CLI_HINT = re.compile(r";\s*run setup again.*$")
 Address = ipaddress.IPv4Address | ipaddress.IPv6Address
 
@@ -136,6 +137,8 @@ class PairingJob:
                 if bid and name and msg.startswith(f"{bid}:"):  # the page names the bridge as its countdown did
                     msg = name + msg[len(bid):]
                 self._s["message"] = msg
+            elif m := _MOVED.match(line):  # an already-paired bridge at a new address: its key is kept
+                self._s["moved"] = m[1]
             elif line.startswith("exists ") and "still accepts it" in line:
                 self._s["message"] = "This bridge was already paired."
 

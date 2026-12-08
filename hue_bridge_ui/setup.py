@@ -343,6 +343,9 @@ def run(data: Path, targets: Sequence[str], *, ca: Path = DEFAULT_CA, wait_s: fl
             old = keyfile.read_text(encoding="utf-8").strip() if keyfile.exists() else ""
             if old and br.key_valid(old):
                 say(f"exists {keyfile} (the bridge still accepts it)")
+                was = bridges.get(br.bridge_id)
+                if was and was != br.address:
+                    say(f"moved {br.bridge_id} from {was} to {br.address}; its key is kept")
             else:
                 say(f"press the round link button on {cfg.get('name', 'the bridge')} now; "
                     f"waiting up to {wait_s:.0f} s ...")

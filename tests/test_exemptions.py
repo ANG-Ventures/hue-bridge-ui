@@ -37,7 +37,8 @@ APP_CLIENTS = {"tests/e2e/test_phase2.py", "tests/writer/test_http_boundary.py",
                "tests/compiler/test_sequence_removal_routes.py", "tests/web/test_page_speed.py",
                "tests/web/test_pins.py", "tests/web/test_device_settings.py",
                "tests/web/test_rendered_old_name.py",
-               "tests/web/test_addon_mode.py", "tests/web/test_pairing.py"}  # test_pins, test_rendered_old_name: client from test_programmer._web
+               "tests/web/test_addon_mode.py", "tests/web/test_pairing.py",
+               "tests/web/test_moved_bridge.py"}  # test_pins, test_rendered_old_name: client from test_programmer._web
 # POSTs to the deployed Hue Bridge UI's /api/write through Caddy (HTTPS), never to a bridge; asserted below.
 FRONTDOOR_CLIENTS = {"tests/harness/frontdoor_relight_gate.py"}
 # Effects UI integration: TestClient owns the app in-process; the browser leg posts only observations

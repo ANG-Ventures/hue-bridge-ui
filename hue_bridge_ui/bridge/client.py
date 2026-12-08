@@ -198,7 +198,10 @@ class ReadOnlyBridgeClient:
         labels: Mapping[str, str] | None = None,
         alert: AlertHook = _null_alert,
         timeout: float = 10.0,
+        connect: bool = True,
     ) -> None:
+        """`connect=False`: no request here (the caller reads the whitelist itself; `Runtime.start_live` does, so one
+        bridge that cannot be reached at start does not stop the others)."""
         self.ip = ip
         self.bridge_id = bridge_id.upper()
         self.__key = Path(key_path).read_text(encoding="utf-8").strip()
@@ -223,7 +226,8 @@ class ReadOnlyBridgeClient:
         # schedule `command.address`) as its `hue-application-id` (measured on a test bridge)
         self._aliases: dict[str, str] = {}
         self.our_token = "key:" + OUR_LABEL
-        self.refresh_whitelist()
+        if connect:
+            self.refresh_whitelist()
 
     def __repr__(self) -> str:
         return f"ReadOnlyBridgeClient(ip={self.ip!r}, bridge_id={self.bridge_id!r})"

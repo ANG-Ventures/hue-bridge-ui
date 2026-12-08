@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+- Hue Bridge UI now starts when a bridge cannot be reached, for example because it got a new address. That bridge
+  shows as unreachable and is tried again every poll; the other bridges work as usual. Before, the app stopped at
+  start.
+- A bridge that got a new address: open Devices, Pair another bridge and type the new address. The bridge moves to
+  the new address and keeps its pairing, with no link-button press, and Hue Bridge UI restarts on it.
+
 ## 0.2.1
 
 - README rewritten for a first-time reader, both installs up front: Home Assistant add-on and Docker Compose.
