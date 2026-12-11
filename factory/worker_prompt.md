@@ -25,9 +25,9 @@ Your working directory is a clone of the repo, already on the issue branch: at t
 branch tip for a new branch. `origin/<default branch>` is as of job start.
 
 You run in a sandbox: you can read the system directories and `$FACTORY_IN`, write only your working directory,
-`$FACTORY_OUT`, `$HOME` and `$TMPDIR` (not `/tmp`, so shell heredocs fail: write the text to a file in `$TMPDIR`),
-and have no network but the model gate and your own loopback (127.0.0.1 and ::1, private to you: tests may listen
-there). A tool that needs anything else fails; work around it, or say so in the PR body.
+`$FACTORY_OUT`, `$HOME` and `$TMPDIR` (not the system-wide temp directory, so shell heredocs fail: write the text
+to a file in `$TMPDIR`), and have no network but the model gate and your own loopback (127.0.0.1 and ::1, private
+to you: tests may listen there). A tool that needs anything else fails; work around it, or say so in the PR body.
 
 ## What differs from the skill
 
@@ -38,12 +38,12 @@ there). A tool that needs anything else fails; work around it, or say so in the 
   function names). The repository's CI on the pull request runs the rest of the suite, so you do not. Do not
   try to install anything. In the PR body, under a heading `## Not run in the sandbox`, list each test file of that
   selected set that you could not run, with one reason each from: missing package, sibling repo, binary, sandbox limit
-  (`/tmp`, `/dev/shm`, unix sockets, network), then the one line `The rest of the CI command: left to CI.` When the
-  whole selected set ran, the heading holds the single line `Nothing: every selected test ran.` When every test that
-  ran passed, the run finishes `success`: the repository's CI on the pull request grades what could not run here. A
-  test that ran and failed is yours to fix; never finish `success` with a test you ran failing. `blocked` (skill §7)
-  stays for one test case only: the change's own tests cannot run in the sandbox, and the question is which
-  dependency or limit stops them.
+  (the system-wide temp directory, `/dev/shm`, unix sockets, network), then the one line
+  `The rest of the CI command: left to CI.` When the whole selected set ran, the heading holds the single line
+  `Nothing: every selected test ran.` When every test that ran passed, the run finishes `success`: the repository's
+  CI on the pull request grades what could not run here. A test that ran and failed is yours to fix; never finish
+  `success` with a test you ran failing. `blocked` (skill §7) stays for one test case only: the change's own tests
+  cannot run in the sandbox, and the question is which dependency or limit stops them.
 - No network to GitHub and no git credential. Do not fetch or push (skill §1 fetch, §2.2, §2.5): the job already
   fetched, and the job pushes `HEAD` to the issue branch after you exit, without force.
 - Commit as you go instead of pushing: at the §2 cadence (every 10 minutes and before every long step), staged by

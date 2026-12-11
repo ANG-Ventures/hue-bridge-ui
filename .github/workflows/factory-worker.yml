@@ -133,8 +133,9 @@ jobs:
           # a budget reset only from the factory App (the poller's release note), never another Actions-write caller
           [[ -z $BUDGET_AFTER || ${TRIGGERING_ACTOR:-} == "$FACTORY_GIT_NAME" ]] \
             || { echo "::error::budget_after from ${TRIGGERING_ACTOR:-unknown}, not the factory App"; exit 1; }
-          [[ -n $DEFAULT_BRANCH && $DEFAULT_BRANCH != -* ]] && git check-ref-format --branch "$DEFAULT_BRANCH" >/dev/null 2>&1 \
-            || { echo "::error::bad default branch"; exit 1; }
+          if ! { [[ -n $DEFAULT_BRANCH && $DEFAULT_BRANCH != -* ]] && git check-ref-format --branch "$DEFAULT_BRANCH" >/dev/null 2>&1; }; then
+            echo "::error::bad default branch"; exit 1
+          fi
           { echo "RESULT=$RUNNER_TEMP/result.json"; echo "AGENT_MODEL=${MODEL:-claude-opus-5-5}"
             echo "AGENT_EFFORT=${EFFORT:-medium}"; } >> "$GITHUB_ENV"
 
@@ -217,7 +218,7 @@ jobs:
               print("::notice::run budget spent, no work done")
           PY
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         if: steps.budget.outputs.over != 'true'
         with:
           ref: ${{ env.DEFAULT_BRANCH }}
@@ -467,6 +468,8 @@ jobs:
           # The whole cache attempt is time-bounded, so a cache that stalls on read still falls back to the download.
           C="${FACTORY_CLI_CACHE:-/ci-cache/factory-cli/claude}/$CLAUDE_VERSION/claude"
           rc=0
+          # $1..$3 are the inner bash's arguments, expanded there, not here
+          # shellcheck disable=SC2016
           timeout -k 5 "${FACTORY_CLI_CACHE_TIMEOUT:-60}" bash -c '[ -f "$1" ] && cp -- "$1" "$2" 2>/dev/null \
             && echo "$3  $2" | sha256sum -c --quiet - >/dev/null 2>&1' _ "$C" "$B/claude" "$CLAUDE_SHA256" || rc=$?
           if [ "$rc" = 0 ]; then
@@ -671,7 +674,7 @@ jobs:
         if: steps.stale.outputs.stale == 'true'
         run: echo "stale result, not counted against the run budget"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
         with:
           name: result-${{ github.run_id }}-${{ github.run_attempt }}
@@ -679,7 +682,7 @@ jobs:
           retention-days: 7
 
       - name: agent files (private repo)
-        uses: actions/upload-artifact@v4  # only agent_run.py's copies: regular files, never a symlink the agent left
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2; only agent_run.py's copies: regular files, never a symlink the agent left
         if: always() && steps.inputs.outputs.mode == 'agent' && steps.visibility.outputs.private == 'true'
         with:
           name: agent-${{ github.run_id }}-${{ github.run_attempt }}
@@ -688,7 +691,7 @@ jobs:
           retention-days: 7
 
       - name: agent files (public repo, the named outputs only)
-        uses: actions/upload-artifact@v4  # no transcript, no other file on a public repo
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2; no transcript, no other file on a public repo
         if: always() && steps.inputs.outputs.mode == 'agent' && steps.visibility.outputs.private != 'true'
         with:
           name: agent-${{ github.run_id }}-${{ github.run_attempt }}

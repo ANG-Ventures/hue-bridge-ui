@@ -196,7 +196,7 @@ def _enter(fd: int):
             if _libc.unshare(_CLONE_NEWUSER | _CLONE_NEWNET) != 0:
                 os._exit(125)
             for name, text in (("setgroups", "deny"), ("uid_map", f"{uid} {uid} 1"), ("gid_map", f"{gid} {gid} 1")):
-                with open(f"/proc/self/{name}", "w") as fh:
+                with open(f"/proc/self/{name}", "w", encoding="utf-8") as fh:
                     fh.write(text)
             with socket.socket() as s:
                 fcntl.ioctl(s, _SIOCSIFFLAGS, struct.pack("16sH22x", b"lo", _IFF_UP_LOOPBACK_RUNNING))
@@ -658,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
     if staged:
         note = f" [{staged}]"
         got["summary"] = got["summary"][:SUMMARY_MAX - len(note)] + note
-    with open(os.environ["RESULT"], "w") as fh:
+    with open(os.environ["RESULT"], "w", encoding="utf-8") as fh:
         json.dump({"job_id": f"{os.environ['ISSUE']}#{os.environ['ATTEMPT']}", "pr_number": None, "head_sha": "",
                    **got}, fh)
     print(f"agent: result accepted: {got['outcome']}")   # a constant of two values
