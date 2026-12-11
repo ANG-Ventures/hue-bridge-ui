@@ -1,0 +1,703 @@
+# factory-worker: one factory job (build or fix) for one Linear FAC issue (factory steps 1-2).
+#
+# Started ONLY by factory/poll.py (workflow_dispatch). The poller owns every Linear write, the PR, CI approval,
+# retries and cancels; this job only works the branch and reports through its artifact. It never calls Linear,
+# never opens a PR, and holds no token but GITHUB_TOKEN (no secrets are referenced).
+#
+# Every input is untrusted text (the contract comes from a Linear issue): inputs reach `run:` only through env (the
+# contract and the answer only through $GITHUB_EVENT_PATH, as a runner prints step env in the log),
+# never through ${{ }} inside a script, and the ids are checked against a fixed pattern before use. No step
+# prints an input, the branch name or any other caller-supplied value: every message is a constant, and git calls
+# that take the branch are silenced (git names the ref in its own errors).
+#
+# The agent: Claude Code, pinned and sha256-checked, headless through the Claude relay gate on the runner's
+# docker bridge gateway (http://<gateway>:18818, POST /v1/messages only, no credential). Every universal-ci host carries
+# the gate (ci-runners/relay-forward/README.md); a host without it fails the relay step naming the runner. The
+# agent holds no credential that can push: checkout keeps no credentials, the agent's environment is built from
+# nothing by factory/agent_run.py (no GH_TOKEN), only the push step gets the token, and the agent runs in a Landlock
+# sandbox with no network but the relay, on its own clone (it shares the runner's uid, so without it it could write
+# GITHUB_ENV/GITHUB_PATH for the token-bearing steps, read the runner's credentials or outlive its step); its commits
+# come back as a bundle its sandbox made. The job, not the agent,
+# enforces the contract's `## Write scope` (on the branch and on every new commit) before that push, from a fresh
+# bare repo, with a script that lives in this
+# file. The agent's instructions are factory/worker_prompt.md + factory/build_rules.md, read from
+# the workflow's own commit. Canaries without model spend: a contract line `factory-stub: marker` (column 0, outside
+# any code fence: factory/write_scope.py stub_line) commits one marker file, factory/canary/FAC-<n>.txt, which the
+# write scope must grant like any other path; `factory-stub: crash` ends with no result, `factory-stub: sleep <s>`
+# (capped at 900) sleeps, then marker.
+#
+# The crash cap is enforced HERE, not in the poller: the `run budget` step counts this issue's earlier runs through
+# the Actions API before any work, and at 1 + MAX_CRASH_RETRIES it answers outcome stuck, summary "over budget",
+# and exits 0 having done nothing (the poller labels the issue stuck and wakes Apollo once).
+#
+# Artifact `result-<run_id>-<run_attempt>` holds result.json: the WorkerResult fields of factory/contract.py
+# (job_id, outcome, pr_number, question, summary) plus head_sha and branch (what this run pushed). A run that ends
+# without a result.json uploads a synthesized `crashed` result and fails.
+name: factory-worker
+run-name: "fac-${{ inputs.issue_number }} ${{ inputs.kind }} #${{ inputs.attempt }}"  # quoted: a bare ' #' starts a YAML comment
+
+on:  # no-paths-ok: dispatch-only, no push/pull_request trigger
+  workflow_dispatch:
+    inputs:
+      issue: {description: "Linear key, FAC-n", required: true, type: string}
+      issue_number: {description: "n of FAC-n (run-name and concurrency group)", required: true, type: string}
+      issue_id: {description: "Linear issue UUID", required: true, type: string}
+      kind: {description: "build | fix", required: true, type: choice, options: [build, fix]}
+      branch: {description: "fac-<n>-<slug>, one per issue", required: true, type: string}
+      contract: {description: "the issue description (<= 60 KB)", required: true, type: string}
+      model: {description: "model for the agent step", required: false, type: string, default: ""}
+      effort: {description: "low | medium | high", required: false, type: string, default: ""}
+      pr: {description: "fix: the PR number", required: false, type: string, default: ""}
+      review_sha: {description: "fix: the PR head the review read", required: false, type: string, default: ""}
+      attempt: {description: "1-based attempt number", required: true, type: string}
+      answer: {description: "an operator's answer to the previous run's question (untrusted text)", required: false, type: string, default: ""}
+      budget_after: {description: "a release (poll.py): the run id the run budget counts after", required: false, type: string, default: ""}
+
+permissions:
+  actions: read  # the run budget step lists this workflow's runs
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: fac-${{ inputs.issue_number }}
+  cancel-in-progress: false
+
+jobs:
+  work:
+    # any universal-ci host: each needs the relay gate (ci-runners/relay-forward/) and the agent sandbox (Landlock ABI 6+,
+    # user+net namespaces). No host label: the relay step below fails in seconds, naming the runner, on a host without
+    # the gate
+    runs-on: [self-hosted, universal-ci]
+    timeout-minutes: 240  # hard-cap-ok: the factory's own wall budget (design note Part C caps a worker attempt at 4 h; AGENT_WALL_S 210 min fits under it)
+    env:
+      ISSUE: ${{ inputs.issue }}
+      ISSUE_NUMBER: ${{ inputs.issue_number }}
+      KIND: ${{ inputs.kind }}
+      BRANCH: ${{ inputs.branch }}
+      ATTEMPT: ${{ inputs.attempt }}
+      PR: ${{ inputs.pr }}
+      REVIEW_SHA: ${{ inputs.review_sha }}
+      MODEL: ${{ inputs.model }}
+      EFFORT: ${{ inputs.effort }}
+      BUDGET_AFTER: ${{ inputs.budget_after }}
+      RELAY_PORT: "18818"  # the relay gate's port on the runner's docker bridge gateway (ci-runners/relay-forward/)
+      AGENT_WALL_S: "12600"  # 210 min: the agent's wall limit, under the job's 240
+      # the factory's commit identity: its own GitHub App bot, the account that opens the PR (numeric noreply from
+      # GET /users/ang-factory-poller[bot], id 361801890). Both git config sites below read these two.
+      FACTORY_GIT_NAME: "ang-factory-poller[bot]"
+      FACTORY_GIT_EMAIL: "361801890+ang-factory-poller[bot]@users.noreply.github.com"
+      # this repo's default branch as GitHub reports it for the run (not every repo calls it main); every step that
+      # means "the default branch" reads it from here, and `check the ids` refuses a name git would not take
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      # R3(b) of the fifth outside review: the tools later steps call are resolved once, here, before
+      # anything untrusted runs, to absolute paths owned by root; collect, push and the agent step call them by path.
+      # Only the ones a later step reads (FAC_BASH had no reader; gh, which gets GH_TOKEN, is read by path).
+      - name: pin the tool paths (git, python3, gh)
+        run: |
+          set -euo pipefail
+          for t in git python3 gh; do
+            if ! { p=$(command -v "$t") && [[ $p == /* ]] && r=$(readlink -f -- "$p") && [ -f "$r" ] && [ -x "$r" ] \
+                   && [ "$(stat -c %u -- "$p")" = 0 ] && [ "$(stat -c %u -- "$r")" = 0 ]; }; then
+              echo "::error::tool path: $t is missing or not owned by root"; exit 1
+            fi
+            echo "FAC_${t^^}=$r" >> "$GITHUB_ENV"
+          done
+
+      # The first step that reads the run (after the pin step, which reads nothing of it): the poller
+      # dispatches on the branch its FACTORY_REPOS entry names (main unless owner/repo@branch);
+      # the job works only when that ref is the repository's default branch as the event reports it, so an entry
+      # naming another branch yields failed runs, never trusted ones. Both names are env data, not script text.
+      - name: dispatched from the default branch
+        env:
+          DISPATCH_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [[ -z $DEFAULT_BRANCH || $DISPATCH_REF != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            echo "::error::this run was not dispatched from the repository's default branch; no work"; exit 1
+          fi
+
+      - name: check the ids
+        env:
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          [[ $ISSUE =~ ^FAC-[0-9]+$ && $ISSUE == "FAC-$ISSUE_NUMBER" ]] || { echo "::error::bad issue"; exit 1; }
+          [[ $BRANCH =~ ^fac-${ISSUE_NUMBER}(-[a-z0-9-]+)?$ ]] || { echo "::error::bad branch"; exit 1; }
+          [[ $ATTEMPT =~ ^[0-9]+$ ]] || { echo "::error::bad attempt"; exit 1; }
+          [[ -z $PR || $PR =~ ^[0-9]+$ ]] || { echo "::error::bad pr"; exit 1; }
+          [[ -z $REVIEW_SHA || $REVIEW_SHA =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bad review_sha"; exit 1; }
+          [[ -z $MODEL || $MODEL =~ ^[a-z0-9][a-z0-9.-]{0,63}$ ]] || { echo "::error::bad model"; exit 1; }
+          [[ -z $EFFORT || $EFFORT =~ ^(low|medium|high)$ ]] || { echo "::error::bad effort"; exit 1; }
+          [[ -z $BUDGET_AFTER || $BUDGET_AFTER =~ ^[0-9]{1,19}$ ]] || { echo "::error::bad budget_after"; exit 1; }
+          # a budget reset only from the factory App (the poller's release note), never another Actions-write caller
+          [[ -z $BUDGET_AFTER || ${TRIGGERING_ACTOR:-} == "$FACTORY_GIT_NAME" ]] \
+            || { echo "::error::budget_after from ${TRIGGERING_ACTOR:-unknown}, not the factory App"; exit 1; }
+          [[ -n $DEFAULT_BRANCH && $DEFAULT_BRANCH != -* ]] && git check-ref-format --branch "$DEFAULT_BRANCH" >/dev/null 2>&1 \
+            || { echo "::error::bad default branch"; exit 1; }
+          { echo "RESULT=$RUNNER_TEMP/result.json"; echo "AGENT_MODEL=${MODEL:-claude-opus-5-5}"
+            echo "AGENT_EFFORT=${EFFORT:-medium}"; } >> "$GITHUB_ENV"
+
+      # On a public repo anyone can read the run and any signed-in GitHub user can download its artifacts,
+      # so there the job uploads only result.json and the two files the worker prompt names (pr_body.md, verdicts.txt),
+      # never transcript.jsonl (the agent's whole conversation) or any other file the agent left. Read from the event
+      # file as data; anything but `"private": true` (no file, bad JSON, no field, this step skipped) counts as public.
+      - name: repository visibility
+        id: visibility
+        run: |
+          set -uo pipefail
+          "$FAC_PYTHON3" -I -c 'import json, os
+          r = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8")).get("repository")
+          print("private=true" if isinstance(r, dict) and r.get("private") is True else "private=false")' \
+            >> "$GITHUB_OUTPUT" 2>/dev/null || echo "private=false" >> "$GITHUB_OUTPUT"
+
+      # The run budget, before any work: the cap holds whatever the poller believed. Counted from the Actions API:
+      # every attempt of the runs titled fac-<n> created before this one (ids grow), back to the newest run on the
+      # default branch that concluded success with its push step, or its "blocked result (budget boundary)" step, successful (an
+      # over-budget run concludes success too, with neither, so it never resets), or 7 days; plus this run's own
+      # earlier attempts. Stale is decided per attempt (stale fix dispatches never spend the cap): an
+      # attempt whose own jobs (/runs/{id}/attempts/{n}/jobs, never the run's latest jobs, which a re-run replaces)
+      # show the "stale result (not a fix round)" step succeeded did no work and is not counted; an earlier attempt
+      # whose jobs cannot be read counts. At BUDGET: write an "over budget" result and do nothing. A listing, or the
+      # latest attempt of a default-branch success, that cannot be read: fail, no work. BUDGET_AFTER (input
+      # budget_after, the poller's release note): runs with that id or lower are not counted.
+      - name: run budget
+        id: budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUDGET: "3"  # 1 + MAX_CRASH_RETRIES of factory/contract.py (test_workflow.py checks they agree)
+        run: |
+          set -euo pipefail
+          python3 -I - 2>/dev/null <<'PY' || { echo "::error::run budget unreadable, no work done"; exit 1; }
+          import datetime, json, os, re, subprocess
+          repo, me, n = os.environ["GITHUB_REPOSITORY"], int(os.environ["GITHUB_RUN_ID"]), os.environ["ISSUE_NUMBER"]
+          def gh(*args):
+              p = subprocess.run([os.environ["FAC_GH"], "api", *args], capture_output=True, timeout=120)
+              if p.returncode:
+                  raise SystemExit(1)
+              return json.loads(p.stdout)
+          since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
+          pages = gh("--paginate", "--slurp",
+                     f"repos/{repo}/actions/workflows/factory-worker.yml/runs?created=>={since}&per_page=100")
+          runs = [r for p in pages for r in p["workflow_runs"]]
+          if len(runs) != pages[0]["total_count"] or len({r["id"] for r in runs}) != len(runs):
+              raise SystemExit(1)   # a short or repeated listing is not evidence
+          title = re.compile(rf"fac-{n} (build|fix) #\d+")
+          STALE = "stale result (not a fix round)"
+          def done(rid, a):   # the steps that succeeded in attempt `a` of run `rid`, read from that attempt's own jobs
+              return {s.get("name") for j in gh(f"repos/{repo}/actions/runs/{rid}/attempts/{a}/jobs")["jobs"]
+                      for s in j["steps"] if s.get("conclusion") == "success"}
+          def charged(rid, a):   # 0 for a stale attempt; 1 otherwise, and for one whose jobs cannot be read
+              try:
+                  return 0 if STALE in done(rid, a) else 1
+              except (Exception, SystemExit):
+                  return 1
+          used = sum(charged(me, a) for a in range(1, int(os.environ["GITHUB_RUN_ATTEMPT"])))
+          after = int(os.environ.get("BUDGET_AFTER") or 0)   # a release (poll.py): counted after this run
+          for r in sorted((r for r in runs if r["id"] < me and title.fullmatch(r.get("display_title") or "")),
+                          key=lambda r: r["id"], reverse=True):
+              if r["id"] <= after:
+                  break
+              last = int(r.get("run_attempt") or 1)
+              ours = r.get("event") == "workflow_dispatch" and r.get("head_branch") == os.environ["DEFAULT_BRANCH"]
+              if ours and r.get("conclusion") == "success":
+                  steps = done(r["id"], last)
+                  if steps & {"push the branch (no force)", "blocked result (budget boundary)"}:
+                      break
+                  used += STALE not in steps
+              else:
+                  used += 1
+              used += sum(charged(r["id"], a) if ours else 1 for a in range(1, last))
+          if used >= int(os.environ["BUDGET"]):
+              json.dump({"job_id": f"{os.environ['ISSUE']}#{os.environ['ATTEMPT']}", "outcome": "stuck",
+                         "pr_number": None, "question": "", "summary": "over budget", "head_sha": ""},
+                        open(os.environ["RESULT"], "w"))
+              with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                  fh.write("over=true\n")
+              print("::notice::run budget spent, no work done")
+          PY
+
+      - uses: actions/checkout@v4
+        if: steps.budget.outputs.over != 'true'
+        with:
+          ref: ${{ env.DEFAULT_BRANCH }}
+          fetch-depth: 0
+          persist-credentials: false  # no token in .git/config: the agent works in this tree
+
+      - name: switch to the issue branch
+        id: branch
+        if: steps.budget.outputs.over != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          git config user.name "$FACTORY_GIT_NAME"
+          git config user.email "$FACTORY_GIT_EMAIL"
+          # the token rides in this step's environment only, never in .git/config
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          # git names the ref in its errors: every git call that takes the branch is silenced, the message is constant.
+          # The branch is named in full (refs/heads/...) and the listing must hold exactly that ref: ls-remote matches
+          # a pattern against ref suffixes, so `fac-1` alone also finds `feature/fac-1`.
+          rc=0; refs=$(git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" 2>/dev/null) || rc=$?   # the runner's bash has -e
+          remote=""
+          if [ $rc = 0 ]; then
+            # $2 and $1 are awk fields, not shell variables
+            # shellcheck disable=SC2016
+            remote=$(printf '%s\n' "$refs" | awk -F'\t' -v r="refs/heads/$BRANCH" '$2 == r { print $1 }')
+            [ -n "$remote" ] || rc=2
+          fi
+          if [ $rc = 0 ]; then
+            { git fetch -q origin "refs/heads/$BRANCH" && git switch -q -c "$BRANCH" FETCH_HEAD; } >/dev/null 2>&1 \
+              || { echo "::error::could not check out the issue branch"; exit 1; }
+          elif [ $rc = 2 ]; then
+            git switch -q -c "$BRANCH" >/dev/null 2>&1 || { echo "::error::could not create the issue branch"; exit 1; }
+          else
+            echo "::error::could not read the remote branches"; exit 1
+          fi
+          # what the agent starts from, kept in step outputs (the agent cannot change them): the write scope is
+          # checked from base, the push must still contain start, and the push leases the remote branch at start
+          # (lease empty: the branch did not exist and must still not)
+          if ! { base=$(git merge-base "refs/remotes/origin/$DEFAULT_BRANCH" HEAD) && start=$(git rev-parse HEAD); }; then
+            echo "::error::could not read the branch's base"; exit 1
+          fi
+          lease=""; [ -z "$remote" ] || lease=$start
+          { echo "base=$base"; echo "start=$start"; echo "lease=$lease"; } >> "$GITHUB_OUTPUT"
+
+      # For a repo the pool mirrors (hermes-home) the job env carries GIT_ALTERNATE_OBJECT_DIRECTORIES, so
+      # the checkout borrows its whole history through that env and holds none of it. git drops the variable for the
+      # upload-pack it starts on a local path (local_repo_env): the agent step's clone and the collect step's fetch,
+      # both served by this checkout, then cannot read the start commit's parents. Write the same list into the
+      # checkout once, here, so it stands on its own for every later git process. No variable: nothing to do.
+      - name: the checkout holds what it borrows (pool mirrors)
+        if: steps.budget.outputs.over != 'true'
+        run: |
+          set -euo pipefail
+          if [ -n "${GIT_ALTERNATE_OBJECT_DIRECTORIES:-}" ]; then
+            tr ':' '\n' <<<"$GIT_ALTERNATE_OBJECT_DIRECTORIES" >> "$GITHUB_WORKSPACE/.git/objects/info/alternates"
+          fi
+
+      # A fix is built only on the commit the review read: the PR head (API) AND the checked-out commit
+      # (the branch step's start, and HEAD now) must both equal review_sha. Otherwise the result's outcome is `stale`
+      # (no work done, nothing pushed), and the "stale result (not a fix round)" step marks the run so the run budget
+      # does not count it.
+      - name: fix only, the PR head must still be the reviewed head
+        id: stale
+        if: inputs.kind == 'fix' && steps.budget.outputs.over != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START: ${{ steps.branch.outputs.start }}
+        run: |
+          set -euo pipefail
+          head=$("$FAC_GH" api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha 2>/dev/null) || { echo "::error::PR read failed"; exit 1; }
+          here=$("$FAC_GIT" rev-parse -q --verify HEAD 2>/dev/null) || { echo "::error::could not read the checked-out commit"; exit 1; }
+          why=""
+          if [ "$head" != "$REVIEW_SHA" ]; then
+            why="the PR head moved past the reviewed head"
+          elif [ "$here" != "$REVIEW_SHA" ] || [ "$START" != "$REVIEW_SHA" ]; then
+            why="the checked-out commit is not the reviewed head"
+          fi
+          if [ -n "$why" ]; then
+            WHY="$why" python3 -I - <<'PY'
+          import json, os
+          json.dump({"job_id": f"{os.environ['ISSUE']}#{os.environ['ATTEMPT']}", "outcome": "stale", "pr_number": None,
+                     "question": "", "summary": "stale: " + os.environ["WHY"], "head_sha": ""},
+                    open(os.environ["RESULT"], "w"))
+          PY
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::stale: no fix built, not counted against the run budget"
+          fi
+
+      # The agent's inputs, and the mode: a `factory-stub:` line in the contract picks a canary, none runs the agent.
+      # The contract and the answer are read from the event file, never step env: a runner prints a step's env in its
+      # log preamble (a run showed the whole contract there).
+      - name: agent inputs
+        id: inputs
+        if: steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IN="$RUNNER_TEMP/agent-in"; rm -rf "$IN"; mkdir -p "$IN"
+          # contract.md, and answer.md for an operator's `answer:` comment to the previous run's question (the poller
+          # passes it; untrusted text), byte for byte from the dispatch inputs
+          python3 -I -c 'import json, os
+          i = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))["inputs"]
+          d = os.environ["RUNNER_TEMP"] + "/agent-in"
+          open(d + "/contract.md", "w", encoding="utf-8", newline="").write(i["contract"])
+          if i.get("answer"): open(d + "/answer.md", "w", encoding="utf-8", newline="").write(i["answer"])' \
+            || { echo "::error::could not read the inputs"; exit 1; }
+          # the directive is read by the dispatcher's parser module (fence state included), from the workflow's commit
+          L="$RUNNER_TEMP/inputs-lib"; rm -rf "$L"; mkdir -p "$L/factory"
+          for f in __init__.py write_scope.py; do
+            git --no-replace-objects show "$GITHUB_SHA:factory/$f" > "$L/factory/$f" 2>/dev/null \
+              || { echo "::error::could not read the contract parser"; exit 1; }
+          done
+          stub=$(python3 -I -c 'import os, sys; sys.path.insert(0, os.environ["RUNNER_TEMP"] + "/inputs-lib")
+          from factory import write_scope
+          c = open(os.environ["RUNNER_TEMP"] + "/agent-in/contract.md", encoding="utf-8", newline="").read()
+          print(write_scope.stub_line(c) or "")') \
+            || { echo "::error::could not read the contract parser"; exit 1; }
+          case "$stub" in
+            "") echo "mode=agent" >> "$GITHUB_OUTPUT" ;;
+            "factory-stub: marker") echo "mode=marker" >> "$GITHUB_OUTPUT" ;;
+            "factory-stub: crash") echo "mode=crash" >> "$GITHUB_OUTPUT" ;;
+            *) [[ $stub =~ ^factory-stub:\ sleep\ ([0-9]{1,6})$ ]] || { echo "::error::unknown factory-stub line"; exit 1; }
+               s=$((10#${BASH_REMATCH[1]})); [ "$s" -le 900 ] || s=900
+               { echo "mode=sleep"; echo "sleep=$s"; } >> "$GITHUB_OUTPUT" ;;
+          esac
+          # the newest commit's trailers when the branch has work past the default branch (a re-run or a fix starts
+          # from them)
+          if [ "$(git rev-list --count "refs/remotes/origin/$DEFAULT_BRANCH..HEAD")" != 0 ]; then
+            git log -1 --format='%(trailers)' HEAD > "$IN/trailers.txt"
+          else
+            : > "$IN/trailers.txt"
+          fi
+          python3 -I - <<'PY' || { echo "::error::could not read the PR's reviews"; exit 1; }
+          import json, os, subprocess
+          e, d = os.environ, os.environ["RUNNER_TEMP"] + "/agent-in"
+          json.dump({"issue": e["ISSUE"], "kind": e["KIND"], "branch": e["BRANCH"], "attempt": e["ATTEMPT"], "pr": e["PR"],
+                     "review_sha": e["REVIEW_SHA"], "default_branch": e["DEFAULT_BRANCH"], "wall_seconds": int(e["AGENT_WALL_S"])},
+                    open(f"{d}/job.json", "w"), indent=1)
+          if e["KIND"] == "fix":
+              def gh(path):
+                  p = subprocess.run(["gh", "api", "--paginate", "--slurp", path], capture_output=True, timeout=120)
+                  if p.returncode:
+                      raise SystemExit(1)
+                  return [x for page in json.loads(p.stdout) for x in page]
+              repo, n, rows = e["GITHUB_REPOSITORY"], e["PR"], []
+              for kind, path in (("review", f"repos/{repo}/pulls/{n}/reviews"),
+                                 ("line comment", f"repos/{repo}/pulls/{n}/comments"),
+                                 ("comment", f"repos/{repo}/issues/{n}/comments")):
+                  for c in gh(path):
+                      if (c.get("body") or "").strip():
+                          where = f" on {c['path']}:{c.get('line') or c.get('original_line') or '?'}" if c.get("path") else ""
+                          rows.append((c.get("submitted_at") or c.get("created_at") or "", kind, (c.get("user") or {}).get("login", "?"),
+                                       where, c.get("state", ""), c["body"]))
+              with open(f"{d}/review.md", "w") as fh:
+                  for at, kind, who, where, state, body in sorted(rows, key=lambda r: r[0]):
+                      fh.write(f"## {kind} by {who}{where} at {at} {state}".rstrip() + f"\n\n{body}\n\n")
+          PY
+
+      - name: stub agent (canary, no model call)
+        if: steps.inputs.outputs.mode != 'agent' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          MODE: ${{ steps.inputs.outputs.mode }}
+          SLEEP_S: ${{ steps.inputs.outputs.sleep }}
+        run: |
+          set -euo pipefail
+          # `factory-stub: crash` ends the stub with no result (a crash for the poller)
+          if [ "$MODE" = crash ]; then echo "stub: crash requested"; exit 1; fi
+          # `factory-stub: sleep <s>`: long enough for a cancel or a label change to land mid-run
+          if [ "$MODE" = sleep ]; then echo "stub: sleeping"; sleep "$SLEEP_S"; fi
+          # the branch is not trusted: never write through a symlink it carries
+          if [ -L factory ] || [ -L factory/canary ]; then echo "::error::symlink in the marker path"; exit 1; fi
+          mkdir -p factory/canary
+          rm -f "factory/canary/${ISSUE}.txt"
+          printf '%s attempt %s run %s\n' "$ISSUE" "$ATTEMPT" "$GITHUB_RUN_ID" > "factory/canary/${ISSUE}.txt"
+          git add "factory/canary/${ISSUE}.txt" >/dev/null 2>&1
+          git commit -q -m "factory stub: marker for $ISSUE attempt $ATTEMPT" \
+            -m "$(printf 'Factory-Done: stub marker\nFactory-Next: none\nFactory-Notes: stub agent, no model call')" \
+            >/dev/null 2>&1 || { echo "::error::commit failed"; exit 1; }  # one paragraph: git reads only the last as trailers
+          python3 -I - <<'PY'
+          import json, os
+          json.dump({"job_id": f"{os.environ['ISSUE']}#{os.environ['ATTEMPT']}", "outcome": "success", "pr_number": None,
+                     "question": "", "summary": "stub agent: committed one marker file", "head_sha": ""},
+                    open(os.environ["RESULT"], "w"))
+          PY
+
+      # The gate listens on this host's docker bridge gateway, which differs per host (one runner host 172.20.0.1, the rest
+      # 172.25.0.1): read it off the container's default route and hand the URL to the agent step as a step output.
+      - name: the relay gate answers (this runner's bridge gateway)
+        id: relay
+        if: steps.inputs.outputs.mode == 'agent' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        run: |
+          set -euo pipefail
+          gw=$("$FAC_PYTHON3" -I -c 'import socket, struct
+          for ln in open("/proc/net/route").read().splitlines()[1:]:
+              f = ln.split()
+              if f[1] == "00000000" and int(f[3], 16) & 2:
+                  print(socket.inet_ntoa(struct.pack("<I", int(f[2], 16)))); break') || gw=""
+          [[ $gw =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::no default route gateway on this runner"; exit 1; }
+          RELAY="http://$gw:$RELAY_PORT"
+          # up to 6 tries 10 s apart: on 12-09 the gate answered 503 for seconds (upstream health
+          # timeout, its 8-connection cap) and one try cost two issues a crash retry with no agent run
+          up=""
+          for try in 1 2 3 4 5 6; do
+            if curl -fsS -m 10 -o /dev/null "$RELAY/health" >/dev/null 2>&1; then up=1; break; fi
+            if [ "$try" -lt 6 ]; then sleep 10; fi
+          done
+          [ -n "$up" ] \
+            || { echo "::error::the relay gate does not answer on this runner's gateway (runner ${RUNNER_NAME:-unnamed}): this host lacks relay-forward"; exit 1; }
+          echo "url=$RELAY" >> "$GITHUB_OUTPUT"
+
+      # pytest for the agent: installed here, outside the sandbox, into a venv the agent gets read-only
+      # and first on its PATH (agent_run.py --pyenv). Versions and sha256 pinned, wheels only, no dependency
+      # resolution; the agent itself never reaches a package index. The venv sees the system site-packages, so
+      # --ignore-installed: every pinned wheel is installed and hash-checked here, never a same-version system copy.
+      - name: install the agent's pytest (pinned)
+        if: steps.inputs.outputs.mode == 'agent' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        run: |
+          set -euo pipefail
+          V="$RUNNER_TEMP/agent-py" R="$RUNNER_TEMP/agent-py-requirements.txt"; rm -rf "$V"
+          printf '%s\n' \
+            'pytest==9.2.0 --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588' \
+            'iniconfig==2.3.1 --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7' \
+            'packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2' \
+            'pluggy==1.7.0 --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec' \
+            'pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9' > "$R"
+          "$FAC_PYTHON3" -I -m venv --without-pip --system-site-packages "$V" >/dev/null 2>&1 \
+            || { echo "::error::could not make the agent's python env"; exit 1; }
+          "$FAC_PYTHON3" -I -m pip --isolated --python "$V/bin/python3" install -q --no-cache-dir \
+            --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: --ignore-installed -r "$R" >/dev/null 2>&1 \
+            || { echo "::error::the agent's pytest install failed (download or checksum)"; exit 1; }
+          "$V/bin/python3" -I -m pytest --version >/dev/null 2>&1 || { echo "::error::the agent's pytest does not run"; exit 1; }
+
+      - name: install the agent CLI (pinned)
+        if: steps.inputs.outputs.mode == 'agent' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          CLAUDE_VERSION: "2.1.290"
+          CLAUDE_SHA256: "ea38ee1a1f946eea9bc6e97fb912dbe71fc379b25cc605d91b308afa1ca08be7"  # linux-x64
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/agent-bin"; rm -rf "$B"; mkdir -p "$B"
+          # The host's read-only copy (ci-runners/host-tools/factory-cli-cache.sh, bound at /ci-cache/factory-cli; the file is claude/<version>/claude)
+          # when the copy's sha256 is the pin; any miss (no file, other bytes, copy failed) downloads as before.
+          # The whole cache attempt is time-bounded, so a cache that stalls on read still falls back to the download.
+          C="${FACTORY_CLI_CACHE:-/ci-cache/factory-cli/claude}/$CLAUDE_VERSION/claude"
+          rc=0
+          timeout -k 5 "${FACTORY_CLI_CACHE_TIMEOUT:-60}" bash -c '[ -f "$1" ] && cp -- "$1" "$2" 2>/dev/null \
+            && echo "$3  $2" | sha256sum -c --quiet - >/dev/null 2>&1' _ "$C" "$B/claude" "$CLAUDE_SHA256" || rc=$?
+          if [ "$rc" = 0 ]; then
+            echo "cli: local"
+          else
+            rm -f "$B/claude"
+            if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then echo "cli: download (cache timed out)"; else echo "cli: download"; fi
+            curl -fsSL -m 600 -o "$B/claude" \
+              "https://downloads.claude.ai/claude-code-releases/$CLAUDE_VERSION/linux-x64/claude" \
+              || { echo "::error::agent CLI download failed"; exit 1; }
+          fi
+          echo "$CLAUDE_SHA256  $B/claude" | sha256sum -c --quiet - || { echo "::error::agent CLI checksum mismatch"; exit 1; }
+          chmod 0755 "$B/claude"
+
+      # The agent: no token in this step, and agent_run.py hands it an environment built from nothing and a Landlock
+      # sandbox (it runs as the runner's uid). It works on its own clone, $RUNNER_TEMP/agent-work, so the job's
+      # checkout, $RUNNER_TEMP's runner files and the runner's credentials stay outside what it can touch. Its tools
+      # and instructions come from the workflow's own commit, never from the branch it works on.
+      - name: agent
+        if: steps.inputs.outputs.mode == 'agent' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          RELAY: ${{ steps.relay.outputs.url }}
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/agent-tools" W="$RUNNER_TEMP/agent-work"
+          rm -rf "$T" "$W" "$RUNNER_TEMP/agent-out" "$RUNNER_TEMP/agent-art" "$RUNNER_TEMP/agent-handoff.bundle"; mkdir -p "$T"
+          { "$FAC_GIT" --no-replace-objects show "$GITHUB_SHA:factory/agent_run.py" > "$T/agent_run.py" \
+            && { "$FAC_GIT" --no-replace-objects show "$GITHUB_SHA:factory/worker_prompt.md"; echo
+                 "$FAC_GIT" --no-replace-objects show "$GITHUB_SHA:factory/build_rules.md"; } > "$T/system.md"
+          } 2>/dev/null || { echo "::error::could not read the agent's tools"; exit 1; }
+          # the agent's sandbox gets no GIT_ALTERNATE_OBJECT_DIRECTORIES and cannot read the pool mirrors, so its clone
+          # must hold every object it needs: cloned without the variable, git asks the checkout for all of them
+          # (with it, the clone keeps only what the mirrors lack and its history is unreadable in the sandbox)
+          { env -u GIT_ALTERNATE_OBJECT_DIRECTORIES \
+              "$FAC_GIT" clone -q --no-local --no-hardlinks -b "$BRANCH" "$GITHUB_WORKSPACE" "$W" \
+            && "$FAC_GIT" -C "$W" config user.name "$FACTORY_GIT_NAME" \
+            && "$FAC_GIT" -C "$W" config user.email "$FACTORY_GIT_EMAIL"; } >/dev/null 2>&1 \
+            || { echo "::error::could not make the agent's work tree"; exit 1; }
+          "$FAC_PYTHON3" -I "$T/agent_run.py" --claude "$RUNNER_TEMP/agent-bin/claude" --system "$T/system.md" \
+            --in "$RUNNER_TEMP/agent-in" --out "$RUNNER_TEMP/agent-out" --art "$RUNNER_TEMP/agent-art" --workdir "$W" \
+            --handoff "$RUNNER_TEMP/agent-handoff.bundle" \
+            --model "$AGENT_MODEL" --effort "$AGENT_EFFORT" --wall "$AGENT_WALL_S" --base-url "$RELAY" \
+            --scratch "$RUNNER_TEMP/agent-scratch" --pyenv "$RUNNER_TEMP/agent-py"
+
+      # After the agent nothing it could write is trusted: git runs in a fresh bare repo with no global or system
+      # config, the scope is read from the workflow input in the event file (not the agent's copy of the contract,
+      # not step env), and this script lives in this file. A changed path outside `## Write scope`
+      # makes the result blocked and nothing is pushed.
+      - name: collect the commits, and the write scope (the job's check)
+        id: collect
+        if: steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          MODE: ${{ steps.inputs.outputs.mode }}
+          BASE: ${{ steps.branch.outputs.base }}
+          START: ${{ steps.branch.outputs.start }}
+        run: |
+          set -euo pipefail
+          # No pool mirror (some are private) may stand in for an object the handoff lacks
+          unset GIT_ALTERNATE_OBJECT_DIRECTORIES
+          export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+          # the agent's commits come only from the bundle its sandbox made (git never runs against the agent's own
+          # repository out here); a stub's are in the job's checkout
+          SRC="$GITHUB_WORKSPACE"; [ "$MODE" != agent ] || SRC="$RUNNER_TEMP/agent-handoff.bundle"
+          G="$RUNNER_TEMP/push.git"; rm -rf "$G"; "$FAC_GIT" init -q --bare "$G"
+          # strict object checking: a malformed object in the handoff is a crash, not a push
+          "$FAC_GIT" -C "$G" -c fetch.fsckObjects=true -c transfer.fsckObjects=true \
+            fetch -q --no-tags "$SRC" "+HEAD:refs/heads/agent" >/dev/null 2>&1 \
+            || { echo "::error::could not read the work tree's HEAD, or an object failed fsck (crash)"; exit 1; }
+          # the scope is read and matched by the dispatcher's own module (factory/write_scope.py), from the workflow's commit
+          L="$RUNNER_TEMP/collect-lib"; rm -rf "$L"; mkdir -p "$L/factory"
+          for f in __init__.py write_scope.py; do
+            "$FAC_GIT" -C "$GITHUB_WORKSPACE" --no-replace-objects show "$GITHUB_SHA:factory/$f" > "$L/factory/$f" 2>/dev/null \
+              || { echo "::error::could not read the contract parser"; exit 1; }
+          done
+          "$FAC_PYTHON3" -I - <<'PY'
+          import json, os, re, subprocess, sys
+          e = os.environ
+          sys.path.insert(0, e["RUNNER_TEMP"] + "/collect-lib")
+          from factory import write_scope
+          g, res = e["RUNNER_TEMP"] + "/push.git", e["RESULT"]
+          def git(*a, ok=(0,)):
+              p = subprocess.run([e["FAC_GIT"], "-C", g, *a], capture_output=True)
+              if p.returncode not in ok:
+                  sys.exit("::error::git failed while collecting the commits")
+              return p
+          head = git("rev-parse", "refs/heads/agent").stdout.decode().strip()
+          out = open(e["GITHUB_OUTPUT"], "a")
+          if git("cat-file", "-e", e["START"] + "^{commit}", ok=(0, 1, 128)).returncode \
+                  or git("merge-base", "--is-ancestor", e["START"], head, ok=(0, 1)).returncode:
+              if os.path.exists(res):
+                  os.unlink(res)
+              print("::error::the work no longer contains the branch's start commit; nothing pushed (crash)")
+              out.write("push=false\n")
+              sys.exit(0)
+          def refuse(q, why):
+              json.dump({"job_id": f"{e['ISSUE']}#{e['ATTEMPT']}", "outcome": "blocked", "pr_number": None,
+                         "question": q, "summary": "the job pushed nothing: " + why,
+                         "head_sha": e["START"], "branch": e["BRANCH"]}, open(res, "w"))
+              print("::warning::write scope: the work is outside ## Write scope or has a merge; nothing pushed (blocked)")
+              out.write("push=false\n")
+              sys.exit(0)
+          def shown(b):
+              return b.decode("utf-8", "backslashreplace")
+          # a stub's marker commit is checked as the agent's are (it needs a grant too); a scope the dispatcher would
+          # refuse is refused here too, before anything else is read
+          ws = write_scope.parse(json.load(open(e["GITHUB_EVENT_PATH"], encoding="utf-8"))["inputs"]["contract"])
+          if ws.refusal:
+              refuse(f"The contract's ## Write scope cannot be read ({ws.refusal}); the line is: "
+                     f"{write_scope.shown(ws.line)!r}. May the contract be fixed so every line of the section is "
+                     "blank, the first-line Repo: line, or one `- <path>` entry?", "the write scope is refused")
+          # entry modes first, for every new commit: only a regular file (100644, 100755) or a deletion is
+          # pushed; a symlink (120000), a gitlink (160000) or any other mode is out of scope whatever its name
+          for c in git("rev-list", f"{e['START']}..{head}").stdout.decode().split():
+              t = git("diff-tree", "-r", "--raw", "-z", "--no-renames", "--no-commit-id", c).stdout.split(b"\0")
+              for meta, path in zip(t[0::2], t[1::2]):
+                  mode = meta.split()[1].decode() if meta.startswith(b":") else ""
+                  if mode not in ("100644", "100755", "000000"):
+                      refuse(f"Write scope: the branch adds {shown(path)[:300]} with mode {mode or '?'} (a symlink, "
+                             "gitlink or other non-regular entry), which the job does not push. May I make it a "
+                             "regular file?", "a changed entry is not a regular file")
+          # every path the push publishes: the branch against its base, and each new commit on its own (a change
+          # made and reverted still reaches GitHub in history); a merge commit is refused outright
+          merges = git("rev-list", "--min-parents=2", f"{e['START']}..{head}").stdout.split()
+          raw = git("diff", "--name-only", "-z", "--no-renames", e["BASE"], head).stdout
+          for c in git("rev-list", f"{e['START']}..{head}").stdout.decode().split():
+              raw += b"\0" + git("diff-tree", "-r", "--no-commit-id", "--name-only", "-z", "--no-renames", c).stdout
+          pats = ws.patterns
+          # paths stay lossless (surrogateescape): a malformed byte never equals a U+FFFD in the scope
+          bad = None if merges else next(
+              (p for p in raw.decode("utf-8", "surrogateescape").split("\0")
+               if p and not any(write_scope.match(p, s) for s in pats)), None)
+          if merges:
+              refuse("The work has a merge commit, which the job does not push. May I redo it as plain commits?",
+                     "the work has a merge commit")
+          if bad is not None:
+              bad = bad.encode("utf-8", "surrogateescape").decode("utf-8", "backslashreplace")
+              refuse(f"Write scope: the branch changes {bad[:300]}, outside ## Write scope. May I edit it?",
+                     "a changed path is outside the write scope")
+          out.write("push=true\n")
+          PY
+
+      # The push is a fast-forward from start (collect checked start is in the work) that also needs the remote branch
+      # to still be where the branch step found it: at start, or absent when it was new. A branch deleted or rewound
+      # while the agent ran is not recreated or moved back; the push fails (crash).
+      - name: push the branch (no force)
+        if: steps.collect.outputs.push == 'true' && steps.stale.outputs.stale != 'true' && steps.budget.outputs.over != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEASE: ${{ steps.branch.outputs.lease }}
+        run: |
+          set -euo pipefail
+          # The push sends only objects push.git holds, never one from a pool mirror
+          unset GIT_ALTERNATE_OBJECT_DIRECTORIES
+          GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          G="$RUNNER_TEMP/push.git"
+          "$FAC_GIT" -C "$G" push -q --force-with-lease="refs/heads/$BRANCH:$LEASE" \
+            "https://github.com/$GITHUB_REPOSITORY.git" "refs/heads/agent:refs/heads/$BRANCH" \
+            >/dev/null 2>&1 || { echo "::error::push failed"; exit 1; }
+          "$FAC_PYTHON3" -I - <<'PY'
+          import json, os, subprocess
+          p = os.environ["RESULT"]
+          if os.path.exists(p):           # no result: the agent crashed; its commits are pushed all the same
+              r = json.load(open(p))
+              r["head_sha"] = subprocess.check_output([os.environ["FAC_GIT"], "-C", os.environ["RUNNER_TEMP"] + "/push.git", "rev-parse",
+                                                       "refs/heads/agent"], text=True).strip()
+              r["branch"] = os.environ["BRANCH"]
+              json.dump(r, open(p, "w"))
+          PY
+
+      - name: result (synthesized `crashed` when the job left none)
+        id: result
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          PY3="${FAC_PYTHON3:-/usr/bin/python3}"   # the pinned python3; the system one when the pin step failed
+          if "$PY3" -I -c 'import json,os,sys; r=json.load(open(os.environ["RESULT"])); sys.exit(not isinstance(r, dict))' 2>/dev/null \
+             && [ "${{ job.status }}" = success ]; then
+            cp "$RESULT" "$RUNNER_TEMP/out/result.json"
+            "$PY3" -I -c 'import json,os,sys; r=json.load(open(os.environ["RESULT"])); sys.stdout.write("blocked=true\n" if r.get("outcome") == "blocked" else "")' \
+              >> "$GITHUB_OUTPUT" 2>/dev/null || true
+          else
+            "$PY3" -I - <<'PY'
+          import json, os
+          json.dump({"job_id": f"{os.environ['ISSUE']}#{os.environ['ATTEMPT']}", "outcome": "crashed", "pr_number": None,
+                     "question": "", "summary": "the job ended without a result", "head_sha": ""},
+                    open(os.path.join(os.environ["RUNNER_TEMP"], "out", "result.json"), "w"))
+          PY
+            echo "crashed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # a no-op the run budget reads: a blocked result ends the crash count as a push does (the poller retries it)
+      - name: blocked result (budget boundary)
+        if: steps.result.outputs.blocked == 'true'
+        run: echo "blocked result, a run budget boundary"
+
+      # a no-op the run budget reads: a stale fix attempt (outcome `stale`) did no work and is not counted
+      - name: stale result (not a fix round)
+        if: steps.stale.outputs.stale == 'true'
+        run: echo "stale result, not counted against the run budget"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/out/result.json
+          retention-days: 7
+
+      - name: agent files (private repo)
+        uses: actions/upload-artifact@v4  # only agent_run.py's copies: regular files, never a symlink the agent left
+        if: always() && steps.inputs.outputs.mode == 'agent' && steps.visibility.outputs.private == 'true'
+        with:
+          name: agent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/agent-art/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: agent files (public repo, the named outputs only)
+        uses: actions/upload-artifact@v4  # no transcript, no other file on a public repo
+        if: always() && steps.inputs.outputs.mode == 'agent' && steps.visibility.outputs.private != 'true'
+        with:
+          name: agent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/agent-art/pr_body.md
+            ${{ runner.temp }}/agent-art/verdicts.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: fail a run that left no result
+        if: always() && steps.result.outputs.crashed == 'true'
+        run: exit 1

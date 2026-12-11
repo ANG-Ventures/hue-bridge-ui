@@ -1,0 +1,11 @@
+# Pinned copy of the factory worker workflow and the files it reads from its own commit.
+# Written by fleet-ops-scripts factory/vendor.py write; do not edit by hand.
+# Check: python3 -I factory/vendor.py check --dest <work tree> (in a fleet-ops-scripts checkout).
+source: ANG-Ventures/fleet-ops-scripts
+sha: e74b0e207208b095baa795ce8031f8df0e8d5bb7
+0cd52b153826fa9873ebdf1b968a03a9c38fc487 .github/workflows/factory-worker.yml
+e7405c98625e946576f704b78e084d73a94518b9 factory/__init__.py
+ac52dc2e970916029a455a4441a6fcf30d351c10 factory/write_scope.py
+a5bfbe999f862035856590afff4f9d939c73c37d factory/agent_run.py
+249abf87d8680bc2e2a7b9772c83309726c939b1 factory/worker_prompt.md
+c2bf5e7c330c734981615bcd9e4c2fbcd72dbf03 factory/build_rules.md
