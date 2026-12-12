@@ -1,6 +1,6 @@
 [project]
 name = "hue_bridge_ui"
-version = "0.2.2"
+version = "0.2.3"
 description = "Self-hosted web UI for Philips Hue bridges"
 readme = "README.md"
 # LICENSE and NOTICE sit at the root of the released tree; setuptools' default license-files globs pick both

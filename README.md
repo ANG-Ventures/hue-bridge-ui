@@ -1,6 +1,8 @@
 [![Hue Bridge UI: three screens of the demo house lit in their own colours. In the middle the Home page with its rooms and zones; on the left the Pendants room with its brightness and scenes; on the right the switch programmer for a wall switch.](assets/hero.png)](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)
 
-[Watch the 24-second tour](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)
+The 24-second tour plays below ([full-size video](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)):
+
+[![The 24-second tour of Hue Bridge UI on the demo house: a room and its scenes, the scenes list, the switch programmer, and the end card.](assets/tour.webp)](https://github.com/ANG-Ventures/hue-bridge-ui/releases/download/v0.1.1/hue-bridge-ui-tour.mp4)
 
 # Hue Bridge UI
 

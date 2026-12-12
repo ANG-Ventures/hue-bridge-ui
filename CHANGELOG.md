@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- README: a short animated tour of the app now plays inline under the screenshot, and links to the full video.
+
 ## 0.2.2
 
 - Hue Bridge UI now starts when a bridge cannot be reached, for example because it got a new address. That bridge
